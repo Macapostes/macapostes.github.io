@@ -43,7 +43,10 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
 }
-img{max-width:100%;display:block}
+/* height:auto es obligatorio: los <img> llevan width/height en el HTML para
+   reservar el hueco y evitar saltos de maquetacion al cargar, y sin esto el
+   navegador respeta ese height fijo y estira la imagen. */
+img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
 
@@ -88,10 +91,12 @@ h1 .hl{
 .cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.36)}
 .cta small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);line-height:1.2}
 .cta-note{margin:14px 0 0;font-size:.86rem;color:#949fc4}
-.phone{
-  border-radius:26px;overflow:hidden;border:8px solid #0a0f30;
-  box-shadow:0 30px 70px rgba(0,0,0,.5);margin:0 auto;max-width:290px;
+.phone-frame{
+  max-width:264px;margin:0 auto;padding:9px;border-radius:34px;
+  background:linear-gradient(160deg,#39457f,#0a0f30 55%);
+  box-shadow:0 28px 64px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
 }
+.phone-frame img{border-radius:26px;width:100%}
 
 /* ---------- Secciones ---------- */
 section{padding:76px 0}
@@ -114,10 +119,27 @@ h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.6px;margin:0 0 12px;font
 }
 
 /* ---------- Capturas ---------- */
-.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x mandatory}
-.shots img{
-  width:212px;flex:0 0 auto;border-radius:15px;border:1px solid var(--line);
-  scroll-snap-align:center;box-shadow:0 8px 26px rgba(20,27,52,.09);
+.shots{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:26px 20px;align-items:start;
+}
+.shot{margin:0}
+.shot img{
+  width:100%;border-radius:18px;border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(20,27,52,.11);background:#fff;
+}
+.shot figcaption{
+  margin-top:13px;font-size:.87rem;color:var(--muted);line-height:1.45;
+  text-align:center;
+}
+@media (max-width:560px){
+  /* En movil una rejilla de cinco columnas deja las capturas ilegibles;
+     mejor un carrusel con dos a la vista. */
+  .shots{
+    display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;
+    scroll-snap-type:x mandatory;
+  }
+  .shot{flex:0 0 44%;scroll-snap-align:center}
 }
 
 /* ---------- Pasos ---------- */
@@ -196,8 +218,8 @@ footer a:hover{text-decoration:underline}
         </a>
         <p class="cta-note">Herramienta de análisis. QuiniAI no tramita quinielas.</p>
       </div>
-      <div>
-        <img class="phone" src="assets/shot4.jpg" width="480" height="1067"
+      <div class="phone-frame">
+        <img src="assets/shot4.jpg" width="480" height="1067"
              alt="Pantalla de QuiniAI con el porcentaje apostado de la LAE y los últimos enfrentamientos de un partido">
       </div>
     </div>
@@ -258,11 +280,26 @@ footer a:hover{text-decoration:underline}
     <h2>Así se ve</h2>
     <p class="sub">Los datos de cada partido, tus quinielas guardadas y el análisis de la IA.</p>
     <div class="shots">
-      <img src="assets/shot1.jpg" width="480" height="1067" alt="Cuotas en tiempo real de Betfair, Winamax y William Hill para un partido de la jornada">
-      <img src="assets/shot4.jpg" width="480" height="1067" alt="Porcentaje apostado de la LAE y últimos diez enfrentamientos directos">
-      <img src="assets/shot2.jpg" width="480" height="1067" alt="Lista de quinielas guardadas y compartidas con amigos">
-      <img src="assets/shot3.jpg" width="480" height="1067" alt="Pantalla de análisis de QuiniAI">
-      <img src="assets/shot5.jpg" width="480" height="1067" alt="Pantalla de QuiniAI">
+      <figure class="shot">
+        <img src="assets/shot1.jpg" width="480" height="1067" alt="Cuotas de Betfair, Winamax y William Hill para un partido de la jornada">
+        <figcaption>Cuotas de las casas, partido a partido</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot4.jpg" width="480" height="1067" alt="Porcentaje apostado de la LAE y últimos diez enfrentamientos directos de un partido">
+        <figcaption>Qué juega el público, partido a partido</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot3.jpg" width="480" height="1067" alt="Selector de reducciones oficiales de La Quiniela, de R1 a R6, con boletos y precio">
+        <figcaption>Reducciones oficiales, con boletos y coste</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot5.jpg" width="480" height="1067" alt="Creación manual de la quiniela con los porcentajes de la LAE y las cuotas a la vista">
+        <figcaption>Créala a mano con los datos delante</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/shot2.jpg" width="480" height="1067" alt="Lista de quinielas guardadas y compartidas con amigos">
+        <figcaption>Tus quinielas guardadas y compartidas</figcaption>
+      </figure>
     </div>
   </div>
 </section>
