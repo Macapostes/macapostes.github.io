@@ -178,6 +178,13 @@ footer a{color:#c3cbe8;text-decoration:none;margin-right:20px}
 footer a:hover{text-decoration:underline}
 .legal{margin:22px 0 0;font-size:.8rem;color:#6f7aa0;line-height:1.55;max-width:70ch}
 
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta-row.is-ios .store-ios{order:1}
+.cta-row.is-ios .store-android{order:2}
+.cta-row.is-android .store-android{order:1}
+.cta-row.is-android .store-ios{order:2}
+.final .cta-row{justify-content:center}
+
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:38px}
   .phone{max-width:236px}
@@ -207,7 +214,8 @@ footer a:hover{text-decoration:underline}
         <div class="signs" aria-hidden="true">
           <div class="sign s1">1</div><div class="sign sx">X</div><div class="sign s2">2</div>
         </div>
-        <a class="cta" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">
+        <div class="cta-row" data-store-ctas>
+        <a class="cta store-android" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">
           <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
             <path d="M1.6 1.2 13.9 13 1.6 24.8A2 2 0 0 1 1 23.4V2.6a2 2 0 0 1 .6-1.4Z" fill="#2979ff"/>
             <path d="m17.7 9.2-3.8 3.8 3.8 3.8 4.4-2.6c1.1-.7 1.1-2.3 0-3l-4.4-2Z" fill="#ffa726"/>
@@ -216,6 +224,13 @@ footer a:hover{text-decoration:underline}
           </svg>
           <span>Descargar en Google Play<small>Gratis · Android</small></span>
         </a>
+        <a class="cta store-ios" href="https://apps.apple.com/app/id6824570063">
+          <svg width="22" height="26" viewBox="0 0 14 18" fill="currentColor" aria-hidden="true">
+            <path d="M11.48 9.54c0-2.08 1.7-3.08 1.77-3.13-1-1.45-2.48-1.65-3-1.68-1.25-.13-2.47.74-3.11.74-.66 0-1.65-.73-2.72-.71-1.38.02-2.66.81-3.37 2.06-1.45 2.52-.37 6.23 1.03 8.27.69 1 1.5 2.12 2.56 2.08 1.04-.04 1.43-.66 2.68-.66 1.24 0 1.6.66 2.7.64 1.12-.02 1.83-.99 2.51-1.99.8-1.16 1.12-2.29 1.14-2.35-.02-.01-2.17-.83-2.19-3.27zM9.74 3.08c.56-.68.94-1.63.83-2.58-.81.03-1.79.54-2.36 1.21-.51.59-.96 1.56-.84 2.47.89.07 1.8-.45 2.37-1.1z"/>
+          </svg>
+          <span>Descargar en App Store<small>Gratis · iPhone</small></span>
+        </a>
+        </div>
         <p class="cta-note">Herramienta de análisis. QuiniAI no tramita quinielas.</p>
       </div>
       <div class="phone-frame">
@@ -363,8 +378,8 @@ footer a:hover{text-decoration:underline}
       </details>
       <details>
         <summary>¿Es gratis?</summary>
-        <p>La descarga es gratuita y puedes crear tus quinielas y consultar los datos de la
-           jornada. Los análisis con IA funcionan con un sistema de créditos dentro de la app.</p>
+        <p>La descarga es gratuita en Google Play y en la App Store, y puedes crear tus quinielas
+           y consultar los datos de la jornada. Los análisis con IA funcionan con un sistema de créditos dentro de la app.</p>
       </details>
     </div>
   </div>
@@ -374,7 +389,8 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <h2>Prepara la próxima jornada con datos</h2>
     <p>Descarga QuiniAI y deja de rellenar la quiniela a ojo.</p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">
+    <div class="cta-row" data-store-ctas>
+    <a class="cta store-android" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">
       <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
         <path d="M1.6 1.2 13.9 13 1.6 24.8A2 2 0 0 1 1 23.4V2.6a2 2 0 0 1 .6-1.4Z" fill="#2979ff"/>
         <path d="m17.7 9.2-3.8 3.8 3.8 3.8 4.4-2.6c1.1-.7 1.1-2.3 0-3l-4.4-2Z" fill="#ffa726"/>
@@ -383,6 +399,13 @@ footer a:hover{text-decoration:underline}
       </svg>
       <span>Descargar en Google Play<small>Gratis · Android</small></span>
     </a>
+    <a class="cta store-ios" href="https://apps.apple.com/app/id6824570063">
+      <svg width="22" height="26" viewBox="0 0 14 18" fill="currentColor" aria-hidden="true">
+        <path d="M11.48 9.54c0-2.08 1.7-3.08 1.77-3.13-1-1.45-2.48-1.65-3-1.68-1.25-.13-2.47.74-3.11.74-.66 0-1.65-.73-2.72-.71-1.38.02-2.66.81-3.37 2.06-1.45 2.52-.37 6.23 1.03 8.27.69 1 1.5 2.12 2.56 2.08 1.04-.04 1.43-.66 2.68-.66 1.24 0 1.6.66 2.7.64 1.12-.02 1.83-.99 2.51-1.99.8-1.16 1.12-2.29 1.14-2.35-.02-.01-2.17-.83-2.19-3.27zM9.74 3.08c.56-.68.94-1.63.83-2.58-.81.03-1.79.54-2.36 1.21-.51.59-.96 1.56-.84 2.47.89.07 1.8-.45 2.37-1.1z"/>
+      </svg>
+      <span>Descargar en App Store<small>Gratis · iPhone</small></span>
+    </a>
+    </div>
   </div>
 </section>
 
@@ -391,6 +414,7 @@ footer a:hover{text-decoration:underline}
     <div class="foot">
       <div>
         <a href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">Google&nbsp;Play</a>
+        <a href="https://apps.apple.com/app/id6824570063">App&nbsp;Store</a>
         <a href="https://macapostes.github.io/quiniai-privacy/">Privacidad</a>
         <a href="mailto:appquiniai@gmail.com">Contacto</a>
       </div>
@@ -416,12 +440,18 @@ footer a:hover{text-decoration:underline}
       "alternateName":"QuiniAI: Quiniela con IA",
       "description":"Aplicación para preparar La Quiniela con inteligencia artificial: analiza los 15 partidos de la jornada y genera quinielas reducidas, condicionadas, Elige 8 y el Pleno al 15, con los porcentajes oficiales y las cuotas de mercado.",
       "applicationCategory":"SportsApplication",
-      "operatingSystem":"Android",
+      "operatingSystem":"Android, iOS",
       "inLanguage":"es-ES",
       "url":"https://macapostes.github.io/",
       "image":"https://macapostes.github.io/assets/icon.png",
-      "downloadUrl":"https://play.google.com/store/apps/details?id=com.macapostes.quiniai",
-      "installUrl":"https://play.google.com/store/apps/details?id=com.macapostes.quiniai",
+      "downloadUrl":[
+        "https://play.google.com/store/apps/details?id=com.macapostes.quiniai",
+        "https://apps.apple.com/app/id6824570063"
+      ],
+      "installUrl":[
+        "https://play.google.com/store/apps/details?id=com.macapostes.quiniai",
+        "https://apps.apple.com/app/id6824570063"
+      ],
       "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
       "author":{"@type":"Person","name":"Mario Alcocer"}
     },
@@ -439,12 +469,25 @@ footer a:hover{text-decoration:underline}
         {"@type":"Question","name":"¿Incluye la Liga F?",
          "acceptedAnswer":{"@type":"Answer","text":"Sí. Los partidos de Liga F entran en el análisis de la jornada, igual que los de LaLiga y Segunda División."}},
         {"@type":"Question","name":"¿Es gratis?",
-         "acceptedAnswer":{"@type":"Answer","text":"La descarga es gratuita y puedes crear tus quinielas y consultar los datos de la jornada. Los análisis con IA funcionan con un sistema de créditos dentro de la app."}}
+         "acceptedAnswer":{"@type":"Answer","text":"La descarga es gratuita en Google Play y en la App Store, y puedes crear tus quinielas y consultar los datos de la jornada. Los análisis con IA funcionan con un sistema de créditos dentro de la app."}}
       ]
     }
   ]
 }
 </script>
 
+
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (!ios && !android) return;
+  var klass = ios ? "is-ios" : "is-android";
+  document.querySelectorAll("[data-store-ctas]").forEach(function(el){
+    el.classList.add(klass);
+  });
+})();
+</script>
 </body>
 </html>
