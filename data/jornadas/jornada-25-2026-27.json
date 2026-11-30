@@ -2,7 +2,7 @@
  "jornada": 25,
  "temporada": "2026-27",
  "publicada": "2026-11-30",
- "actualizada": "2026-11-30T14:24:56+0100",
+ "actualizada": "2026-11-30T23:23:32+0100",
  "fuente": "Backend de QuiniAI: calendario, resultados y porcentajes de Loterías y Apuestas del Estado; cuotas Pinnacle; clasificación ESPN.",
  "partidos": [
   {
@@ -321,8 +321,8 @@
    "visitante_lae": "GETAFE",
    "fecha": "30/11/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "0-0",
    "lae": null,
    "quinielistas": null,
    "cuotas": {
