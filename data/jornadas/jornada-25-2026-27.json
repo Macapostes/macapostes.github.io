@@ -2,8 +2,8 @@
  "jornada": 25,
  "temporada": "2026-27",
  "publicada": "2026-11-30",
- "actualizada": "2026-11-30T10:56:43+0100",
- "fuente": "Backend de QuiniAI: calendario y porcentajes de Loterías y Apuestas del Estado; cuotas Pinnacle; tabla y forma ESPN.",
+ "actualizada": "2026-11-30T14:24:56+0100",
+ "fuente": "Backend de QuiniAI: calendario, resultados y porcentajes de Loterías y Apuestas del Estado; cuotas Pinnacle; clasificación ESPN.",
  "partidos": [
   {
    "n": 1,
@@ -336,127 +336,168 @@
     "X": 30.0,
     "2": 21.1
    },
-   "forma": {
-    "local": "PPGEG",
-    "visitante": "EPGPP"
-   },
-   "datos_de": "2026-11-30T10:56:43+0100"
+   "datos_de": "2026-11-30T14:24:56+0100"
   }
  ],
  "columna": {
-  "quiniela_id": 1381,
-  "generada": "2026-11-28T10:52:31+0100",
-  "tipo": "reducida",
+  "quiniela_id": 1340,
+  "generada": "2026-11-26T12:58:19+0100",
+  "tipo": "condicionada",
   "estrategia": "arriesgada",
-  "apuestas": 16,
-  "coste": 12.0,
+  "apuestas": 37,
+  "coste": 27.75,
   "signos": [
    {
     "n": 1,
     "signo": "1",
     "tipo": "fijo",
-    "por_que": "La dinámica reciente también favorece al local, mejor en puntos de los últimos cinco partidos. El mercado coloca al Betis como claro favorito y el Rayo asoma con la Copa del Rey a tres días vista, un contexto que invita a rotaciones. El 81 % de las quinielas va con el Betis, 21 puntos más de lo que le dan las cuotas."
+    "por_que": "La racha reciente también cae del lado verdiblanco y la tarde en La Cartuja será seca y sin viento relevante, un escenario cómodo para el que manda con el balón. El Rayo tiene Copa del Rey ante el CE Europa en tres días y la señal de rotación es alta, un contexto poco favorable para sacar algo en Sevilla. El 77 % de las quinielas va con el Betis, 17 puntos más de lo que le dan las cuotas."
    },
    {
     "n": 2,
     "signo": "2",
     "tipo": "fijo",
-    "por_que": "El Málaga está atascado en puntos de los últimos cinco encuentros y el Athletic llega bastante mejor en esa comparación. Fuera de casa el conjunto bilbaíno rinde por encima de lo que ofrece La Rosaleda a su equipo en los cinco últimos partidos como local. La referencia del mercado apunta al visitante, que además persigue plaza europea a tres puntos. Fijo al 2, victoria del Athletic Club, el resultado con más probabilidad (56 %) y lo marca el 61 % del público."
+    "por_que": "El Athletic suma más que el Málaga tanto en las últimas cinco jornadas como en su balance a domicilio. El mercado coloca al visitante por delante pese a los kilómetros hasta La Rosaleda, y el clima no introduce ruido. El Málaga persigue la salvación a siete puntos, una distancia que resta impacto material inmediato incluso ganando. Fijo al 2, victoria del Athletic Club, el resultado con más probabilidad (56 %) y lo marca el 57 % del público."
    },
    {
     "n": 3,
     "signo": "2",
     "tipo": "fijo",
-    "por_que": "La distancia en la tabla es enorme entre un Elche hundido en zona de descenso y un Atlético instalado en la pelea alta. Los números de casa y fuera son demoledores: el Elche apenas rasca en el Martínez Valero y el Atlético es una máquina a domicilio en sus cinco últimas salidas. La racha de los últimos cinco y la lectura del mercado refuerzan al visitante. Hay mucha gente con el Atlético de Madrid: el 82 % de las quinielas, 17 puntos más de lo que le dan las cuotas."
+    "por_que": "Elche es 19º y Atlético 3º, con el visitante firmando un pleno casi perfecto de puntos fuera y el local prácticamente seco en casa. La forma reciente acompaña al equipo madrileño, que llega lanzado en las últimas cinco jornadas. El Elche tiene Copa ante el Cartagena en menos de tres días con señal de rotación alta, mientras el Atlético persigue el título a cinco puntos y no puede ceder. Hay mucha gente con el Atlético de Madrid: el 77 % de las quinielas, 13 puntos más de lo que le dan las cuotas."
    },
    {
     "n": 4,
     "signo": "1",
     "tipo": "fijo",
-    "por_que": "La racha reciente del Madrid es casi perfecta frente a un rival muy irregular. Con el título a tres puntos, el equipo blanco no tiene margen para ceder en casa. El 93 % de las quinielas va con el Real Madrid, 7 puntos más de lo que le dan las cuotas."
+    "por_que": "El Bernabéu recibe al Real Madrid con pleno de puntos en sus últimos cinco partidos como local frente a un Alavés casi en blanco a domicilio. El mercado dibuja uno de los escenarios más desequilibrados de la jornada y la racha blanca es inmejorable. Además, el local persigue el título a tres puntos y ganar le mete de lleno en la pelea. Va fijo al 1, victoria del Real Madrid, lo más probable del partido (86 %) y lo marca el 89 % del público."
    },
    {
     "n": 5,
-    "signo": "X2",
-    "tipo": "doble",
-    "por_que": "Mestalla no es un fortín: el Valencia suma un botín ínfimo en sus cinco últimos partidos en casa y Osasuna llega igualado en puntos de los últimos cinco. Ambos llegan descansados y sin desgaste acumulado, lo que refuerza un partido cerrado donde el empate y el triunfo navarro son las opciones jugadas. El Valencia es lo más jugado: lo lleva el 53 % de las quinielas, 9 puntos por encima de lo que dicen las cuotas."
+    "signo": "1X2",
+    "tipo": "triple",
+    "por_que": "Las rachas están igualadas y los balances de local y visitante son igual de pobres, así que el reparto del mercado es amplio entre las tres opciones. Ambos llegan con semana larga de descanso y con la Copa a cuatro días, lo que no inclina la balanza hacia ningún lado. El 51 % de las quinielas va con el Valencia, 8 puntos más de lo que le dan las cuotas."
    },
    {
     "n": 6,
     "signo": "2",
     "tipo": "fijo",
-    "por_que": "El líder visita a un Deportivo de media tabla y llega con mejor rendimiento tanto en los últimos cinco partidos como lejos de casa. El mercado es contundente con el signo visitante pese al largo desplazamiento hasta Riazor. Hay mucha gente con el Barcelona: el 87 % de las quinielas, 10 puntos más de lo que le dan las cuotas."
+    "por_que": "El líder visita Riazor con el mejor balance a domicilio de los últimos cinco desplazamientos y mejor racha que un Deportivo instalado en mitad de tabla. El Barcelona defiende el título con solo tres puntos de colchón, de modo que no hay margen para la relajación pese a la larga distancia de viaje. Fijo al 2, victoria del Barcelona, el resultado con más probabilidad (76 %) y lo marca el 81 % del público."
    },
    {
     "n": 7,
-    "signo": "12",
-    "tipo": "doble",
-    "por_que": "El mercado reparte casi a partes iguales entre triunfo celeste y triunfo amarillo, sin que ninguno de los dos aparezca como favorito claro. Celta rinde algo mejor en Balaídos que el Villarreal como visitante en los cinco últimos, pero la diferencia es corta y el partido pide ganador. Se abre para meter el Celta: 35 % de probabilidad y solo el 27 % del público lo marca, así que es el signo que más paga por acierto."
+    "signo": "1X2",
+    "tipo": "triple",
+    "por_que": "El Celta llega con una semana completa de descanso y mejor rendimiento en Balaídos, pero el Villarreal suma más en las últimas cinco jornadas: argumentos cruzados que justifican abrir el partido. Se abre para meter el Celta: 35 % de probabilidad y solo el 30 % del público lo marca, así que es el signo que más paga por acierto."
    },
    {
     "n": 8,
     "signo": "12",
     "tipo": "doble",
-    "por_que": "Los dos defienden puesto europeo con muy poco colchón, un contexto que empuja a ambos a buscar la victoria. El visitante llega con más días de descanso, lo que iguala el duelo entre dos equipos separados por apenas dos puestos en la tabla. La Real Sociedad es lo más jugado: lo lleva el 52 % de las quinielas, 7 puntos por encima de lo que dicen las cuotas."
+    "por_que": "Quinto contra sexto en la Reale Arena, con la Real mejor en casa y en forma reciente, y un Sevilla que llega descansado tras ocho días sin jugar. Los dos defienden plaza europea con colchones cortos, un marco que invita a que alguno se lleve los tres puntos: por eso se juegan la victoria local y la visitante. La fatiga es baja en ambos bandos, así que el partido debería jugarse a ritmo alto. La Real Sociedad es lo más jugado: lo lleva el 52 % de las quinielas, 7 puntos por encima de lo que dicen las cuotas."
    },
    {
     "n": 9,
-    "signo": "1",
-    "tipo": "fijo",
-    "por_que": "Las Palmas atraviesa su mejor momento de racha mientras el Andorra apenas ha sumado en los últimos cinco. El visitante afronta el viaje más largo de la jornada hasta el Gran Canaria. Con el play-off a un punto, el local tiene un premio inmediato si gana. El 79 % de las quinielas va con Las Palmas, 32 puntos más de lo que le dan las cuotas."
+    "signo": "1X2",
+    "tipo": "triple",
+    "por_que": "Las Palmas llega lanzado en las últimas cinco jornadas frente a un Andorra que apenas puntúa, pero el balance en casa del local no es tan sólido y el visitante rinde mejor fuera de lo que indica su racha. El cara a cara reciente está muy repartido y los dos se juegan mucho, el local por asaltar el play-off y el visitante por salir del pozo. Con el mercado prácticamente igualado entre empate y triunfo visitante, el partido se abre a los tres signos. El 76 % de las quinielas va con Las Palmas, 31 puntos más de lo que le dan las cuotas."
    },
    {
     "n": 10,
-    "signo": "1X",
-    "tipo": "doble",
-    "por_que": "El Albacete llega lanzado en los últimos cinco y rinde bien en el Carlos Belmonte, frente a un Tenerife flojo lejos de casa. Con la salvación a un solo punto, la urgencia es claramente manchega y una victoria le cruzaría la línea. El insular arrastra un desplazamiento muy largo y afronta el duelo con menos presión clasificatoria, escenario que hace jugable tanto el triunfo local como el reparto. El Albacete se juega menos de lo que dicen las cuotas: solo el 39 % de las quinielas."
+    "signo": "1",
+    "tipo": "fijo",
+    "por_que": "El Albacete llega en racha y con buen rendimiento en el Carlos Belmonte, mientras el Tenerife apenas rasca puntos lejos de casa. Al local le va la vida: persigue la salvación a un punto y ganar le pone por encima de la línea, con un nivel de urgencia muy superior al del visitante. A eso se suma el largo viaje insular del Tenerife hasta Albacete. Fijo al 1, victoria del Albacete, el resultado con más probabilidad (44 %) y solo lo marca el 39 % del público, así que está bien pagado."
    },
    {
     "n": 11,
     "signo": "1",
     "tipo": "fijo",
-    "por_que": "Ipurua sigue siendo terreno rentable para el Eibar y el historial reciente entre ambos cae del lado armero. Es un duelo directo por el play-off con el local a cero puntos de la zona, de modo que ganar le mete dentro. El mercado inclina la balanza hacia el equipo de casa pese a la mejor racha reciente del Burgos. Un solo signo (1, victoria del Eibar): nada sale más a menudo (52 %) y solo lo marca el 51 % del público, así que está bien pagado."
+    "por_que": "Ipurua es terreno fiable para el Eibar, que suma más en casa que el Burgos a domicilio y domina ligeramente el historial del enfrentamiento. Es un duelo directo por el play-off con el local pegado a la línea: ganar le mete dentro, y su nivel de urgencia es claramente mayor. El mercado mantiene al Eibar como referencia pese a que el Burgos llega con mejor racha. Un solo signo (1, victoria del Eibar): nada sale más a menudo (52 %) y solo lo marca el 50 % del público, así que está bien pagado."
    },
    {
     "n": 12,
-    "signo": "1X",
-    "tipo": "doble",
-    "por_que": "Contraste brutal de dinámicas: el Granada vuela en los últimos cinco y el Ceuta no ha sumado nada en ese tramo. En Los Cármenes el local es muy fiable y el visitante casi no puntúa fuera. El Ceuta llega con la salvación a nueve puntos y máxima necesidad, un factor que puede hacerle competir el partido aunque el Granada mande. Hay mucha gente con el Granada: el 87 % de las quinielas, 26 puntos más de lo que le dan las cuotas."
+    "signo": "1",
+    "tipo": "fijo",
+    "por_que": "Granada llega en una racha excelente y el Ceuta encadena cinco jornadas sin puntuar, con un balance a domicilio casi nulo. Los Cármenes es un escenario sólido para el local, que defiende play-off y puede abrir colchón con la victoria. El visitante persigue la salvación a nueve puntos, un abismo que hace muy cuesta arriba el viaje. Hay mucha gente con el Granada: el 83 % de las quinielas, 22 puntos más de lo que le dan las cuotas."
    },
    {
     "n": 13,
-    "signo": "12",
-    "tipo": "doble",
-    "por_que": "Mallorca y Castellón rinden idéntico en sus respectivos registros de casa y fuera en los cinco últimos, con el visitante en mejor racha general. El local defiende play-off sin ningún colchón y el visitante llega con el ascenso directo bien encarrilado, un duelo abierto en el que el mercado apenas separa a los dos ganadores. El precedente reciente entre ambos se saldó con un triunfo por bando y ningún reparto."
+    "signo": "1X2",
+    "tipo": "triple",
+    "por_que": "Son Moix recibe un pulso muy igualado: mismo rendimiento de Mallorca en casa que de Castellón fuera y un historial reciente repartido. El visitante llega con mejor racha, pero el local se juega mucho más porque defiende el play-off sin ningún colchón y ganar le daría aire. Con el mercado casi plano entre los tres resultados, lo coherente es abrir el partido por completo."
    },
    {
     "n": 14,
-    "signo": "1X",
-    "tipo": "doble",
-    "por_que": "El líder manda en casa con un registro muy alto en sus cinco últimos partidos en el Power Horse y mejor racha que el Sporting. La distancia en la tabla es amplia entre ambos. El Almería afronta el choque con un colchón muy cómodo en el ascenso directo mientras el Sporting pelea por entrar en play-off a un punto, lo que da aire a un reparto además del triunfo local. El Almería es lo más jugado: lo lleva el 76 % de las quinielas, 19 puntos por encima de lo que dicen las cuotas."
+    "signo": "1",
+    "tipo": "fijo",
+    "por_que": "El líder recibe al Sporting con un rendimiento como local muy superior al del visitante a domicilio y mejor racha en las últimas cinco jornadas. El Almería defiende el ascenso directo con amplio margen y el mercado le sitúa por delante en el Power Horse Stadium. Los dos equipos llegan frescos y sin acumulación de partidos, así que el factor físico no corrige la diferencia de nivel. El Almería es lo más jugado: lo lleva el 72 % de las quinielas, 16 puntos por encima de lo que dicen las cuotas."
    }
   ],
-  "pleno15": "2-1",
+  "pleno15": "2-0",
+  "condiciones": {
+   "partidos": [
+    5,
+    7,
+    8,
+    9,
+    13
+   ],
+   "variantes": [
+    4,
+    5
+   ],
+   "equis": [
+    2,
+    3,
+    4
+   ],
+   "doses": [
+    1,
+    2,
+    3
+   ]
+  },
   "columnas": [
-   "1221X211111111",
-   "1221X211111X2X",
-   "122122221X1111",
-   "122122221X1X2X",
-   "12212221111X11",
-   "1221222111112X",
-   "1221X2121X1X11",
-   "1221X2121X112X",
-   "12212212111121",
-   "12212212111X1X",
-   "1221X2211X1121",
-   "1221X2211X1X1X",
-   "122122111X111X",
-   "122122111X1X21",
-   "1221X22211111X",
-   "1221X222111X21"
+   "122112X2X111X1",
+   "122112X2X11121",
+   "122112X22111X1",
+   "12211222X111X1",
+   "1221X212X111X1",
+   "1221X212X11121",
+   "1221X2122111X1",
+   "1221X2X1X11121",
+   "1221X2X12111X1",
+   "1221X2X1211121",
+   "1221X2X21111X1",
+   "1221X2X2111121",
+   "1221X2X2X11111",
+   "1221X2X2X111X1",
+   "1221X2X2X11121",
+   "1221X2X2211111",
+   "1221X2X22111X1",
+   "1221X2X2211121",
+   "1221X221X111X1",
+   "1221X221X11121",
+   "1221X2212111X1",
+   "1221X2221111X1",
+   "1221X222X11111",
+   "1221X222X111X1",
+   "1221X222X11121",
+   "1221X2222111X1",
+   "12212212X111X1",
+   "122122X1X111X1",
+   "122122X1X11121",
+   "122122X12111X1",
+   "122122X21111X1",
+   "122122X2X11111",
+   "122122X2X111X1",
+   "122122X2X11121",
+   "122122X22111X1",
+   "12212221X111X1",
+   "12212222X111X1"
   ],
+  "hilo": "https://x.com/appQuiniAI/status/2125928564000424170",
   "jugados": 14,
-  "aciertos_cubiertos": 11,
-  "mejor_boleto": 10
+  "aciertos_cubiertos": 12,
+  "mejor_boleto": 12
  }
 }

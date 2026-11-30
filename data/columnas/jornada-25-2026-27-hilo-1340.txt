@@ -1,0 +1,497 @@
+QuiniAI · Informe privado
+
+
+
+
+         QuiniAI · Informe Privado de IA Avanzada
+                                                   Jornada 25
+
+
+    Condicionada                Arriesgada                      27,75 €                        37
+            JUGADA                   ESTRATEGIA                    COSTE                     APUESTAS
+
+
+
+
+ Análisis de la jornada
+ La jornada tiene un bloque de locales muy marcados en Primera, con Real Madrid y Betis apoyados en
+ balances domésticos impecables frente a visitantes que apenas puntúan fuera. En Segunda, la clave está
+ en quién se juega más: Albacete y Eibar atacan la línea que persiguen, mientras el Ceuta aparece hundido
+ y sin puntos recientes. Riesgo principal: para ahorrar columnas, la condicionada solo juega las
+ combinaciones con entre 2 y 4 empates, entre 1 y 3 victorias visitantes y entre 4 y 5 resultados distintos
+ de la victoria local en Valencia-Osasuna, Celta-Villarreal, R.Sociedad-Sevilla, Las Palmas-Andorra FC y
+ Mallorca-Castellón. Si el resultado se sale de ahí, el boleto no tiene premio aunque cada signo esté
+ cubierto; por eso el filtro deja dentro los resultados más probables.
+
+
+ La jugada final
+ Quiniela condicionada: 37 apuestas · 27,75 €.
+
+ Partidos abiertos: Valencia-Osasuna, Celta-Villarreal, R.Sociedad-Sevilla, Las Palmas-Andorra FC,
+ Mallorca-Castellón.
+
+ Base de 162 combinaciones → 37 apuestas (el filtro quita el 77 %).
+
+ Filtros, contados entre los partidos abiertos: signos distintos del 1, de 4 a 5; empates, de 2 a 4; victorias
+ visitantes, de 1 a 3.
+
+ Los filtros se cuentan solo entre los 5 partidos del grupo C; los partidos cerrados no suman variantes,
+ empates ni visitantes.
+
+ Variantes: se juegan las columnas con entre 4 y 5 signos distintos del 1 entre esos 5 partidos (se
+ descartan las que llevan de 0 a 3).
+
+ Empates: se juegan las columnas con entre 2 y 4 empates entre esos 5 partidos (se descartan las que
+ llevan 0 o 1).
+
+ Visitantes: se juegan las columnas con entre 1 y 3 victorias visitantes entre esos 5 partidos (se descartan
+ las que llevan 0, 4 o 5).
+
+ Contando también los partidos de signo fijo, cada columna lleva de 2 a 4 empates y de 4 a 6 victorias
+ visitantes (doses) en los 14 partidos. Una jornada así suele dejar unos 3,3 empates y 4,5 doses: el rango
+ de empates recoge el 66 % de los casos y el de doses, el 63 %.
+
+
+ ¿Por qué esta jugada?
+    Con 1 doble y 4 triples, tu jugada tiene 162 combinaciones posibles. Jugarlas todas
+    costaría 121,50 €. La condicionada juega 37 de esas 162 (23%) por 27,75 €.
+
+
+    Por qué esta arquitectura y no otra. Has elegido tú el tipo de jugada. Jugada
+    condicionada de 37 apuestas (27,75 €) con 1 doble y 4 triples. Se han analizado las
+    probabilidades de cada partido. Una jornada como esta suele dejar unos 3,3 empates; la
+    jugada cubre la X en 4 partidos con opciones de empate. Contando también los partidos de
+    signo fijo, cada columna lleva de 2 a 4 empates y de 4 a 6 victorias visitantes (doses) en los
+    14 partidos. Es la mejor condicionada que cabe en tu presupuesto según el cálculo.
+
+
+
+
+                                                                                                         Página 1
+QuiniAI · Informe privado
+
+
+
+    Por qué estos filtros: no son un número elegido a ojo. Tus partidos abiertos pueden
+    producir entre 0 y 5 variantes —signos distintos del 1—, entre 0 y 4 empates y entre 0 y 5
+    victorias visitantes. De ahí, el filtro recorta: en variantes se descartan las columnas con 0, 1,
+    2 o 3; en empates se descartan las columnas con 0 o 1; en visitantes se descartan las
+    columnas con 0, 4 o 5. Si tus signos aciertan, el filtro deja pasar el 13,9% de los resultados
+    posibles. Se dejan fuera los menos probables para pagar menos columnas.
+
+    El reverso, que conviene saber: si el resultado real cae dentro de tus signos pero fuera del
+    filtro, la condicionada no cobra. Es el precio de jugar menos columnas.
+
+
+ ¿Dónde me separo del consenso?
+    De 14 partidos: 9 van al favorito del público con signo único, 5 se cubren con doble o triple y
+    ningún fijo se aparta del favorito. Donde arriesga es abriendo cobertura, no cambiando el
+    signo.
+
+    En los partidos claros seguir al favorito es la decisión correcta, no pereza: separarse ahí
+    cuesta dinero y no compra nada.
+
+ Los 5 múltiples cubren el favorito y algún signo más.
+
+
+ Análisis partido a partido
+              1. Betis vs Rayo
+      1       Primera División
+
+ Reparto LAE 1 77% · X 15% · 2 8% | Cuotas (Pinnacle) 1,62 / 4,39 / 5,24 | Confianza 60%
+
+ La racha reciente también cae del lado verdiblanco y la tarde en La Cartuja será seca y sin viento
+ relevante, un escenario cómodo para el que manda con el balón.
+
+ El Rayo tiene Copa del Rey ante el CE Europa en tres días y la señal de rotación es alta, un contexto poco
+ favorable para sacar algo en Sevilla.
+
+ El 77 % de las quinielas va con el Betis, 17 puntos más de lo que le dan las cuotas.
+
+    Fijo al 1: el mercado le da el 59,6% frente al 22% del siguiente signo. Con 37,6 puntos de
+    diferencia, abrir aquí sería pagar por una duda que los números no recogen. El público de
+    LAE lo juega 77/15/8, con el 1 sobrejugado: si sale, se cobra con mucha gente.
+
+
+
+
+                                                                                                      Página 2
+QuiniAI · Informe privado
+
+
+
+             2. Málaga vs Ath.Club
+      2      Primera División
+
+ Reparto LAE 1 18% · X 25% · 2 57% | Cuotas (Pinnacle) 4,89 / 3,93 / 1,74 | Confianza 56%
+
+ El Athletic suma más que el Málaga tanto en las últimas cinco jornadas como en su balance a domicilio.
+
+ El mercado coloca al visitante por delante pese a los kilómetros hasta La Rosaleda, y el clima no introduce
+ ruido.
+
+ El Málaga persigue la salvación a siete puntos, una distancia que resta impacto material inmediato incluso
+ ganando.
+
+ Fijo al 2, victoria del Athletic Club, el resultado con más probabilidad (56 %) y lo marca el 57 % del
+ público.
+
+    Fijo al 2: el mercado le da el 55,6% frente al 24,6% del siguiente signo. Con 31 puntos de
+    diferencia, abrir aquí sería pagar por una duda que los números no recogen. El público de
+    LAE lo juega 18/25/57.
+
+
+             3. Elche vs At.Madrid
+      2      Primera División
+
+ Reparto LAE 1 10% · X 13% · 2 77% | Cuotas (Pinnacle) 6,28 / 4,79 / 1,50 | Confianza 64%
+
+ Elche es 19º y Atlético 3º, con el visitante firmando un pleno casi perfecto de puntos fuera y el local
+ prácticamente seco en casa.
+
+ La forma reciente acompaña al equipo madrileño, que llega lanzado en las últimas cinco jornadas.
+
+ El Elche tiene Copa ante el Cartagena en menos de tres días con señal de rotación alta, mientras el
+ Atlético persigue el título a cinco puntos y no puede ceder.
+
+ Hay mucha gente con el Atlético de Madrid: el 77 % de las quinielas, 13 puntos más de lo que le dan las
+ cuotas.
+
+    Fijo al 2: 64,4% según el mercado, 44,2 puntos por encima del siguiente signo; cubrirlo solo
+    encarecería la jugada. El 2 está sobrejugado en LAE (10/13/77): si sale, el premio se reparte
+    entre muchos.
+
+
+             4. R.Madrid vs Alavés
+      1      Primera División
+
+ Reparto LAE 1 89% · X 6% · 2 5% | Cuotas (Pinnacle) 1,13 / 10,48 / 19,13 | Confianza 86%
+
+ El Bernabéu recibe al Real Madrid con pleno de puntos en sus últimos cinco partidos como local frente a
+ un Alavés casi en blanco a domicilio.
+
+ El mercado dibuja uno de los escenarios más desequilibrados de la jornada y la racha blanca es
+ inmejorable.
+
+ Además, el local persigue el título a tres puntos y ganar le mete de lleno en la pelea.
+
+ Va fijo al 1, victoria del Real Madrid, lo más probable del partido (86 %) y lo marca el 89 % del público.
+
+    Fijo al 1: 85,7% según el mercado, 76,5 puntos por encima del siguiente signo; cubrirlo solo
+    encarecería la jugada. En LAE se juega 89/6/5.
+
+
+
+
+                                                                                                           Página 3
+QuiniAI · Informe privado
+
+
+
+             5. Valencia vs Osasuna
+    1X2      Primera División
+             Grupo C
+
+ Reparto LAE 1 51% · X 32% · 2 17% | Cuotas (Pinnacle) 2,23 / 3,26 / 3,62
+
+ Las rachas están igualadas y los balances de local y visitante son igual de pobres, así que el reparto del
+ mercado es amplio entre las tres opciones.
+
+ Ambos llegan con semana larga de descanso y con la Copa a cuatro días, lo que no inclina la balanza
+ hacia ningún lado.
+
+ El 51 % de las quinielas va con el Valencia, 8 puntos más de lo que le dan las cuotas.
+
+    Triple: no se descarta ningún signo. Según el mercado el partido queda en 43,5/29,7/26,8 y
+    el más votado no pasa del 43,5%, así que se cubre entero a costa de triplicar las
+    combinaciones. En LAE se juega 51/32/17.
+
+
+             6. Deportivo vs Barcelona
+      2      Primera División
+
+ Reparto LAE 1 10% · X 9% · 2 81% | Cuotas (Pinnacle) 8,87 / 6,98 / 1,23 | Confianza 76%
+
+ El líder visita Riazor con el mejor balance a domicilio de los últimos cinco desplazamientos y mejor racha
+ que un Deportivo instalado en mitad de tabla.
+
+ El Barcelona defiende el título con solo tres puntos de colchón, de modo que no hay margen para la
+ relajación pese a la larga distancia de viaje.
+
+ Fijo al 2, victoria del Barcelona, el resultado con más probabilidad (76 %) y lo marca el 81 % del público.
+
+    Fijo al 2, con margen: el mercado lo pone en el 76,1% y el siguiente signo se queda en el
+    13,4%. El reparto del público queda en 10/9/81.
+
+
+             7. Celta vs Villarreal
+    1X2      Primera División
+             Grupo C
+
+ Reparto LAE 1 30% · X 33% · 2 37% | Cuotas (Pinnacle) 2,78 / 3,59 / 2,55
+
+ El Celta llega con una semana completa de descanso y mejor rendimiento en Balaídos, pero el Villarreal
+ suma más en las últimas cinco jornadas: argumentos cruzados que justifican abrir el partido.
+
+ Se abre para meter el Celta: 35 % de probabilidad y solo el 30 % del público lo marca, así que es el signo
+ que más paga por acierto.
+
+    Triple: no se descarta ningún signo. Según el mercado el partido queda en 34,9/27/38,1 y el
+    más votado no pasa del 38,1%, así que se cubre entero a costa de triplicar las
+    combinaciones. El reparto del público queda en 30/33/37.
+
+
+
+
+                                                                                                       Página 4
+QuiniAI · Informe privado
+
+
+
+             8. R.Sociedad vs Sevilla
+     12      Primera División
+             Grupo C
+
+ Reparto LAE 1 52% · X 30% · 2 18% | Cuotas (Pinnacle) 2,15 / 3,82 / 3,30 | Cubre 75%
+
+ Quinto contra sexto en la Reale Arena, con la Real mejor en casa y en forma reciente, y un Sevilla que
+ llega descansado tras ocho días sin jugar.
+
+ Los dos defienden plaza europea con colchones cortos, un marco que invita a que alguno se lleve los tres
+ puntos: por eso se juegan la victoria local y la visitante.
+
+ La fatiga es baja en ambos bandos, así que el partido debería jugarse a ritmo alto.
+
+ La Real Sociedad es lo más jugado: lo lleva el 52 % de las quinielas, 7 puntos por encima de lo que dicen
+ las cuotas.
+
+    Doble al 12: cubre al favorito (1, 45,2%) y añade el segundo signo como red. Solo se
+    descarta el X, con un 25,4% que no compensa el coste de cubrirlo también. Ojo, porque el
+    boleto público pone el X por delante del 2 (30% frente a 18%) y las cuotas lo ven al revés
+    (25,4% y 29,4%). El doble sigue al mercado, no al reparto: si el público acierta esta vez, este
+    es el partido que rompe la columna.
+
+
+             9. Las Palmas vs Andorra FC
+    1X2      Segunda División
+             Grupo C
+
+ Reparto LAE 1 76% · X 15% · 2 9% | Cuotas (Pinnacle) 2,13 / 3,45 / 3,48
+
+ Las Palmas llega lanzado en las últimas cinco jornadas frente a un Andorra que apenas puntúa, pero el
+ balance en casa del local no es tan sólido y el visitante rinde mejor fuera de lo que indica su racha.
+
+ El cara a cara reciente está muy repartido y los dos se juegan mucho, el local por asaltar el play-off y el
+ visitante por salir del pozo.
+
+ Con el mercado prácticamente igualado entre empate y triunfo visitante, el partido se abre a los tres
+ signos.
+
+ El 76 % de las quinielas va con Las Palmas, 31 puntos más de lo que le dan las cuotas.
+
+    Triple: no se descarta ningún signo. El mercado lo deja en 44,9/27,7/27,5: con el favorito en
+    el 44,9%, merece la pena cubrir los tres signos. El 1 está sobrejugado en LAE (76/15/9): si
+    sale, el premio se reparte entre muchos.
+
+
+
+
+                                                                                                        Página 5
+QuiniAI · Informe privado
+
+
+
+             10. Albacete vs Tenerife
+      1      Segunda División
+
+ Reparto LAE 1 39% · X 34% · 2 27% | Cuotas (Pinnacle) 2,19 / 3,27 / 3,50 | Confianza 44%
+
+ El Albacete llega en racha y con buen rendimiento en el Carlos Belmonte, mientras el Tenerife apenas
+ rasca puntos lejos de casa.
+
+ Al local le va la vida: persigue la salvación a un punto y ganar le pone por encima de la línea, con un nivel
+ de urgencia muy superior al del visitante.
+
+ A eso se suma el largo viaje insular del Tenerife hasta Albacete.
+
+ Fijo al 1, victoria del Albacete, el resultado con más probabilidad (44 %) y solo lo marca el 39 % del
+ público, así que está bien pagado.
+
+    Fijo al 1: el mercado le da el 43,6% y el siguiente signo se queda en el 29,2%. Hay margen
+    para cerrarlo sin cubrir, aunque 14,4 puntos de ventaja no lo convierten en un fijo intocable.
+
+
+             11. Eibar vs Burgos
+      1      Segunda División
+
+ Reparto LAE 1 50% · X 32% · 2 18% | Cuotas (Pinnacle) 1,84 / 3,35 / 4,82 | Confianza 52%
+
+ Ipurua es terreno fiable para el Eibar, que suma más en casa que el Burgos a domicilio y domina
+ ligeramente el historial del enfrentamiento.
+
+ Es un duelo directo por el play-off con el local pegado a la línea: ganar le mete dentro, y su nivel de
+ urgencia es claramente mayor.
+
+ El mercado mantiene al Eibar como referencia pese a que el Burgos llega con mejor racha.
+
+ Un solo signo (1, victoria del Eibar): nada sale más a menudo (52 %) y solo lo marca el 50 % del público,
+ así que está bien pagado.
+
+    Fijo al 1: el mercado le da el 51,8% y el siguiente signo se queda en el 28,4%. Hay margen
+    para cerrarlo sin cubrir, aunque 23,4 puntos de ventaja no lo convierten en un fijo intocable.
+
+
+             12. Granada vs Ceuta
+      1      Segunda División
+
+ Reparto LAE 1 83% · X 10% · 2 7% | Cuotas (Pinnacle) 1,55 / 4,35 / 5,58 | Confianza 61%
+
+ Granada llega en una racha excelente y el Ceuta encadena cinco jornadas sin puntuar, con un balance a
+ domicilio casi nulo.
+
+ Los Cármenes es un escenario sólido para el local, que defiende play-off y puede abrir colchón con la
+ victoria.
+
+ El visitante persigue la salvación a nueve puntos, un abismo que hace muy cuesta arriba el viaje.
+
+ Hay mucha gente con el Granada: el 83 % de las quinielas, 22 puntos más de lo que le dan las cuotas.
+
+    Fijo al 1, con margen: el mercado lo pone en el 61,2% y el siguiente signo se queda en el
+    21,8%. Con el 1 cargado por el público (83/10/7), acertarlo apenas distingue el boleto.
+
+
+
+
+                                                                                                           Página 6
+QuiniAI · Informe privado
+
+
+
+             13. Mallorca vs Castellón
+    1X2      Segunda División
+             Grupo C
+
+ Reparto LAE 1 36% · X 31% · 2 33% | Cuotas (Pinnacle) 2,34 / 3,25 / 3,21
+
+ Son Moix recibe un pulso muy igualado: mismo rendimiento de Mallorca en casa que de Castellón fuera y
+ un historial reciente repartido.
+
+ El visitante llega con mejor racha, pero el local se juega mucho más porque defiende el play-off sin ningún
+ colchón y ganar le daría aire.
+
+ Con el mercado casi plano entre los tres resultados, lo coherente es abrir el partido por completo.
+
+    Triple: no se descarta ningún signo. El mercado lo deja en 40,8/29,4/29,8: con el favorito en
+    el 40,8%, merece la pena cubrir los tres signos.
+
+
+             14. Almería vs Sporting
+      1      Segunda División
+
+ Reparto LAE 1 72% · X 17% · 2 11% | Cuotas (Pinnacle) 1,69 / 3,90 / 4,87 | Confianza 56%
+
+ El líder recibe al Sporting con un rendimiento como local muy superior al del visitante a domicilio y mejor
+ racha en las últimas cinco jornadas.
+
+ El Almería defiende el ascenso directo con amplio margen y el mercado le sitúa por delante en el Power
+ Horse Stadium.
+
+ Los dos equipos llegan frescos y sin acumulación de partidos, así que el factor físico no corrige la
+ diferencia de nivel.
+
+ El Almería es lo más jugado: lo lleva el 72 % de las quinielas, 16 puntos por encima de lo que dicen las
+ cuotas.
+
+    Fijo al 1. El mercado le da el 56,2% y deja el siguiente signo en el 24,3%: no hay duda que
+    pagar con más columnas. Con el 1 cargado por el público (72/17/11), acertarlo apenas
+    distingue el boleto.
+
+
+ Pleno al 15
+ Marcador propuesto: 2 - 0
+
+ Lectura del Pleno al 15
+
+ Pleno al 15 Espanyol - Getafe: se juega el marcador 2-0. El mercado da un 47% a la victoria local, un 30%
+ al empate y un 23% a la victoria visitante.
+
+ El 2-0 va con el resultado que más ve el mercado (la victoria de Espanyol, 47%).
+
+ Las columnas a jugar
+ 37 columnas · 27,75 €. Cada columna es una apuesta: léela de arriba abajo (partidos 1 a 14). El Pleno al
+ 15 es el mismo en todas: 2 - 0.
+
+
+
+
+                                                                                                        Página 7
+QuiniAI · Informe privado
+
+
+
+     Partido   1   2   3    4   5     6       7       8       9       10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+
+        1      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+        2      2   2   2    2   2     2       2       2       2       2       2       2       2       2       2       2       2       2       2   2   2   2   2   2
+
+        3      2   2   2    2   2     2       2       2       2       2       2       2       2       2       2       2       2       2       2   2   2   2   2   2
+
+        4      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+        5      1   1   1    1   X     X       X       X       X       X       X       X       X       X       X       X       X       X       X   X   X   X   X   X
+
+        6      2   2   2    2   2     2       2       2       2       2       2       2       2       2       2       2       2       2       2   2   2   2   2   2
+
+        7      X   X   X    2   1     1       1       X       X       X       X       X       X       X       X       X       X       X       2   2   2   2   2   2
+
+        8      2   2   2    2   2     2       2       1       1       1       2       2       2       2       2       2       2       2       1   1   1   2   2   2
+
+        9      X   X   2    X   X     X       2       X       2       2       1       1       X       X       X       2       2       2       X   X   2   1   X   X
+
+       10      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+       11      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+       12      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+       13      X   2   X    X   X     2       X       2       X       2       X       2       1       X       2       1       X       2       X   2   X   X   1   X
+
+       14      1   1   1    1   1     1       1       1       1       1       1       1       1       1       1       1       1       1       1   1   1   1   1   1
+
+
+                            Partido       25 26 27 28 29 30 31 32 33 34 35 36 37
+
+                                1         1       1       1       1       1       1       1       1       1       1       1       1       1
+
+                                2         2       2       2       2       2       2       2       2       2       2       2       2       2
+
+                                3         2       2       2       2       2       2       2       2       2       2       2       2       2
+
+                                4         1       1       1       1       1       1       1       1       1       1       1       1       1
+
+                                5         X       X       2       2       2       2       2       2       2       2       2       2       2
+
+                                6         2       2       2       2       2       2       2       2       2       2       2       2       2
+
+                                7         2       2       1       X       X       X       X       X       X       X       X       2       2
+
+                                8         2       2       2       1       1       1       2       2       2       2       2       1       2
+
+                                9         X       2       X       X       X       2       1       X       X       X       2       X       X
+
+                                10        1       1       1       1       1       1       1       1       1       1       1       1       1
+
+                                11        1       1       1       1       1       1       1       1       1       1       1       1       1
+
+                                12        1       1       1       1       1       1       1       1       1       1       1       1       1
+
+                                13        2       X       X       X       2       X       X       1       X       2       X       X       X
+
+                                14        1       1       1       1       1       1       1       1       1       1       1       1       1
+
+
+
+
+                                                                                                                                                                  Página 8
+

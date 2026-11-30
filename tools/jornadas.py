@@ -17,6 +17,15 @@ Dos pasos, separados a propósito:
   2) html: genera /pronosticos-quiniela/ (índice), una página por jornada,
      y reescribe sitemap.xml. Sin red.
 
+  columna: carga la columna de una avanzada que ya no está en el backend
+     (las no aceptadas se borran) desde una copia local: JSON del admin +
+     PDF o texto del informe. Ejemplo (J25):
+       python3 tools/jornadas.py columna 25 --json data/columnas/jornada-25-2026-27-hilo-1340.json \
+         --texto data/columnas/jornada-25-2026-27-hilo-1340.txt --hilo URL_DEL_HILO
+     Ojo: la columna de la casa de la J25 es la condicionada 1340 del hilo de
+     apertura de X (37 apuestas, 27,75 €), NO la reducida 1381.
+     «datos» sin --quiniela conserva la columna que ya haya en la foto.
+
 Uso típico cada semana:
   python3 tools/jornadas.py datos 27
   python3 tools/jornadas.py datos 27 --quiniela 1400   # si hay columna de la casa
@@ -198,6 +207,10 @@ def cmd_datos(args) -> None:
 def columna_desde_quiniela(qid: int, jornada: int) -> dict:
     """Columna de una avanzada YA generada (lectura admin; no genera ni cobra)."""
     d = _get(f"{BACKEND}/admin/quiniela/{qid}", admin=True)
+    return _columna_desde_admin(d, qid, jornada, _columnas_pdf((d.get("fila") or {}).get("pdf_url")))
+
+
+def _columna_desde_admin(d: dict, qid: int, jornada: int, cols: list[str] | None) -> dict:
     fila = d.get("fila") or {}
     if int(fila.get("jornada") or 0) != jornada:
         sys.exit(f"La quiniela {qid} es de la jornada {fila.get('jornada')}, no de la {jornada}")
@@ -220,10 +233,35 @@ def columna_desde_quiniela(qid: int, jornada: int) -> dict:
         "coste": r.get("presupuesto_estimado"), "signos": sorted(preds, key=lambda x: x["n"]),
         "pleno15": f"{r.get('pleno15_local')}-{r.get('pleno15_visitante')}" if r.get("pleno15_local") is not None else None,
     }
-    cols = _columnas_pdf(fila.get("pdf_url"))
+    if r.get("tipo_quiniela") == "condicionada" and r.get("cond_ids"):
+        col["condiciones"] = {"partidos": [int(x) for x in r["cond_ids"]], **(r.get("condiciones") or {})}
     if cols:
+        if col.get("apuestas") and len(cols) != int(col["apuestas"]):
+            sys.exit(f"El PDF trae {len(cols)} columnas y la quiniela dice {col['apuestas']}")
         col["columnas"] = cols
     return col
+
+
+def cmd_columna(args) -> None:
+    """Columna de una avanzada ya BORRADA del backend, desde una copia local
+    (JSON del endpoint admin + texto o PDF del informe). Sin red."""
+    j = int(args.jornada)
+    path = next(DATA.glob(f"jornada-{j}-*.json"), None)
+    if not path:
+        sys.exit("Primero: datos " + str(j))
+    snap = json.loads(path.read_text())
+    d = json.loads(Path(args.json).read_text())
+    qid = int((d.get("fila") or {}).get("id") or 0)
+    src = Path(args.texto)
+    txt = subprocess.run(["pdftotext", "-layout", str(src), "-"], capture_output=True, text=True, check=True).stdout \
+        if src.suffix.lower() == ".pdf" else src.read_text()
+    col = _columna_desde_admin(d, qid, j, _columnas_desde_texto(txt))
+    if args.hilo:
+        col["hilo"] = args.hilo
+    snap["columna"] = col
+    _puntuar(snap)
+    path.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
+    print(f"ok {path.relative_to(ROOT)}: columna {qid}, {len(col.get('columnas') or [])} columnas")
 
 
 def _columnas_pdf(url: str | None):
@@ -237,14 +275,25 @@ def _columnas_pdf(url: str | None):
     except Exception as exc:  # pdftotext ausente o PDF caducado: se publica sin columnas
         print(f"aviso: sin columnas del PDF ({exc})")
         return None
-    filas = []
+    return _columnas_desde_texto(txt)
+
+
+def _columnas_desde_texto(txt: str):
+    """Tablas «Partido 1..14 × columnas» del informe; puede venir en varios bloques."""
+    filas: dict[int, list[list[str]]] = {}
     for l in txt.splitlines():
         m = re.match(r"\s+(\d{1,2})\s+((?:[12X]\s+)+[12X])\s*$", l)
         if m and 1 <= int(m.group(1)) <= 14:
-            filas.append(m.group(2).split())
-    if len(filas) != 14 or len({len(f) for f in filas}) != 1:
+            filas.setdefault(int(m.group(1)), []).append(m.group(2).split())
+    if sorted(filas) != list(range(1, 15)) or len({len(v) for v in filas.values()}) != 1:
         return None
-    return ["".join(c) for c in zip(*filas)]
+    cols = []
+    for b in range(len(filas[1])):
+        bloque = [filas[n][b] for n in range(1, 15)]
+        if len({len(x) for x in bloque}) != 1:
+            return None
+        cols += ["".join(c) for c in zip(*bloque)]
+    return cols
 
 
 def _puntuar(snap: dict) -> None:
@@ -292,6 +341,10 @@ def _rango_txt(snap) -> str:
 
 def _num(v: float) -> str:
     return (f"{v:.0f}" if float(v).is_integer() else f"{v:.1f}").replace(".", ",")
+
+
+def _euros(v: float) -> str:
+    return f"{v:.0f}" if float(v).is_integer() else f"{v:.2f}".replace(".", ",")
 
 
 def _cuota(v: float) -> str:
@@ -377,15 +430,17 @@ def _resumen_columna(snap) -> str:
     if not col:
         return ""
     by = {p["n"]: p for p in snap["partidos"]}
-    fijos, multiples, contra = [], [], []
+    fijos, dobles, triples, contra = [], [], [], []
     for s in col["signos"]:
         p = by.get(s["n"])
         if not p or s["n"] > 14:
             continue
         if len(s["signo"]) == 1:
             fijos.append(f"{_partido(p)} ({s['signo']})")
+        elif len(s["signo"]) == 2:
+            dobles.append(f"{_partido(p)} ({s['signo']})")
         else:
-            multiples.append(f"{_partido(p)} ({s['signo']})")
+            triples.append(_partido(p))
         if p.get("lae"):
             fs, fv = _fav(p["lae"])
             if fs not in s["signo"]:
@@ -397,12 +452,29 @@ def _resumen_columna(snap) -> str:
     if col.get("apuestas"):
         cab += f" de {col['apuestas']} apuestas"
     if col.get("coste"):
-        cab += f" ({_num(float(col['coste']))} €)"
+        cab += f" ({_euros(float(col['coste']))} €)"
     if perfil:
         cab += f", perfil {perfil}"
-    partes.append(f"<p><strong>{e(cab)}.</strong> {len(fijos)} partidos con un solo signo y {len(multiples)} con doble o triple.</p>")
-    if multiples:
-        partes.append(f"<p><strong>Dónde se cubre:</strong> {e(', '.join(multiples))}.</p>")
+    partes.append(f"<p><strong>{e(cab)}.</strong> {len(fijos)} partidos con un solo signo, {len(dobles)} con doble y {len(triples)} con triple.</p>")
+    if triples:
+        partes.append(f"<p><strong>Triples:</strong> {e(', '.join(triples))}.</p>")
+    if dobles:
+        partes.append(f"<p><strong>Dobles:</strong> {e(', '.join(dobles))}.</p>")
+    cond = col.get("condiciones")
+    if cond and cond.get("partidos"):
+        comb = 1
+        for x in col["signos"]:
+            if x["n"] <= 14:
+                comb *= max(1, len(x["signo"]))
+        nombres = ", ".join(_partido(by[n]) for n in cond["partidos"] if n in by)
+        def _r(v, txt):
+            v = sorted(v or [])
+            if not v:
+                return ""
+            return f"{v[0]} {txt}" if len(v) == 1 else f"entre {v[0]} y {v[-1]} {txt}"
+        reglas = [x for x in (_r(cond.get("variantes"), "signos que no son el 1"), _r(cond.get("equis"), "empates"), _r(cond.get("doses"), "doses")) if x]
+        txt = f"De las {comb} combinaciones de esos signos se queda con {col.get('apuestas')}. Solo filtra los {len(cond['partidos'])} partidos abiertos ({nombres}): en ellos pide " + ", ".join(reglas[:-1]) + (" y " if len(reglas) > 1 else "") + reglas[-1] + "."
+        partes.append(f"<p><strong>El filtro:</strong> {e(txt)}</p>")
     if contra:
         partes.append(f"<p><strong>Dónde se aparta del público:</strong> {e('; '.join(contra))}.</p>")
     else:
@@ -542,7 +614,8 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
     out.append('<section class="alt"><div class="wrap"><h2>La columna de la IA</h2>')
     if col:
         gen = _hora_txt(col.get("generada") or "")
-        out.append(f'<p class="sub">Generada por QuiniAI el {e(gen)} (hora de Madrid), antes del primer partido. Es una de las quinielas avanzadas de la app, tal cual salió.</p>')
+        hilo = f' Es la que publicamos en <a href="{e(col["hilo"])}">el hilo de apertura de la jornada en X</a>.' if col.get("hilo") else ""
+        out.append(f'<p class="sub">Generada por QuiniAI el {e(gen)} (hora de Madrid), antes del primer partido, con la quiniela avanzada de la app tal cual salió.{hilo}</p>')
         out.append('<div class="nota">' + _resumen_columna(snap) + "</div>")
     else:
         primero = min((p for p in ps if _fecha(p.get("fecha"))), key=lambda p: (_fecha(p["fecha"]), p.get("hora") or ""), default=None)
@@ -567,7 +640,7 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
         elif p["n"] == 15 and p.get("marcador"):
             res = f'<span class="res">{e(p["marcador"])}</span>'
         out.append(f'<li class="partido" id="partido-{p["n"]}">')
-        out.append(f'<div class="ph"><span class="num">{p["n"] if p["n"] < 15 else "P15"}</span><h3>{e(_partido(p))}</h3>{res}</div>')
+        out.append(f'<div class="ph"><span class="num">{p["n"]}</span><h3>{e(_partido(p))}</h3>{res}</div>')
         out.append(f'<p class="cuando">{e(cuando[0].upper() + cuando[1:] if cuando else "")}{" · Pleno al 15" if p["n"] == 15 else ""}</p>')
         if p["n"] != 15:
             out.append(f'<div class="fila"><span class="et">Quinielas (LAE)</span>{_barra(p.get("lae"))}</div>')
@@ -740,9 +813,14 @@ def main():
     a.add_argument("jornada", type=int)
     a.add_argument("--temporada", type=int, default=2026)
     a.add_argument("--quiniela", type=int, help="id de una avanzada ya guardada (solo lectura)")
+    c = sub.add_parser("columna", help="columna desde copia local de una avanzada borrada")
+    c.add_argument("jornada", type=int)
+    c.add_argument("--json", required=True, help="volcado de /admin/quiniela/{id}")
+    c.add_argument("--texto", required=True, help="PDF o texto (pdftotext -layout) del informe")
+    c.add_argument("--hilo", help="URL del hilo de X donde se publicó")
     sub.add_parser("html")
     args = ap.parse_args()
-    {"datos": cmd_datos, "html": cmd_html}[args.cmd](args)
+    {"datos": cmd_datos, "html": cmd_html, "columna": cmd_columna}[args.cmd](args)
 
 
 if __name__ == "__main__":
