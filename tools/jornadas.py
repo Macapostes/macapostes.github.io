@@ -1,0 +1,749 @@
+#!/usr/bin/env python3
+"""Páginas de pronósticos por jornada de La Quiniela para macapostes.github.io.
+
+Dos pasos, separados a propósito:
+
+  1) datos: lee del backend de QuiniAI (endpoints públicos /partidos y
+     /home/jornada, sin coste) los 15 partidos, horarios, resultados,
+     porcentajes de la LAE y, si hay, cuotas de Pinnacle y clasificación.
+     Guarda una foto en data/jornadas/jornada-N-AAAA-AA.json.
+     Los datos previos al partido (cuotas, clasificación) solo se actualizan
+     mientras el partido está pendiente: después del pitido se conservan
+     los de la previa (las cuotas en vivo de un partido jugado no sirven).
+     --quiniela ID añade la columna de la IA desde una avanzada YA generada
+     y guardada (endpoint admin de solo lectura; NO genera nada ni gasta
+     créditos). Necesita QUINIAI_ADMIN_KEY o /home/box/.quiniai_admin_key.
+
+  2) html: genera /pronosticos-quiniela/ (índice), una página por jornada,
+     y reescribe sitemap.xml. Sin red.
+
+Uso típico cada semana:
+  python3 tools/jornadas.py datos 27
+  python3 tools/jornadas.py datos 27 --quiniela 1400   # si hay columna de la casa
+  python3 tools/jornadas.py html
+  git add -A && git commit -m "Jornada 27" && git push
+
+Texto propio de la jornada (opcional): data/notas/jornada-N-AAAA-AA.html
+(HTML sencillo: <p>, <ul>, <strong>). Solo datos reales; nada inventado.
+Solo librería estándar de Python (+ pdftotext opcional para las columnas).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "jornadas"
+NOTAS = ROOT / "data" / "notas"
+SECCION = "pronosticos-quiniela"
+SITE = "https://macapostes.github.io"
+BACKEND = "https://quiniela-backend-production-cb1a.up.railway.app"
+PLAY = "https://play.google.com/store/apps/details?id=com.macapostes.quiniai"
+APPSTORE = "https://apps.apple.com/app/id6824570063"
+PRIVACIDAD = "https://macapostes.github.io/quiniai-privacy/"
+MADRID = dt.timezone(dt.timedelta(hours=1))  # horario de invierno; solo para sellos de fecha
+
+# ---------------------------------------------------------------- nombres
+NOMBRES = {
+    "R.SOCIEDAD": "Real Sociedad", "R.MADRID": "Real Madrid", "ATH.CLUB": "Athletic Club",
+    "AT.MADRID": "Atlético de Madrid", "R.ZARAGOZA": "Real Zaragoza", "R.MAJADAHONDA": "Rayo Majadahonda",
+    "ATL.PASO": "Atlético Paso", "CD.CORIA": "Coria", "SESTAO RIVER": "Sestao River",
+    "RAYO": "Rayo Vallecano", "ANDORRA FC": "Andorra", "R.OVIEDO": "Real Oviedo",
+    "R.BETIS": "Real Betis", "R.VALLADOLID": "Real Valladolid", "R.RACING": "Racing",
+    "RACING": "Racing de Santander", "DEPORTIVO": "Deportivo", "ESPANYOL": "Espanyol",
+}
+
+
+def nombre(raw: str) -> str:
+    s = str(raw or "").strip()
+    if s.upper() in NOMBRES:
+        return NOMBRES[s.upper()]
+    if any(c.islower() for c in s):
+        return s
+    return " ".join(w[:1].upper() + w[1:].lower() if len(w) > 2 else w for w in s.split())
+
+
+def slug(j: int, temporada: str) -> str:
+    return f"jornada-{j}-{temporada}"
+
+
+def temporada_label(t: int) -> str:
+    return f"{t}-{str(t + 1)[-2:]}"
+
+
+# ---------------------------------------------------------------- red
+def _get(url: str, admin: bool = False):
+    req = urllib.request.Request(url, headers={"User-Agent": "quiniai-web/1.0"})
+    if admin:
+        key = os.environ.get("QUINIAI_ADMIN_KEY") or Path("/home/box/.quiniai_admin_key").read_text().strip()
+        req.add_header("X-Admin-Key", key)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    time.sleep(1.0)  # de una en una, sin saturar el backend
+    return data
+
+
+def _pct(a, b, c):
+    try:
+        v = [float(a), float(b), float(c)]
+    except (TypeError, ValueError):
+        return None
+    if not (95 <= sum(v) <= 105):
+        return None
+    return {"1": round(v[0], 1), "X": round(v[1], 1), "2": round(v[2], 1)}
+
+
+def _liga(nombre_liga: str | None) -> str | None:
+    n = (nombre_liga or "").upper()
+    if "LALIGA 2" in n:
+        return "Segunda"
+    if "LALIGA" in n:
+        return "Primera"
+    return None
+
+
+def _previa(home_p: dict) -> dict:
+    """Cuotas reales (solo casa de apuestas, nunca estimadas) y clasificación."""
+    ctx = home_p.get("contexto_backend") or {}
+    out: dict = {}
+    odds = ctx.get("odds") or {}
+    casa = ctx.get("bookmaker")
+    try:
+        o = {k: float(odds[k]) for k in ("1", "X", "2")}
+        if casa and all(v > 1 for v in o.values()):
+            out["cuotas"] = {**o, "casa": casa}
+            norm = (ctx.get("market_context") or {}).get("normalized_percent") or {}
+            m = _pct(norm.get("1"), norm.get("X"), norm.get("2"))
+            if m:
+                out["mercado"] = m
+    except (KeyError, TypeError, ValueError):
+        pass
+    h = ctx.get("history_context") or {}
+    if h.get("supported") and (h.get("table_quality") or {}).get("positions_usable"):
+        for lado, k in (("home", "local"), ("away", "visitante")):
+            t = (h.get(lado) or {}).get("table") or {}
+            liga = _liga(t.get("league_name"))
+            if t.get("position") and liga:
+                out.setdefault("tabla", {})[k] = {"puesto": int(t["position"]), "puntos": t.get("points"), "liga": liga}
+            # La racha de cinco partidos del proveedor llegaba desfasada (J26: daba
+            # GGGGG al Real Madrid dos días después de perder con el Alavés). No se usa.
+    return out
+
+
+def cmd_datos(args) -> None:
+    j = int(args.jornada)
+    partidos = _get(f"{BACKEND}/partidos?jornada={j}")["partidos"]
+    home = _get(f"{BACKEND}/home/jornada/{j}")
+    temporada = temporada_label(int(home.get("temporada") or args.temporada))
+    path = DATA / f"{slug(j, temporada)}.json"
+    previo = json.loads(path.read_text()) if path.exists() else {}
+    prev_by = {p["n"]: p for p in previo.get("partidos", [])}
+    home_by = {p["id"]: p for p in home.get("partidos", [])}
+    ahora = dt.datetime.now(MADRID).strftime("%Y-%m-%dT%H:%M:%S%z")
+    filas = []
+    for p in sorted(partidos, key=lambda x: x["id"]):
+        n = int(p["id"])
+        old = prev_by.get(n, {})
+        pendiente = (p.get("estado_partido") == "pendiente") and not p.get("resultado")
+        fila = {
+            "n": n, "local": nombre(p["local"]), "visitante": nombre(p["visitante"]),
+            "local_lae": p["local"], "visitante_lae": p["visitante"],
+            "fecha": p.get("fecha"), "hora": p.get("hora"),
+            "resultado": p.get("resultado") or None, "marcador": p.get("marcador") or None,
+        }
+        hp = home_by.get(n, {})
+        lae = None
+        if n != 15:  # /partidos no siempre trae el reparto LAE; /home/jornada sí
+            lae = _pct(p.get("pct_1"), p.get("pct_x"), p.get("pct_2")) or _pct(hp.get("pct_1"), hp.get("pct_x"), hp.get("pct_2"))
+        quin = _pct(p.get("informed_pct_1"), p.get("informed_pct_x"), p.get("informed_pct_2")) if n != 15 else None
+        if pendiente or not old:
+            fila["lae"] = lae
+            fila["quinielistas"] = quin
+            fila.update(_previa(home_by.get(n, {})) if pendiente else {})
+            fila["datos_de"] = ahora
+        else:
+            for k in ("lae", "quinielistas", "cuotas", "mercado", "tabla", "datos_de"):
+                if k in old:
+                    fila[k] = old[k]
+            if not fila.get("lae") and lae:
+                fila["lae"] = lae
+        filas.append(fila)
+    snap = {
+        "jornada": j, "temporada": temporada,
+        "publicada": previo.get("publicada") or ahora[:10],
+        "actualizada": ahora,
+        "fuente": "Backend de QuiniAI: calendario, resultados y porcentajes de Loterías y Apuestas del Estado; cuotas Pinnacle; clasificación ESPN.",
+        "partidos": filas,
+        "columna": previo.get("columna"),
+    }
+    if args.quiniela:
+        snap["columna"] = columna_desde_quiniela(int(args.quiniela), j)
+    if snap.get("columna"):
+        _puntuar(snap)
+    DATA.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
+    print(f"ok {path.relative_to(ROOT)}")
+
+
+def columna_desde_quiniela(qid: int, jornada: int) -> dict:
+    """Columna de una avanzada YA generada (lectura admin; no genera ni cobra)."""
+    d = _get(f"{BACKEND}/admin/quiniela/{qid}", admin=True)
+    fila = d.get("fila") or {}
+    if int(fila.get("jornada") or 0) != jornada:
+        sys.exit(f"La quiniela {qid} es de la jornada {fila.get('jornada')}, no de la {jornada}")
+    r = d.get("informe_resumen") or {}
+    preds = []
+    for p in d.get("predicciones") or []:
+        txt = str(p.get("justificacion") or "").strip()
+        if re.search(r"\b1 entre \d|\bP\d{1,2}\b", txt):
+            txt = ""  # nada de códigos ni «1 entre X» de cara al público
+        preds.append({"n": int(p["partido"]), "signo": str(p.get("seleccion") or ""), "tipo": p.get("tipo"), "por_que": txt})
+    creada = fila.get("creada_en") or ""
+    try:
+        c = dt.datetime.fromisoformat(creada).replace(tzinfo=dt.timezone.utc).astimezone(MADRID)
+        creada = c.strftime("%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        pass
+    col = {
+        "quiniela_id": qid, "generada": creada, "tipo": r.get("tipo_quiniela"),
+        "estrategia": r.get("estrategia_aplicada"), "apuestas": r.get("numero_apuestas_total"),
+        "coste": r.get("presupuesto_estimado"), "signos": sorted(preds, key=lambda x: x["n"]),
+        "pleno15": f"{r.get('pleno15_local')}-{r.get('pleno15_visitante')}" if r.get("pleno15_local") is not None else None,
+    }
+    cols = _columnas_pdf(fila.get("pdf_url"))
+    if cols:
+        col["columnas"] = cols
+    return col
+
+
+def _columnas_pdf(url: str | None):
+    if not url:
+        return None
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "q.pdf"
+            urllib.request.urlretrieve(url, pdf)
+            txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+    except Exception as exc:  # pdftotext ausente o PDF caducado: se publica sin columnas
+        print(f"aviso: sin columnas del PDF ({exc})")
+        return None
+    filas = []
+    for l in txt.splitlines():
+        m = re.match(r"\s+(\d{1,2})\s+((?:[12X]\s+)+[12X])\s*$", l)
+        if m and 1 <= int(m.group(1)) <= 14:
+            filas.append(m.group(2).split())
+    if len(filas) != 14 or len({len(f) for f in filas}) != 1:
+        return None
+    return ["".join(c) for c in zip(*filas)]
+
+
+def _puntuar(snap: dict) -> None:
+    col = snap["columna"]
+    res = {p["n"]: p.get("resultado") for p in snap["partidos"]}
+    jugados = [n for n in range(1, 15) if res.get(n) in ("1", "X", "2")]
+    col["jugados"] = len(jugados)
+    col["aciertos_cubiertos"] = sum(1 for s in col["signos"] if s["n"] in jugados and res[s["n"]] in s["signo"])
+    if col.get("columnas") and jugados:
+        col["mejor_boleto"] = max(sum(1 for n in jugados if c[n - 1] == res[n]) for c in col["columnas"])
+
+
+# ---------------------------------------------------------------- html
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+e = html.escape
+
+
+def _fecha(s: str | None) -> dt.date | None:
+    try:
+        return dt.datetime.strptime(s or "", "%d/%m/%Y").date()
+    except ValueError:
+        return None
+
+
+def _fecha_larga(d: dt.date) -> str:
+    return f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]}"
+
+
+def _rango(snap: dict) -> tuple[dt.date | None, dt.date | None]:
+    fs = [f for f in (_fecha(p.get("fecha")) for p in snap["partidos"]) if f]
+    return (min(fs), max(fs)) if fs else (None, None)
+
+
+def _rango_txt(snap) -> str:
+    a, b = _rango(snap)
+    if not a:
+        return ""
+    if a == b:
+        return f"el {_fecha_larga(a)} de {a.year}"
+    if a.month == b.month:
+        return f"del {DIAS[a.weekday()]} {a.day} al {_fecha_larga(b)} de {b.year}"
+    return f"del {_fecha_larga(a)} al {_fecha_larga(b)} de {b.year}"
+
+
+def _num(v: float) -> str:
+    return (f"{v:.0f}" if float(v).is_integer() else f"{v:.1f}").replace(".", ",")
+
+
+def _cuota(v: float) -> str:
+    return f"{v:.2f}".replace(".", ",")
+
+
+def _fav(pct: dict) -> tuple[str, float]:
+    s = max(("1", "X", "2"), key=lambda k: pct[k])
+    return s, pct[s]
+
+
+def _quien(p: dict, s: str) -> str:
+    return {"1": p["local"], "2": p["visitante"], "X": "el empate"}[s]
+
+
+def _partido(p) -> str:
+    return f"{p['local']}–{p['visitante']}"
+
+
+def _estado(snap) -> str:
+    ps = snap["partidos"]
+    hechos = sum(1 for p in ps if p.get("resultado"))
+    if hechos == 0:
+        return "previa"
+    return "cerrada" if hechos == len(ps) else "en_juego"
+
+
+def _lectura_partido(p: dict) -> list[str]:
+    """Frases de datos (no predicciones) sobre el partido."""
+    out = []
+    lae, quin, mer = p.get("lae"), p.get("quinielistas"), p.get("mercado")
+    if lae:
+        s, v = _fav(lae)
+        if v >= 65:
+            out.append(f"El público lo tiene muy claro: el {_num(v)} % de las quinielas va con {_quien(p, s)}.")
+        elif v <= 45:
+            out.append(f"Es de los más repartidos de la jornada: ningún signo pasa del {_num(v)} % en las quinielas.")
+        if mer:
+            sm, vm = _fav(mer)
+            d = lae[sm] - mer[sm]
+            if abs(d) >= 5:
+                mas = "más" if d > 0 else "menos"
+                out.append(f"Las quinielas juegan a {_quien(p, sm)} {mas} de lo que le dan las casas de apuestas ({_num(lae[sm])} % frente a {_num(vm)} %).")
+        if quin:
+            sq, vq = _fav(quin)
+            d = quin[sq] - lae[sq]
+            if d >= 15:
+                out.append(f"Los aficionados que siguen la quiniela de cerca son mucho más rotundos con {_quien(p, sq)}: {_num(quin[sq])} % frente al {_num(lae[sq])} % del público general.")
+            elif d <= -15:
+                out.append(f"Los aficionados que siguen la quiniela de cerca lo ven mucho menos claro: {_num(quin[sq])} % con {_quien(p, sq)}, frente al {_num(lae[sq])} % del público general.")
+            elif sq != _fav(lae)[0] and abs(quin[sq] - lae[sq]) >= 5:
+                out.append(f"Los aficionados que siguen la quiniela de cerca se inclinan por otro signo: {_num(quin[sq])} % con {_quien(p, sq)}.")
+    elif p["n"] == 15 and p.get("cuotas"):
+        c = p["cuotas"]
+        s = min(("1", "X", "2"), key=lambda k: c[k])
+        out.append(f"Para las casas de apuestas el favorito es {_quien(p, s)} (cuota {_cuota(c[s])}).")
+    return out
+
+
+def _barra(pct: dict | None) -> str:
+    if not pct:
+        return '<span class="nd">Sin publicar</span>'
+    s, _ = _fav(pct)
+    celdas = "".join(
+        f'<span class="pc{" top" if k == s else ""}"><b>{k}</b>{_num(pct[k])}&nbsp;%</span>' for k in ("1", "X", "2")
+    )
+    return f'<span class="pcs">{celdas}</span>'
+
+
+def _signo_html(signo: str, resultado: str | None) -> str:
+    out = []
+    for s in ("1", "X", "2"):
+        on = s in signo
+        cls = "sg" + (" on" if on else "") + (" s" + s.lower() if on else "")
+        if resultado and on:
+            cls += " ok" if s == resultado else ""
+        out.append(f'<span class="{cls}">{s}</span>')
+    return '<span class="sgs">' + "".join(out) + "</span>"
+
+
+def _resumen_columna(snap) -> str:
+    col = snap.get("columna")
+    if not col:
+        return ""
+    by = {p["n"]: p for p in snap["partidos"]}
+    fijos, multiples, contra = [], [], []
+    for s in col["signos"]:
+        p = by.get(s["n"])
+        if not p or s["n"] > 14:
+            continue
+        if len(s["signo"]) == 1:
+            fijos.append(f"{_partido(p)} ({s['signo']})")
+        else:
+            multiples.append(f"{_partido(p)} ({s['signo']})")
+        if p.get("lae"):
+            fs, fv = _fav(p["lae"])
+            if fs not in s["signo"]:
+                contra.append(f"en {_partido(p)} deja fuera {('el ' + fs) if fs != 'X' else 'la X'}, que marca el {_num(fv)} % del público")
+    tipo = {"reducida": "reducida", "directa": "directa", "condicionada": "condicionada", "elige8": "Elige 8"}.get(col.get("tipo") or "", col.get("tipo") or "")
+    perfil = {"arriesgada": "arriesgado", "equilibrada": "equilibrado", "conservadora": "conservador", "bote": "de bote"}.get(col.get("estrategia") or "", "")
+    partes = []
+    cab = "Quiniela " + tipo
+    if col.get("apuestas"):
+        cab += f" de {col['apuestas']} apuestas"
+    if col.get("coste"):
+        cab += f" ({_num(float(col['coste']))} €)"
+    if perfil:
+        cab += f", perfil {perfil}"
+    partes.append(f"<p><strong>{e(cab)}.</strong> {len(fijos)} partidos con un solo signo y {len(multiples)} con doble o triple.</p>")
+    if multiples:
+        partes.append(f"<p><strong>Dónde se cubre:</strong> {e(', '.join(multiples))}.</p>")
+    if contra:
+        partes.append(f"<p><strong>Dónde se aparta del público:</strong> {e('; '.join(contra))}.</p>")
+    else:
+        partes.append("<p><strong>Dónde se aparta del público:</strong> en ningún partido deja fuera el signo más jugado.</p>")
+    if col.get("pleno15"):
+        p15 = by.get(15)
+        partes.append(f"<p><strong>Pleno al 15:</strong> {e(_partido(p15)) if p15 else ''} {e(col['pleno15'])}.</p>")
+    if col.get("jugados"):
+        txt = f"Con {col['jugados']} de 14 partidos jugados, la columna cubría {col['aciertos_cubiertos']} resultados"
+        if col.get("mejor_boleto") is not None:
+            txt += f" y su mejor boleto de los {len(col['columnas'])} sumó {col['mejor_boleto']} aciertos"
+        partes.append(f"<p><strong>Balance:</strong> {e(txt)}.</p>")
+    return "\n".join(partes)
+
+
+CTA = f"""<div class="cta-row" data-store-ctas>
+  <a class="cta store-android" href="{PLAY}"><span>Descargar en Google Play<small>Gratis · Android</small></span></a>
+  <a class="cta store-ios" href="{APPSTORE}"><span>Descargar en App Store<small>Gratis · iPhone</small></span></a>
+</div>"""
+
+PIE = f"""<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="/">Inicio</a>
+        <a href="/{SECCION}/">Pronósticos por jornada</a>
+        <a href="{PLAY}">Google&nbsp;Play</a>
+        <a href="{APPSTORE}">App&nbsp;Store</a>
+        <a href="{PRIVACIDAD}">Privacidad</a>
+        <a href="mailto:appquiniai@gmail.com">Contacto</a>
+      </div>
+      <div>© 2026 QuiniAI</div>
+    </div>
+    <p class="legal">
+      QuiniAI es una herramienta de análisis y pronóstico deportivo. No tramita quinielas, no
+      gestiona apuestas y no garantiza resultados ni premios. La Quiniela es un producto de la Sociedad
+      Estatal Loterías y Apuestas del Estado; QuiniAI no está asociada ni patrocinada por ella.
+      Juega con responsabilidad. Prohibido a menores de 18 años.
+    </p>
+  </div>
+</footer>
+<script>
+(function(){{var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var an=/Android/i.test(ua);if(!ios&&!an)return;var k=ios?"is-ios":"is-android";document.querySelectorAll("[data-store-ctas]").forEach(function(el){{el.classList.add(k);}});}})();
+</script>"""
+
+
+def _head(title, desc, url, ld, og_type="article") -> str:
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta name="theme-color" content="#0d1440">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="QuiniAI">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/icon.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/jornada.css">
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="34" height="34"><span>QuiniAI</span></a>
+    <a class="toplink" href="/{SECCION}/">Pronósticos por jornada</a>
+  </div>
+</header>
+"""
+
+
+def _miga(items) -> dict:
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def pagina_jornada(snap: dict, todas: list[dict]) -> str:
+    j, t = snap["jornada"], snap["temporada"]
+    url = f"{SITE}/{SECCION}/{slug(j, t)}/"
+    estado = _estado(snap)
+    ps = snap["partidos"]
+    p15 = next((p for p in ps if p["n"] == 15), None)
+    rango = _rango_txt(snap)
+    col = snap.get("columna")
+    destacados = [_partido(p) for p in ps if p["n"] in (1, 15)]
+    a, b = _rango(snap)
+    corto = ""
+    if a:
+        corto = f"{a.day} de {MESES[a.month - 1]}" if a == b else (
+            f"del {a.day} al {b.day} de {MESES[b.month - 1]}" if a.month == b.month
+            else f"del {a.day} de {MESES[a.month - 1]} al {b.day} de {MESES[b.month - 1]}")
+    if estado != "previa":
+        title = f"Quiniela jornada {j} ({t}): resultados, porcentajes y análisis | QuiniAI"
+        desc = f"Resultados de la quiniela de la jornada {j} ({corto}), con los porcentajes de la LAE"
+        desc += ", la columna de la IA de QuiniAI y cuántos aciertos sacó." if col else " y el análisis de los 15 partidos."
+    else:
+        title = f"Quiniela jornada {j} ({t}): pronósticos, porcentajes y análisis | QuiniAI"
+        desc = f"Pronósticos de la quiniela de la jornada {j} ({corto}): {' y '.join(destacados)}, y los 15 partidos con porcentajes de la LAE, cuotas y análisis."
+    h1 = f"Quiniela jornada {j}: " + ("resultados y análisis" if estado != "previa" else "pronósticos y análisis")
+    pub, act = snap["publicada"], snap["actualizada"][:10]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": h1, "description": desc, "inLanguage": "es-ES",
+         "datePublished": pub, "dateModified": snap["actualizada"], "mainEntityOfPage": url,
+         "image": f"{SITE}/assets/icon.png",
+         "author": {"@type": "Organization", "name": "QuiniAI", "url": SITE + "/"},
+         "publisher": {"@type": "Organization", "name": "QuiniAI", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon.png"}}},
+        _miga([("QuiniAI", SITE + "/"), ("Pronósticos de la quiniela", f"{SITE}/{SECCION}/"), (f"Jornada {j}", url)]),
+    ]}
+    act_txt = _hora_txt(snap["actualizada"])
+    out = [_head(title, desc, url, ld)]
+    out.append(f"""<main>
+<section class="hero"><div class="wrap">
+  <nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › <a href="/{SECCION}/">Pronósticos</a> › Jornada {j}</nav>
+  <h1>{e(h1)}</h1>
+  <p class="lede">Temporada {e(t.replace('-', '/'))} · {e(rango[0].upper() + rango[1:] if rango else '')}. Los 15 partidos con los porcentajes oficiales de la LAE, cuotas de mercado cuando las hay y {'la columna de la IA de QuiniAI' if col else 'la lectura de los datos'}.</p>
+  <p class="sello">Datos actualizados el {e(act_txt)} (hora de Madrid).</p>
+</div></section>
+""")
+    nota = NOTAS / f"{slug(j, t)}.html"
+    out.append('<section><div class="wrap">')
+    if nota.exists():
+        out.append('<h2>La lectura de la jornada</h2>\n<div class="nota">' + nota.read_text() + "</div>")
+    out.append(_resumen_auto(snap))
+    out.append("</div></section>")
+
+    # columna
+    out.append('<section class="alt"><div class="wrap"><h2>La columna de la IA</h2>')
+    if col:
+        gen = _hora_txt(col.get("generada") or "")
+        out.append(f'<p class="sub">Generada por QuiniAI el {e(gen)} (hora de Madrid), antes del primer partido. Es una de las quinielas avanzadas de la app, tal cual salió.</p>')
+        out.append('<div class="nota">' + _resumen_columna(snap) + "</div>")
+    else:
+        primero = min((p for p in ps if _fecha(p.get("fecha"))), key=lambda p: (_fecha(p["fecha"]), p.get("hora") or ""), default=None)
+        cuando = f" antes del primer partido ({_fecha_larga(_fecha(primero['fecha']))} a las {primero['hora']})" if primero else ""
+        out.append(f'<div class="hueco"><p><strong>Todavía no hemos publicado la columna de la IA para esta jornada.</strong> Si la tenemos lista{e(cuando)}, aparecerá aquí con los signos de cada partido y el porqué. No rellenamos este hueco con signos que no haya sacado la IA.</p><p>Mientras tanto, puedes pedir tu propia quiniela a la IA en la app.</p></div>')
+    out.append(CTA + "</div></section>")
+
+    # partidos
+    out.append('<section><div class="wrap"><h2>Los 15 partidos de la jornada</h2>')
+    if estado == "previa":
+        out.append('<p class="sub">Porcentaje de quinielas que marca cada signo según Loterías y Apuestas del Estado. Se mueve hasta el cierre del boleto.</p>')
+    else:
+        out.append('<p class="sub">Porcentaje de quinielas que marcó cada signo según Loterías y Apuestas del Estado, y el resultado final. El anillo verde marca el signo que acertó la IA.</p>')
+    out.append('<ol class="partidos">')
+    by_col = {s["n"]: s for s in (col or {}).get("signos", [])}
+    for p in ps:
+        f = _fecha(p.get("fecha"))
+        cuando = f"{_fecha_larga(f)}, {p.get('hora')}" if f else ""
+        res = ""
+        if p.get("resultado"):
+            res = f'<span class="res">{e(p.get("marcador") or "")} <b>{e(p["resultado"])}</b></span>'
+        elif p["n"] == 15 and p.get("marcador"):
+            res = f'<span class="res">{e(p["marcador"])}</span>'
+        out.append(f'<li class="partido" id="partido-{p["n"]}">')
+        out.append(f'<div class="ph"><span class="num">{p["n"] if p["n"] < 15 else "P15"}</span><h3>{e(_partido(p))}</h3>{res}</div>')
+        out.append(f'<p class="cuando">{e(cuando[0].upper() + cuando[1:] if cuando else "")}{" · Pleno al 15" if p["n"] == 15 else ""}</p>')
+        if p["n"] != 15:
+            out.append(f'<div class="fila"><span class="et">Quinielas (LAE)</span>{_barra(p.get("lae"))}</div>')
+        if p.get("cuotas"):
+            c = p["cuotas"]
+            out.append(f'<div class="fila"><span class="et">Cuotas {e(c["casa"])}</span><span class="pcs">' + "".join(
+                f'<span class="pc"><b>{k}</b>{_cuota(c[k])}</span>' for k in ("1", "X", "2")) + "</span></div>")
+        datos = []
+        tb = p.get("tabla") or {}
+        if tb.get("local") or tb.get("visitante"):
+            partes = []
+            for k in ("local", "visitante"):
+                if tb.get(k):
+                    x = tb[k]
+                    partes.append(f"{p[k]} {x['puesto']}.º en {x['liga']}" + (f" ({x['puntos']} pts)" if x.get("puntos") is not None else ""))
+            datos.append("Clasificación: " + "; ".join(partes) + ".")
+        for frase in _lectura_partido(p):
+            datos.append(frase)
+        if datos:
+            out.append('<ul class="datos">' + "".join(f"<li>{e(x)}</li>" for x in datos) + "</ul>")
+        s = by_col.get(p["n"])
+        if s:
+            out.append(f'<div class="ia"><span class="et">Columna de la IA</span>{_signo_html(s["signo"], p.get("resultado"))}</div>')
+            if s.get("por_que"):
+                out.append(f'<p class="porque"><span class="et2">Por qué, según la IA (con los datos de cuando la generó):</span> {e(s["por_que"])}</p>')
+        elif p["n"] == 15 and col and col.get("pleno15"):
+            out.append(f'<div class="ia"><span class="et">Pleno al 15 de la IA</span><b class="p15">{e(col["pleno15"])}</b></div>')
+        out.append("</li>")
+    out.append("</ol></div></section>")
+
+    # otras jornadas
+    otras = [s for s in todas if (s["jornada"], s["temporada"]) != (j, t)][:6]
+    if otras:
+        out.append('<section class="alt"><div class="wrap"><h2>Otras jornadas</h2><ul class="lista">')
+        for s in otras:
+            out.append(f'<li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/">Quiniela jornada {s["jornada"]} ({s["temporada"]})</a> <span>{e(_rango_txt(s))}</span></li>')
+        out.append("</ul></div></section>")
+    out.append(f"""<section class="final"><div class="wrap">
+  <h2>Prepara tu quiniela con la IA</h2>
+  <p>En la app tienes los porcentajes, las cuotas y el análisis de cada partido, y la IA te arma la reducida, la condicionada o el Elige&nbsp;8 a tu presupuesto.</p>
+  {CTA}
+  <p class="fuentes">Fuentes: calendario, resultados y porcentajes de Loterías y Apuestas del Estado; cuotas de Pinnacle; clasificación de ESPN. Recogidos por el servidor de QuiniAI.</p>
+</div></section>
+</main>
+{PIE}
+</body>
+</html>
+""")
+    return "\n".join(out)
+
+
+def _resumen_auto(snap) -> str:
+    ps = [p for p in snap["partidos"] if p.get("lae")]
+    if not ps:
+        return ""
+    abiertos = sorted(ps, key=lambda p: _fav(p["lae"])[1])[:3]
+    claros = sorted(ps, key=lambda p: -_fav(p["lae"])[1])[:3]
+    local = [p for p in ps if _fav(p["lae"])[0] == "1"]
+    li = []
+    li.append("<li><strong>Los más repartidos:</strong> " + e(", ".join(f"{_partido(p)} ({'/'.join(_num(p['lae'][k]) for k in '1X2')})" for p in abiertos)) + ".</li>")
+    li.append("<li><strong>Los que el público ve más claros:</strong> " + e(", ".join(f"{_partido(p)} ({_num(_fav(p['lae'])[1])} % al {_fav(p['lae'])[0]})" for p in claros)) + ".</li>")
+    li.append(f"<li><strong>El de casa, favorito del público en {len(local)} de {len(ps)} partidos</strong>" + (": " + e(", ".join(_partido(p) for p in local)) if 0 < len(local) <= 5 else "") + ".</li>")
+    return '<h3>Los datos, de un vistazo</h3><ul class="vistazo">' + "".join(li) + "</ul><p class=\"sub\">Entre paréntesis, el porcentaje de quinielas que marca 1, X y 2.</p>"
+
+
+def _iso(p) -> str | None:
+    f = _fecha(p.get("fecha"))
+    if not f:
+        return None
+    h = p.get("hora") or "00:00"
+    return f"{f.isoformat()}T{h}:00+01:00"
+
+
+def _hora_txt(iso: str) -> str:
+    try:
+        d = dt.datetime.strptime(iso[:19], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return iso
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year} a las {d.strftime('%H:%M')}"
+
+
+def pagina_indice(todas: list[dict]) -> str:
+    url = f"{SITE}/{SECCION}/"
+    title = "Pronósticos de la quiniela por jornada: porcentajes y análisis | QuiniAI"
+    desc = "Pronósticos de La Quiniela jornada a jornada: los 15 partidos con los porcentajes oficiales de la LAE, cuotas, la columna de la IA de QuiniAI y los resultados."
+    items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/",
+              "name": f"Quiniela jornada {s['jornada']} ({s['temporada']})"} for i, s in enumerate(todas)]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "Pronósticos de la quiniela por jornada", "description": desc, "url": url,
+         "inLanguage": "es-ES", "mainEntity": {"@type": "ItemList", "itemListElement": items}},
+        _miga([("QuiniAI", SITE + "/"), ("Pronósticos de la quiniela", url)]),
+    ]}
+    out = [_head(title, desc, url, ld, og_type="website")]
+    out.append(f"""<main>
+<section class="hero"><div class="wrap">
+  <nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › Pronósticos</nav>
+  <h1>Pronósticos de la quiniela, jornada a jornada</h1>
+  <p class="lede">Cada jornada de La Quiniela, con los 15 partidos, los porcentajes oficiales de la LAE, las cuotas de mercado cuando las hay, la columna de la IA de QuiniAI y, al acabar, cuántos aciertos sacó.</p>
+</div></section>
+<section><div class="wrap"><ul class="jornadas">""")
+    for s in todas:
+        est = {"previa": "Próxima", "en_juego": "En juego", "cerrada": "Jugada"}[_estado(s)]
+        col = s.get("columna")
+        extra = ""
+        if col and col.get("jugados"):
+            extra = f" · La IA cubrió {col['aciertos_cubiertos']} de {col['jugados']}"
+        elif col:
+            extra = " · Con columna de la IA"
+        out.append(f'<li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/"><span class="tag t-{_estado(s)}">{est}</span>'
+                   f'<strong>Quiniela jornada {s["jornada"]}</strong><span>{e(_rango_txt(s))} · Temporada {e(s["temporada"].replace("-", "/"))}{e(extra)}</span></a></li>')
+    out.append(f"""</ul></div></section>
+<section class="final"><div class="wrap">
+  <h2>Tu quiniela, con la IA</h2>
+  <p>Descarga QuiniAI y prepara cada jornada con datos.</p>
+  {CTA}
+</div></section>
+</main>
+{PIE}
+</body>
+</html>
+""")
+    return "\n".join(out)
+
+
+def cmd_html(args) -> None:
+    snaps = [json.loads(p.read_text()) for p in DATA.glob("jornada-*.json")]
+    snaps.sort(key=lambda s: (s["temporada"], s["jornada"]), reverse=True)
+    base = ROOT / SECCION
+    base.mkdir(exist_ok=True)
+    for s in snaps:
+        d = base / slug(s["jornada"], s["temporada"])
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(pagina_jornada(s, snaps))
+    (base / "index.html").write_text(pagina_indice(snaps))
+    _bloque_landing(snaps)
+    hoy = dt.datetime.now(MADRID).date().isoformat()
+    urls = [(f"{SITE}/", hoy, "weekly", "1.0"), (f"{SITE}/{SECCION}/", hoy, "daily", "0.9")]
+    for s in snaps:
+        urls.append((f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/", s["actualizada"][:10],
+                     "weekly" if _estado(s) == "cerrada" else "daily", "0.8" if _estado(s) != "cerrada" else "0.6"))
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lm, cf, pr in urls:
+        xml.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>\n  </url>")
+    xml.append(f"  <url>\n    <loc>{PRIVACIDAD}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>")
+    xml.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n")
+    print(f"ok {len(snaps)} jornadas")
+
+
+def _bloque_landing(snaps) -> None:
+    """Reescribe en la landing solo lo que hay entre las marcas JORNADAS."""
+    idx = ROOT / "index.html"
+    txt = idx.read_text()
+    ini, fin = "<!-- JORNADAS:INICIO -->", "<!-- JORNADAS:FIN -->"
+    if ini not in txt or fin not in txt:
+        return
+    li = "".join(
+        f'\n      <li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/">Quiniela jornada {s["jornada"]}: '
+        f'{"pronósticos y análisis" if _estado(s) == "previa" else "resultados y análisis"}</a> <span>{e(_rango_txt(s))}</span></li>'
+        for s in snaps[:3])
+    nuevo = f'{ini}<ul class="jlist">{li}\n    </ul>\n    {fin}'
+    a, b = txt.index(ini), txt.index(fin) + len(fin)
+    idx.write_text(txt[:a] + nuevo + txt[b:])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("datos")
+    a.add_argument("jornada", type=int)
+    a.add_argument("--temporada", type=int, default=2026)
+    a.add_argument("--quiniela", type=int, help="id de una avanzada ya guardada (solo lectura)")
+    sub.add_parser("html")
+    args = ap.parse_args()
+    {"datos": cmd_datos, "html": cmd_html}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

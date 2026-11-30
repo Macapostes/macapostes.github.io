@@ -1,0 +1,425 @@
+{
+ "jornada": 26,
+ "temporada": "2026-27",
+ "publicada": "2026-11-30",
+ "actualizada": "2026-11-30T10:57:24+0100",
+ "fuente": "Backend de QuiniAI: calendario, resultados y porcentajes de Loterías y Apuestas del Estado; cuotas Pinnacle; clasificación ESPN.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Real Sociedad",
+   "visitante": "Real Madrid",
+   "local_lae": "R.SOCIEDAD",
+   "visitante_lae": "R.MADRID",
+   "fecha": "02/12/2026",
+   "hora": "19:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 24.0,
+    "X": 19.0,
+    "2": 57.0
+   },
+   "quinielistas": {
+    "1": 12.0,
+    "X": 26.2,
+    "2": 61.8
+   },
+   "cuotas": {
+    "1": 5.74,
+    "X": 5.06,
+    "2": 1.47,
+    "casa": "Pinnacle"
+   },
+   "mercado": {
+    "1": 16.6,
+    "X": 18.8,
+    "2": 64.7
+   },
+   "tabla": {
+    "local": {
+     "puesto": 6,
+     "puntos": 22,
+     "liga": "Primera"
+    },
+    "visitante": {
+     "puesto": 3,
+     "puntos": 33,
+     "liga": "Primera"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 2,
+   "local": "Albacete",
+   "visitante": "Las Palmas",
+   "local_lae": "ALBACETE",
+   "visitante_lae": "LAS PALMAS",
+   "fecha": "01/12/2026",
+   "hora": "20:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 38.0,
+    "X": 26.0,
+    "2": 36.0
+   },
+   "quinielistas": {
+    "1": 39.9,
+    "X": 24.7,
+    "2": 35.4
+   },
+   "tabla": {
+    "local": {
+     "puesto": 17,
+     "puntos": 16,
+     "liga": "Segunda"
+    },
+    "visitante": {
+     "puesto": 8,
+     "puntos": 26,
+     "liga": "Segunda"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 3,
+   "local": "Cartagena",
+   "visitante": "Elche",
+   "local_lae": "CARTAGENA",
+   "visitante_lae": "ELCHE",
+   "fecha": "01/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 25.0,
+    "X": 19.0,
+    "2": 56.0
+   },
+   "quinielistas": {
+    "1": 16.1,
+    "X": 12.2,
+    "2": 71.7
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 4,
+   "local": "Extremadura",
+   "visitante": "Betis",
+   "local_lae": "EXTREMADURA",
+   "visitante_lae": "BETIS",
+   "fecha": "01/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 19.0,
+    "X": 13.0,
+    "2": 68.0
+   },
+   "quinielistas": {
+    "1": 3.7,
+    "X": 4.7,
+    "2": 91.5
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 5,
+   "local": "Numancia",
+   "visitante": "Athletic Club",
+   "local_lae": "NUMANCIA",
+   "visitante_lae": "ATH.CLUB",
+   "fecha": "01/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 19.0,
+    "X": 17.0,
+    "2": 64.0
+   },
+   "quinielistas": {
+    "1": 10.9,
+    "X": 10.1,
+    "2": 79.0
+   },
+   "tabla": {
+    "visitante": {
+     "puesto": 8,
+     "puntos": 19,
+     "liga": "Primera"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 6,
+   "local": "Mirandés",
+   "visitante": "Leganés",
+   "local_lae": "MIRANDÉS",
+   "visitante_lae": "LEGANÉS",
+   "fecha": "02/12/2026",
+   "hora": "20:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 33.0,
+    "X": 26.0,
+    "2": 41.0
+   },
+   "quinielistas": {
+    "1": 25.8,
+    "X": 18.6,
+    "2": 55.6
+   },
+   "tabla": {
+    "visitante": {
+     "puesto": 16,
+     "puntos": 19,
+     "liga": "Segunda"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 7,
+   "local": "Almería",
+   "visitante": "Granada",
+   "local_lae": "ALMERÍA",
+   "visitante_lae": "GRANADA",
+   "fecha": "02/12/2026",
+   "hora": "20:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 53.0,
+    "X": 23.0,
+    "2": 24.0
+   },
+   "quinielistas": {
+    "1": 51.8,
+    "X": 24.5,
+    "2": 23.7
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 8,
+   "local": "Rayo Majadahonda",
+   "visitante": "Mallorca",
+   "local_lae": "R.MAJADAHONDA",
+   "visitante_lae": "MALLORCA",
+   "fecha": "02/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 23.0,
+    "X": 17.0,
+    "2": 60.0
+   },
+   "quinielistas": {
+    "1": 10.9,
+    "X": 9.0,
+    "2": 80.1
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 9,
+   "local": "Sestao River",
+   "visitante": "Villarreal",
+   "local_lae": "SESTAO RIVER",
+   "visitante_lae": "VILLARREAL",
+   "fecha": "02/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 19.0,
+    "X": 15.0,
+    "2": 66.0
+   },
+   "quinielistas": {
+    "1": 4.9,
+    "X": 8.5,
+    "2": 86.6
+   },
+   "tabla": {
+    "visitante": {
+     "puesto": 10,
+     "puntos": 18,
+     "liga": "Primera"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 10,
+   "local": "Atlético Paso",
+   "visitante": "Sevilla",
+   "local_lae": "ATL.PASO",
+   "visitante_lae": "SEVILLA",
+   "fecha": "03/12/2026",
+   "hora": "18:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 19.0,
+    "X": 14.0,
+    "2": 67.0
+   },
+   "quinielistas": {
+    "1": 1.5,
+    "X": 1.4,
+    "2": 97.2
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 11,
+   "local": "Amorebieta",
+   "visitante": "Osasuna",
+   "local_lae": "AMOREBIETA",
+   "visitante_lae": "OSASUNA",
+   "fecha": "03/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 20.0,
+    "X": 18.0,
+    "2": 62.0
+   },
+   "quinielistas": {
+    "1": 6.6,
+    "X": 11.7,
+    "2": 81.8
+   },
+   "tabla": {
+    "visitante": {
+     "puesto": 11,
+     "puntos": 16,
+     "liga": "Primera"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 12,
+   "local": "Real Zaragoza",
+   "visitante": "Burgos",
+   "local_lae": "R.ZARAGOZA",
+   "visitante_lae": "BURGOS",
+   "fecha": "03/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 41.0,
+    "X": 26.0,
+    "2": 33.0
+   },
+   "quinielistas": {
+    "1": 38.8,
+    "X": 26.4,
+    "2": 34.9
+   },
+   "tabla": {
+    "visitante": {
+     "puesto": 6,
+     "puntos": 27,
+     "liga": "Segunda"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 13,
+   "local": "Coria",
+   "visitante": "Málaga",
+   "local_lae": "CD.CORIA",
+   "visitante_lae": "MÁLAGA",
+   "fecha": "03/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 22.0,
+    "X": 18.0,
+    "2": 60.0
+   },
+   "quinielistas": {
+    "1": 15.4,
+    "X": 17.8,
+    "2": 66.8
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 14,
+   "local": "Jaén",
+   "visitante": "Valencia",
+   "local_lae": "JAÉN",
+   "visitante_lae": "VALENCIA",
+   "fecha": "03/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "lae": {
+    "1": 23.0,
+    "X": 15.0,
+    "2": 62.0
+   },
+   "quinielistas": {
+    "1": 7.9,
+    "X": 9.4,
+    "2": 82.7
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  },
+  {
+   "n": 15,
+   "local": "Barcelona",
+   "visitante": "Atlético de Madrid",
+   "local_lae": "BARCELONA",
+   "visitante_lae": "AT.MADRID",
+   "fecha": "02/12/2026",
+   "hora": "21:30",
+   "resultado": null,
+   "marcador": null,
+   "lae": null,
+   "quinielistas": null,
+   "cuotas": {
+    "1": 1.38,
+    "X": 5.6,
+    "2": 6.53,
+    "casa": "Pinnacle"
+   },
+   "mercado": {
+    "1": 68.6,
+    "X": 16.9,
+    "2": 14.5
+   },
+   "tabla": {
+    "local": {
+     "puesto": 1,
+     "puntos": 39,
+     "liga": "Primera"
+    },
+    "visitante": {
+     "puesto": 2,
+     "puntos": 34,
+     "liga": "Primera"
+    }
+   },
+   "datos_de": "2026-11-30T10:57:24+0100"
+  }
+ ],
+ "columna": null
+}
