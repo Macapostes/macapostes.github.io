@@ -1,0 +1,356 @@
+{
+ "jornada": 31,
+ "temporada": "2026-27",
+ "publicada": "2026-12-14",
+ "actualizada": "2026-12-14T16:48:00+01:00",
+ "iniciada": false,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Sevilla",
+   "visitante": "Racing de Santander",
+   "local_lae": "SEVILLA",
+   "visitante_lae": "RACING S.",
+   "fecha": "19/12/2026",
+   "hora": "14:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.475,
+    "X": 4.5,
+    "2": 5.5,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 62.7,
+    "X": 20.5,
+    "2": 16.8
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Valencia",
+   "visitante": "Espanyol",
+   "local_lae": "VALENCIA",
+   "visitante_lae": "ESPANYOL",
+   "fecha": "19/12/2026",
+   "hora": "16:15",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.15,
+    "X": 3.3,
+    "2": 3.225,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 43.1,
+    "X": 28.1,
+    "2": 28.8
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Osasuna",
+   "visitante": "Villarreal",
+   "local_lae": "OSASUNA",
+   "visitante_lae": "VILLARREAL",
+   "fecha": "19/12/2026",
+   "hora": "18:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.8,
+    "X": 3.5,
+    "2": 2.2,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 32.5,
+    "X": 26.0,
+    "2": 41.4
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Barcelona",
+   "visitante": "Real Sociedad",
+   "local_lae": "BARCELONA",
+   "visitante_lae": "R.SOCIEDAD",
+   "fecha": "19/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.1,
+    "X": 9.4,
+    "2": 15.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 84.0,
+    "X": 9.8,
+    "2": 6.2
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Rayo Vallecano",
+   "visitante": "Málaga",
+   "local_lae": "RAYO",
+   "visitante_lae": "MÁLAGA",
+   "fecha": "20/12/2026",
+   "hora": "14:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.62,
+    "X": 4.0,
+    "2": 4.775,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 57.3,
+    "X": 23.2,
+    "2": 19.5
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Celta",
+   "visitante": "Atlético de Madrid",
+   "local_lae": "CELTA",
+   "visitante_lae": "AT.MADRID",
+   "fecha": "20/12/2026",
+   "hora": "16:15",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.8,
+    "X": 3.5,
+    "2": 1.87,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 24.3,
+    "X": 26.4,
+    "2": 49.3
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Alavés",
+   "visitante": "Elche",
+   "local_lae": "ALAVÉS",
+   "visitante_lae": "ELCHE",
+   "fecha": "20/12/2026",
+   "hora": "18:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.75,
+    "X": 3.6,
+    "2": 4.33,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 52.9,
+    "X": 25.7,
+    "2": 21.4
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Deportivo",
+   "visitante": "Real Madrid",
+   "local_lae": "DEPORTIVO",
+   "visitante_lae": "R.MADRID",
+   "fecha": "20/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 8.25,
+    "X": 5.9,
+    "2": 1.255,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 11.1,
+    "X": 15.6,
+    "2": 73.3
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Burgos",
+   "visitante": "Girona",
+   "local_lae": "BURGOS",
+   "visitante_lae": "GIRONA",
+   "fecha": "19/12/2026",
+   "hora": "18:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.8,
+    "X": 3.23,
+    "2": 2.34,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 32.6,
+    "X": 28.3,
+    "2": 39.1
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Castellón",
+   "visitante": "Granada",
+   "local_lae": "CASTELLÓN",
+   "visitante_lae": "GRANADA",
+   "fecha": "20/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.35,
+    "X": 4.65,
+    "2": 7.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 67.4,
+    "X": 19.6,
+    "2": 13.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Ceuta",
+   "visitante": "Eibar",
+   "local_lae": "CEUTA",
+   "visitante_lae": "EIBAR",
+   "fecha": "19/12/2026",
+   "hora": "16:15",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.0,
+    "X": 3.425,
+    "2": 2.15,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 30.6,
+    "X": 26.8,
+    "2": 42.7
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Sabadell",
+   "visitante": "Las Palmas",
+   "local_lae": "SABADELL",
+   "visitante_lae": "LAS PALMAS",
+   "fecha": "19/12/2026",
+   "hora": "14:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.85,
+    "X": 3.425,
+    "2": 3.9,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 49.6,
+    "X": 26.8,
+    "2": 23.5
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Sporting",
+   "visitante": "Leganés",
+   "local_lae": "SPORTING",
+   "visitante_lae": "LEGANÉS",
+   "fecha": "20/12/2026",
+   "hora": "18:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.91,
+    "X": 3.33,
+    "2": 3.7,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 47.9,
+    "X": 27.4,
+    "2": 24.7
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Tenerife",
+   "visitante": "Real Oviedo",
+   "local_lae": "TENERIFE",
+   "visitante_lae": "R.OVIEDO",
+   "fecha": "20/12/2026",
+   "hora": "16:15",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.04,
+    "X": 3.175,
+    "2": 3.6,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 45.3,
+    "X": 29.1,
+    "2": 25.7
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Athletic Club",
+   "visitante": "Betis",
+   "local_lae": "ATH.CLUB",
+   "visitante_lae": "BETIS",
+   "fecha": "21/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.0,
+    "X": 3.6,
+    "2": 3.3,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 46.3,
+    "X": 25.7,
+    "2": 28.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  }
+ ],
+ "columna": null
+}

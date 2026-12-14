@@ -1,0 +1,46 @@
+name: Publicar jornadas
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: jornadas-web
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas y actualización de las jornadas públicas
+        id: sincronizar
+        run: |
+          set -eu
+          python3 -B -m unittest discover -s tools
+          python3 -B tools/guias.py
+          error=0
+          python3 -B tools/publicar.py || error=$?
+          if [ "$error" != 0 ] && [ "$error" != 2 ]; then exit "$error"; fi
+          echo "error=$error" >> "$GITHUB_OUTPUT"
+          git add data/jornadas pronosticos-quiniela porcentajes-quiniela quiniela-reducida index.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualiza el calendario y los resultados de QuiniAI"
+            git push origin HEAD:main
+          fi
+      - name: Comprobar la publicación y reconstruir Pages si falta la última revisión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + ":" + .status')
+          if [ "$built" != "$(git rev-parse HEAD):built" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+          python3 -B tools/publicar.py --verificar-web
+          test "${{ steps.sincronizar.outputs.error }}" = 0

@@ -1,0 +1,261 @@
+{
+ "jornada": 28,
+ "temporada": "2026-27",
+ "publicada": "2026-12-14",
+ "actualizada": "2026-12-14T16:48:00+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Villarreal",
+   "visitante": "Sabah",
+   "local_lae": "VILLARREAL",
+   "visitante_lae": "SABAH",
+   "fecha": "08/12/2026",
+   "hora": "18:45",
+   "resultado": "1",
+   "marcador": "4-2",
+   "lae": {
+    "1": 92.0,
+    "X": 5.0,
+    "2": 3.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Man.united",
+   "visitante": "RB Leipzig",
+   "local_lae": "MAN.UNITED",
+   "visitante_lae": "RB LEIPZIG",
+   "fecha": "08/12/2026",
+   "hora": "21:00",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 60.0,
+    "X": 21.0,
+    "2": 19.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Roma",
+   "visitante": "Sporting Port.",
+   "local_lae": "ROMA",
+   "visitante_lae": "SPORTING PORT.",
+   "fecha": "08/12/2026",
+   "hora": "21:00",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 63.0,
+    "X": 21.0,
+    "2": 16.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Aston Villa",
+   "visitante": "Psg",
+   "local_lae": "ASTON VILLA",
+   "visitante_lae": "PSG",
+   "fecha": "08/12/2026",
+   "hora": "21:00",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 15.0,
+    "X": 17.0,
+    "2": 68.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Napoli",
+   "visitante": "Brujas",
+   "local_lae": "NAPOLI",
+   "visitante_lae": "BRUJAS",
+   "fecha": "08/12/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 60.0,
+    "X": 21.0,
+    "2": 19.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Betis",
+   "visitante": "Como 1907",
+   "local_lae": "BETIS",
+   "visitante_lae": "COMO 1907",
+   "fecha": "09/12/2026",
+   "hora": "18:45",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 48.0,
+    "X": 24.0,
+    "2": 28.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 7,
+   "local": "B.dortmund",
+   "visitante": "Inter",
+   "local_lae": "B.DORTMUND",
+   "visitante_lae": "INTER",
+   "fecha": "09/12/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 44.0,
+    "X": 28.0,
+    "2": 28.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Psv",
+   "visitante": "Atlético de Madrid",
+   "local_lae": "PSV",
+   "visitante_lae": "AT.MADRID",
+   "fecha": "09/12/2026",
+   "hora": "21:00",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 17.0,
+    "X": 18.0,
+    "2": 65.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Liverpool",
+   "visitante": "Oporto",
+   "local_lae": "LIVERPOOL",
+   "visitante_lae": "OPORTO",
+   "fecha": "09/12/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "1-2",
+   "lae": {
+    "1": 84.0,
+    "X": 10.0,
+    "2": 6.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Lens",
+   "visitante": "Bodo Glimt",
+   "local_lae": "LENS",
+   "visitante_lae": "BODO GLIMT",
+   "fecha": "09/12/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "4-0",
+   "lae": {
+    "1": 35.0,
+    "X": 25.0,
+    "2": 40.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Arsenal",
+   "visitante": "Real Madrid",
+   "local_lae": "ARSENAL",
+   "visitante_lae": "R.MADRID",
+   "fecha": "09/12/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "2-4",
+   "lae": {
+    "1": 37.0,
+    "X": 23.0,
+    "2": 40.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Ol. Marsella",
+   "visitante": "Celta",
+   "local_lae": "OL. MARSELLA",
+   "visitante_lae": "CELTA",
+   "fecha": "10/12/2026",
+   "hora": "18:45",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 70.0,
+    "X": 16.0,
+    "2": 14.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Real Sociedad",
+   "visitante": "Sc.u.torreense",
+   "local_lae": "R.SOCIEDAD",
+   "visitante_lae": "SC.U.TORREENSE",
+   "fecha": "10/12/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "3-2",
+   "lae": {
+    "1": 88.0,
+    "X": 7.0,
+    "2": 5.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Getafe",
+   "visitante": "Inter Escaldes",
+   "local_lae": "GETAFE",
+   "visitante_lae": "INTER ESCALDES",
+   "fecha": "10/12/2026",
+   "hora": "18:45",
+   "resultado": "1",
+   "marcador": "4-1",
+   "lae": {
+    "1": 75.0,
+    "X": 13.0,
+    "2": 12.0
+   },
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Barcelona",
+   "visitante": "Man.city",
+   "local_lae": "BARCELONA",
+   "visitante_lae": "MAN.CITY",
+   "fecha": "08/12/2026",
+   "hora": "21:00",
+   "resultado": "2-1",
+   "marcador": "2-1",
+   "datos_de": "2026-12-14T16:48:00+01:00"
+  }
+ ],
+ "columna": null
+}

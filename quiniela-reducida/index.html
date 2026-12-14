@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de quinielas reducidas | QuiniAI</title>
+<meta name="description" content="Compara cuántas apuestas contiene cada reducción y qué parte de las combinaciones posibles queda incluida.">
+<link rel="canonical" href="https://macapostes.github.io/quiniela-reducida/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta name="theme-color" content="#0d1440">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QuiniAI">
+<meta property="og:title" content="Calculadora de quinielas reducidas | QuiniAI">
+<meta property="og:description" content="Compara cuántas apuestas contiene cada reducción y qué parte de las combinaciones posibles queda incluida.">
+<meta property="og:url" content="https://macapostes.github.io/quiniela-reducida/">
+<meta property="og:image" content="https://macapostes.github.io/assets/icon.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/jornada.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Calculadora de quinielas reducidas",
+ "description": "Compara cuántas apuestas contiene cada reducción y qué parte de las combinaciones posibles queda incluida.",
+ "inLanguage": "es-ES",
+ "url": "https://macapostes.github.io/quiniela-reducida/"
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="34" height="34"><span>QuiniAI</span></a>
+    <a class="toplink" href="/pronosticos-quiniela/">Pronósticos por jornada</a>
+  </div>
+</header>
+<main><section class="hero"><div class="wrap"><h1>Calculadora de quinielas reducidas</h1>
+<p class="lede">Compara cuántas apuestas contiene cada reducción y qué parte de las combinaciones posibles queda incluida.</p></div></section>
+<section><div class="wrap"><label for="tipo"><b>Elige una reducción</b></label>
+<select id="tipo" style="display:block;width:100%;margin:16px 0;padding:14px;font:inherit;border:1px solid #aeb8cf;border-radius:12px">
+<option value="0,4,9">R1 · 4 triples</option><option value="7,0,16" selected>R2 · 7 dobles</option>
+<option value="3,3,24">R3 · 3 dobles y 3 triples</option><option value="6,2,64">R4 · 6 dobles y 2 triples</option>
+<option value="0,8,81">R5 · 8 triples</option><option value="11,0,132">R6 · 11 dobles</option></select>
+<div class="nota" aria-live="polite"><h2 id="coste">16 apuestas · 12,00 €</h2>
+<p id="alcance">De las 128 combinaciones posibles se incluyen 16. Quedan fuera 112.</p></div>
+<small>Cálculo orientativo con 0,75 € por apuesta. Sin complementos.</small>
+<h2>¿Por qué siete dobles dan 128 combinaciones?</h2><p>Cada doble ofrece dos signos. Con siete dobles, multiplicar dos por sí mismo siete veces da 128. En una R2 solo se incluyen 16 de esas combinaciones.</p>
+<p>Por ejemplo, acertar en cada uno de los dobles un signo de los que has marcado no asegura que los catorce signos coincidan en una de las 16 apuestas. La fracción de combinaciones incluidas tampoco equivale a la probabilidad de acertar.</p>
+<h2>¿Qué diferencia hay con una condicionada?</h2>
+<p>La reducida aplica una matriz definida. La condicionada filtra según reglas que eliges, como el número de empates admitidos. Si pides al menos un empate, quedan fuera todas las columnas del grupo sin ninguna X.</p>
+<p><a href="/porcentajes-quiniela/">Comparar el reparto del público y el mercado</a></p>
+<script>
+const tipo=document.getElementById("tipo")
+function calcular(){
+  const [d,t,n]=tipo.value.split(",").map(Number)
+  const total=2**d*3**t
+  document.getElementById("coste").textContent=n+" apuestas · "+(n*0.75).toLocaleString("es-ES",{style:"currency",currency:"EUR"})
+  document.getElementById("alcance").textContent="De las "+total+" combinaciones posibles se incluyen "+n+". Quedan fuera "+(total-n)+"."
+}
+tipo.addEventListener("change",calcular)
+calcular()
+</script></div></section>
+<section class="final"><div class="wrap"><h2>Prueba con la próxima jornada</h2>
+<p><a href="/pronosticos-quiniela/">Consulta los 15 partidos</a> o prepara tu columna en la app.
+La descarga es gratuita y los análisis de IA usan créditos.</p><div class="cta-row" data-store-ctas>
+  <a class="cta store-android" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai"><span>Descargar en Google Play<small>Gratis · Android</small></span></a>
+  <a class="cta store-ios" href="https://apps.apple.com/app/id6824570063"><span>Descargar en App Store<small>Gratis · iPhone</small></span></a>
+</div></div></section></main><footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="/">Inicio</a>
+        <a href="/porcentajes-quiniela/">Porcentajes</a>
+        <a href="/quiniela-reducida/">Reducidas</a>
+        <a href="/pronosticos-quiniela/">Pronósticos por jornada</a>
+        <a href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">Google&nbsp;Play</a>
+        <a href="https://apps.apple.com/app/id6824570063">App&nbsp;Store</a>
+        <a href="https://macapostes.github.io/quiniai-privacy/">Privacidad</a>
+        <a href="mailto:appquiniai@gmail.com">Contacto</a>
+      </div>
+      <div>© 2026 QuiniAI</div>
+    </div>
+    <p class="legal">
+      QuiniAI es una herramienta de análisis y pronóstico deportivo. No tramita quinielas, no
+      gestiona apuestas y no garantiza resultados ni premios. La Quiniela es un producto de la Sociedad
+      Estatal Loterías y Apuestas del Estado; QuiniAI no está asociada ni patrocinada por ella.
+      Juega con responsabilidad. Prohibido a menores de 18 años.
+    </p>
+  </div>
+</footer>
+<script defer src="/assets/campana.js"></script>
+<script>
+(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var an=/Android/i.test(ua);if(!ios&&!an)return;var k=ios?"is-ios":"is-android";document.querySelectorAll("[data-store-ctas]").forEach(function(el){el.classList.add(k);});})();
+</script></body></html>

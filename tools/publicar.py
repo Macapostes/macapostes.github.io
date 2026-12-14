@@ -1,0 +1,210 @@
+"""Sincroniza solo información pública. No necesita cuenta de cliente ni clave de administración."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+import time
+import urllib.request
+from xml.etree import ElementTree
+
+import jornadas as j
+
+
+def carga(ruta):
+    return j._get(j.BACKEND + ruta)
+
+
+def clave(p):
+    return tuple(str(p.get(k) or "").strip().casefold() for k in ("local", "visitante"))
+
+
+def verificar(filas):
+    if len(filas) != 15 or sorted(p.get("id", 0) for p in filas) != list(range(1, 16)):
+        raise ValueError("Se necesitan 15 posiciones distintas")
+    cruces = set()
+    for p in filas:
+        equipos = clave(p)
+        if (equipos[0] == equipos[1] or equipos in cruces or any(
+                not x or len(x) > 90 or re.search(r"[<>]|pendiente|por definir|por determinar|^tbd$|^\?+$", x)
+                for x in equipos)):
+            raise ValueError("Equipos sin confirmar")
+        cruces.add(equipos)
+        if not j._fecha(p.get("fecha")) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", p.get("hora") or ""):
+            raise ValueError("Calendario no verificado")
+
+
+def previa(p):
+    out = {}
+    if p.get("cuotas_estimadas") or p.get("cuotas_estimadas_fuente") or "estimad" in str(p.get("odds_source")).lower():
+        return out
+    if p.get("market_pct_source") != "cuotas":
+        return out
+    try:
+        cuotas = {k: float(p["cuota_" + k.lower()]) for k in "1X2"}
+    except (TypeError, KeyError, ValueError):
+        return out
+    if not all(1.01 <= v <= 100 for v in cuotas.values()):
+        return out
+    suma = sum(1 / v for v in cuotas.values())
+    if not 0.85 <= suma <= 1.4:
+        return out
+    out["cuotas"] = dict(cuotas, casa="Mercado")
+    out["mercado"] = {k: round(100 / (v * suma), 1) for k, v in cuotas.items()}
+    return out
+
+
+def resultado(p):
+    res = str(p.get("resultado") or "").upper()
+    goles = re.fullmatch(r"\s*(\d+)\s*[-:]\s*(\d+)\s*", str(p.get("marcador") or ""))
+    if not res:
+        return None, None
+    if p["id"] == 15:
+        if goles:
+            res = "-".join("M" if int(x) >= 3 else x for x in goles.groups())
+        elif not re.fullmatch(r"[012M]-[012M]", res):
+            return None, None
+    elif res not in ("1", "X", "2"):
+        raise ValueError("Signo desconocido")
+    return res, "-".join(goles.groups()) if goles else None
+
+
+def combinar(n, partidos, home, anterior, momento):
+    verificar(partidos)
+    verificar(home["partidos"])
+    if int(home["jornada"]) != n:
+        raise ValueError("Jornada distinta")
+    por_id = {p["id"]: p for p in home["partidos"]}
+    originales = {p["n"]: p for p in anterior.get("partidos", [])}
+    sello = momento.isoformat(timespec="seconds")
+    temporada = j.temporada_label(int(home["temporada"]))
+    fechas = [dt.datetime.fromisoformat(j._iso(p)) for p in partidos]
+    if min(fechas).year not in (int(home["temporada"]), int(home["temporada"]) + 1):
+        raise ValueError("Temporada distinta")
+    iniciada = (min(fechas) <= momento or any(p.get("resultado") or p.get("en_juego") for p in partidos)
+                or anterior.get("iniciada", False))
+    filas = []
+    for p in sorted(partidos, key=lambda x: x["id"]):
+        i = p["id"]
+        hp = por_id[i]
+        if clave(hp) != clave(p) or hp["fecha"] != p["fecha"] or hp["hora"] != p["hora"]:
+            raise ValueError(f"Cruce o fecha en transición en posición {i}")
+        ant = originales.get(i) or {}
+        if ant and (ant["local_lae"], ant["visitante_lae"]) != (p["local"], p["visitante"]):
+            if anterior.get("iniciada") or anterior.get("columna") or ant.get("resultado"):
+                raise ValueError("Cambio de cruce con histórico protegido")
+            ant = {}
+        res, marcador = resultado(p)
+        if ant.get("resultado") and not res:
+            res, marcador = ant["resultado"], ant.get("marcador")
+        fila = dict(n=i, local=j.nombre(p["local"]), visitante=j.nombre(p["visitante"]),
+                    local_lae=p["local"], visitante_lae=p["visitante"], fecha=p["fecha"], hora=p["hora"],
+                    resultado=res, marcador=marcador)
+        if iniciada and ant:
+            for k in ("lae", "quinielistas", "cuotas", "mercado", "tabla", "datos_de"):
+                if k in ant:
+                    fila[k] = ant[k]
+        else:
+            if i != 15:
+                for origen in (p, hp):
+                    lae = j._pct(*(origen.get("pct_" + k) for k in "1x2"))
+                    if lae and all(0 <= v <= 100 for v in lae.values()):
+                        fila["lae"] = lae
+                        break
+            if not iniciada:
+                fila.update(previa(hp))
+            fila["datos_de"] = ant.get("datos_de", sello)
+            if ant and any(fila.get(k) != ant.get(k) for k in ("lae", "cuotas", "mercado")):
+                fila["datos_de"] = sello
+        filas.append(fila)
+    snap = dict(jornada=n, temporada=temporada, publicada=anterior.get("publicada", sello[:10]),
+                actualizada=anterior.get("actualizada", sello), iniciada=iniciada,
+                fuente="Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+                partidos=filas, columna=anterior.get("columna"))
+    if snap["columna"]:
+        j._puntuar(snap)
+    if snap != anterior:
+        snap["actualizada"] = sello
+    return snap
+
+
+def sincronizar(n, momento):
+    partidos = carga(f"/partidos?jornada={n}")["partidos"]
+    home = carga(f"/home/jornada/{n}")
+    temporada = j.temporada_label(int(home["temporada"]))
+    ruta = j.DATA / (j.slug(n, temporada) + ".json")
+    previo = json.loads(ruta.read_text()) if ruta.exists() else {}
+    snap = combinar(n, partidos, home, previo, momento)
+    if previo != snap:
+        ruta.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
+    print(f"J{n} · {j._estado(snap)} · 15 partidos")
+
+
+def comprobar(remoto=False):
+    raiz = j.ROOT
+    def leer(path):
+        if remoto:
+            url = j.SITE + "/" + path.removesuffix("index.html")
+            with urllib.request.urlopen(url, timeout=16) as resp:
+                return resp.read().decode()
+        return (raiz / path).read_text()
+    indice = leer(j.SECCION + "/index.html")
+    portada = leer("index.html")
+    mapa = leer("sitemap.xml")
+    ElementTree.fromstring(mapa)
+    for archivo in j.DATA.glob("jornada-*.json"):
+        snap = json.loads(archivo.read_text())
+        ruta = f"/{j.SECCION}/{archivo.stem}/"
+        if ruta not in indice or ruta not in mapa:
+            raise ValueError("Falta en índice o mapa " + ruta)
+        if remoto and j._estado(snap) == "cerrada" and snap["actualizada"][:10] != dt.datetime.now(j.MADRID).date().isoformat():
+            continue
+        if j._estado(snap) == "previa" and ruta not in portada:
+            raise ValueError("Falta en portada " + ruta)
+        html = leer(ruta[1:] + "index.html")
+        if (html.count('class="partido"') != 15 or 'rel="canonical" href="' + j.SITE + ruta + '"' not in html
+                or snap["actualizada"] not in html or "noindex" in html):
+            raise ValueError("Página incompleta o antigua " + ruta)
+
+
+def main():
+    if "--verificar-web" in sys.argv:
+        for intento in range(6):
+            try:
+                comprobar(True)
+                return
+            except Exception:
+                if intento == 5:
+                    raise
+                time.sleep(20)
+    ahora = dt.datetime.now(j.MADRID)
+    if sys.argv[1:]:
+        numeros = {int(x) for x in sys.argv[1:]}
+    else:
+        actual = carga("/jornada/actual")
+        estado = carga("/estado-jornadas")
+        numeros = {int(actual["jornada"])}
+        numeros.update(int(p["jornada"]) for p in estado["jornadas"])
+        for path in j.DATA.glob("jornada-*.json"):
+            s = json.loads(path.read_text())
+            fin = j._rango(s)[1]
+            if fin and -24 <= (ahora.date() - fin).days <= (2 if j._estado(s) == "cerrada" else 30):
+                numeros.add(s["jornada"])
+    errores = []
+    for n in sorted(numeros):
+        try:
+            if not 1 <= n <= 99:
+                raise ValueError("Número de jornada fuera de rango")
+            sincronizar(n, ahora)
+        except Exception as exc:
+            errores.append(n)
+            print(f"::error::J{n} conserva su versión anterior. {type(exc).__name__} {exc}")
+    j.cmd_html(None)
+    comprobar()
+    if errores:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
