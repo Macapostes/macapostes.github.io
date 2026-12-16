@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te han invitado a QuiniAI</title>
+<meta name="description" content="Un amigo te invita a hacer la quiniela con QuiniAI. Regístrate con su código y los dos ganáis créditos de IA.">
+<!-- Cada enlace lleva el código de una persona: aquí no pinta nada Google. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta name="theme-color" content="#0d1440">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuiniAI">
+<meta property="og:title" content="Te han invitado a QuiniAI">
+<meta property="og:description" content="Haz tu quiniela con inteligencia artificial. Regístrate con el código de tu amigo y los dos ganáis créditos.">
+<meta property="og:image" content="https://macapostes.github.io/assets/icon.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy-deep:#0b1138;--navy:#161f6b;--blue:#2979ff;--cyan:#35e0f5;--texto:#c3cbe8}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:#fff;font-size:17px;line-height:1.55;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  background:
+    radial-gradient(900px 460px at 78% -12%,rgba(53,224,245,.20),transparent 62%),
+    linear-gradient(170deg,var(--navy) 0%,var(--navy-deep) 70%) no-repeat var(--navy-deep);
+}
+main{max-width:480px;margin:0 auto;padding:28px 20px 40px}
+.marca{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-weight:700;font-size:19px}
+.marca img{width:40px;height:40px;border-radius:10px;display:block}
+h1{font-size:clamp(1.8rem,7.4vw,2.3rem);line-height:1.14;letter-spacing:-.8px;margin:0 0 12px;font-weight:800}
+h1 b{background:linear-gradient(100deg,var(--cyan),#8ab6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+.lede{color:var(--texto);font-size:1.06rem}
+.codigo{margin:24px 0 0;padding:16px 18px;border:1.5px dashed rgba(53,224,245,.6);border-radius:16px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.codigo small{display:block;color:var(--texto);font-size:.84rem}
+.codigo strong{font-size:clamp(1.35rem,7vw,1.85rem);letter-spacing:2px;line-height:1.2;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+button{font:inherit;font-weight:700;font-size:.95rem;border:0;border-radius:11px;padding:12px 16px;min-height:46px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;flex:none}
+.tiendas{display:grid;gap:12px;margin-top:20px}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:var(--navy-deep);text-decoration:none;font-weight:700;padding:14px 20px;border-radius:14px}
+.cta small{display:block;font-weight:500;font-size:.78rem;color:#5a6482;line-height:1.25}
+.abrir{display:block;text-align:center;margin-top:14px;padding:14px;border:1.5px solid rgba(255,255,255,.32);border-radius:14px;color:#fff;text-decoration:none;font-weight:700}
+ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px;counter-reset:n}
+li{counter-increment:n;position:relative;padding-left:46px;min-height:32px;color:#e6eaf8}
+li::before{content:counter(n);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:800}
+.legal{margin-top:32px;font-size:.82rem;color:#99a4cb;line-height:1.5}
+.legal a{color:var(--texto)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+.is-ios .android,.is-android .ios{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><img src="/assets/icon.png" alt="" width="40" height="40">QuiniAI</div>
+
+  <h1 id="titulo">Te han invitado a <b>QuiniAI</b></h1>
+  <p class="lede" id="lede">Haz tu quiniela con inteligencia artificial. Regístrate con el código de tu amigo.</p>
+
+  <div class="codigo" id="caja" hidden>
+    <div><small>Tu código de invitado</small><strong id="codigo"></strong></div>
+    <button type="button" id="copiar">Copiar</button>
+  </div>
+
+  <div class="tiendas">
+    <a class="cta android" id="play" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">
+      <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M1.6 1.2 13.9 13 1.6 24.8A2 2 0 0 1 1 23.4V2.6a2 2 0 0 1 .6-1.4Z" fill="#2979ff"/>
+            <path d="m17.7 9.2-3.8 3.8 3.8 3.8 4.4-2.6c1.1-.7 1.1-2.3 0-3l-4.4-2Z" fill="#ffa726"/>
+            <path d="M1.6 1.2A2 2 0 0 1 3 1l14.7 8.2-3.8 3.8L1.6 1.2Z" fill="#35e0f5"/>
+            <path d="M1.6 24.8 13.9 13l3.8 3.8L3 25a2 2 0 0 1-1.4-.2Z" fill="#e53935"/>
+          </svg>
+      <span>Descargar en Google Play<small>Gratis · Android</small></span>
+    </a>
+    <a class="cta ios" id="apple" href="https://apps.apple.com/app/id6824570063">
+      <svg width="22" height="26" viewBox="0 0 14 18" fill="currentColor" aria-hidden="true">
+            <path d="M11.48 9.54c0-2.08 1.7-3.08 1.77-3.13-1-1.45-2.48-1.65-3-1.68-1.25-.13-2.47.74-3.11.74-.66 0-1.65-.73-2.72-.71-1.38.02-2.66.81-3.37 2.06-1.45 2.52-.37 6.23 1.03 8.27.69 1 1.5 2.12 2.56 2.08 1.04-.04 1.43-.66 2.68-.66 1.24 0 1.6.66 2.7.64 1.12-.02 1.83-.99 2.51-1.99.8-1.16 1.12-2.29 1.14-2.35-.02-.01-2.17-.83-2.19-3.27zM9.74 3.08c.56-.68.94-1.63.83-2.58-.81.03-1.79.54-2.36 1.21-.51.59-.96 1.56-.84 2.47.89.07 1.8-.45 2.37-1.1z"/>
+          </svg>
+      <span>Descargar en App Store<small id="nota-ios">Gratis · iPhone</small></span>
+    </a>
+  </div>
+  <a class="abrir" id="abrir" href="#" hidden>Ya tengo la app: abrir con mi código</a>
+
+  <ol id="pasos" hidden>
+    <li>Descarga QuiniAI, es gratis.</li>
+    <li>Regístrate <span id="paso2">y comprueba que está puesto</span> el código <b id="codigo2"></b>.</li>
+    <li>Guarda tu primera quiniela<span id="premio"></span>.</li>
+  </ol>
+
+  <p class="legal">
+    <span id="letra" hidden>Solo para cuentas nuevas, con el correo confirmado y un premio por móvil.
+    <a href="https://quiniela-backend-production-cb1a.up.railway.app/terminos#invitaciones">Condiciones</a>.<br></span>
+    QuiniAI ayuda a decidir tus signos. No tramita quinielas ni garantiza premios. Juega con
+    responsabilidad: <a href="https://www.juegoseguro.es">juegoseguro.es</a>. Solo para mayores de 18 años.
+  </p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (ios || android) document.body.className = ios ? "is-ios" : "is-android";
+
+  var codigo = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+  if (!/^[A-Z0-9]{4,20}$/.test(codigo)) return; // Sin código: una página normal de descarga.
+
+  $("codigo").textContent = $("codigo2").textContent = codigo;
+  $("caja").hidden = $("pasos").hidden = false;
+
+  // Play guarda el `referrer` y la app lo lee al abrirse: el código se pone solo.
+  var play = new URL($("play").href);
+  play.searchParams.set("referrer", new URLSearchParams({
+    utm_source: "amigo", utm_campaign: "invita", invita: codigo
+  }).toString());
+  $("play").href = play.href;
+
+  if (ios || android) {
+    $("abrir").hidden = false;
+    // En Android, si no está instalada, lleva a Play en vez de no hacer nada.
+    $("abrir").href = ios
+      ? "quiniai://invita?c=" + codigo
+      : "intent://invita?c=" + codigo + "#Intent;scheme=quiniai;package=com.macapostes.quiniai;" +
+        "S.browser_fallback_url=" + encodeURIComponent(play.href) + ";end";
+  }
+
+  function copiar() {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(codigo);
+    return new Promise(function (bien, mal) {
+      var t = document.createElement("textarea");
+      t.value = codigo; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { /* se dice abajo */ }
+      t.remove(); ok ? bien() : mal();
+    });
+  }
+  $("copiar").addEventListener("click", function () {
+    copiar().then(function () { $("copiar").textContent = "Copiado ✓"; },
+                  function () { $("copiar").textContent = "Mantén pulsado"; });
+    setTimeout(function () { $("copiar").textContent = "Copiar"; }, 2500);
+  });
+  // App Store no deja pasar el código a la app: se lo lleva copiado para pegarlo.
+  if (ios) $("paso2").textContent = "y pega";
+  $("nota-ios").textContent = "Te copiamos el código para pegarlo al registrarte";
+  $("apple").addEventListener("click", function () { copiar().catch(function () {}); });
+
+  // Cuánto se gana lo dice el servidor. Si no contesta, la página vale igual.
+  fetch("https://quiniela-backend-production-cb1a.up.railway.app/invitaciones/oferta")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (o) {
+      if (!o) return;
+      if (!o.disponible) {
+        $("titulo").innerHTML = "Haz tu quiniela con <b>QuiniAI</b>";
+        $("lede").textContent = "La promoción de invitar amigos ha terminado, pero la app sigue siendo gratis.";
+        $("caja").hidden = $("pasos").hidden = $("abrir").hidden = true;
+        $("nota-ios").textContent = "Gratis · iPhone";
+        return;
+      }
+      $("letra").hidden = false;
+      var n = Number(o.creditos_invitado) || 0;
+      if (n > 0) {
+        $("lede").textContent = "Regístrate con el código de tu amigo, guarda tu primera quiniela y te llevas " +
+          n + " créditos de IA. Tu amigo también gana.";
+        $("premio").textContent = " y te llevas " + n + " créditos";
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
