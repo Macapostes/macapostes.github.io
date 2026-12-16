@@ -1,0 +1,356 @@
+{
+ "jornada": 32,
+ "temporada": "2026-27",
+ "publicada": "2026-12-16",
+ "actualizada": "2026-12-16T08:42:11+01:00",
+ "iniciada": false,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Aston Villa",
+   "visitante": "Leeds",
+   "local_lae": "ASTON VILLA",
+   "visitante_lae": "LEEDS",
+   "fecha": "26/12/2026",
+   "hora": "13:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.25,
+    "X": 3.42,
+    "2": 3.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 41.5,
+    "X": 27.3,
+    "2": 31.1
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Everton",
+   "visitante": "Sunderland",
+   "local_lae": "EVERTON",
+   "visitante_lae": "SUNDERLAND",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.91,
+    "X": 3.39,
+    "2": 3.92,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 48.8,
+    "X": 27.5,
+    "2": 23.8
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Fulham",
+   "visitante": "Brighton",
+   "local_lae": "FULHAM",
+   "visitante_lae": "BRIGHTON",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.45,
+    "X": 3.56,
+    "2": 1.95,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 26.7,
+    "X": 25.9,
+    "2": 47.3
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Ipswich Town",
+   "visitante": "Brentford",
+   "local_lae": "IPSWICH TOWN",
+   "visitante_lae": "BRENTFORD",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.9,
+    "X": 3.84,
+    "2": 1.8,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 23.9,
+    "X": 24.3,
+    "2": 51.8
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Tottenham",
+   "visitante": "Bournemouth",
+   "local_lae": "TOTTENHAM",
+   "visitante_lae": "BOURNEMOUTH",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.1,
+    "X": 3.42,
+    "2": 3.25,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 44.2,
+    "X": 27.2,
+    "2": 28.6
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Hull City",
+   "visitante": "Liverpool",
+   "local_lae": "HULL CITY",
+   "visitante_lae": "LIVERPOOL",
+   "fecha": "26/12/2026",
+   "hora": "18:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 4.9,
+    "X": 4.26,
+    "2": 1.55,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 18.8,
+    "X": 21.7,
+    "2": 59.5
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Newcastle",
+   "visitante": "Man.city",
+   "local_lae": "NEWCASTLE",
+   "visitante_lae": "MAN.CITY",
+   "fecha": "26/12/2026",
+   "hora": "21:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.8,
+    "X": 4.0,
+    "2": 1.75,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 24.3,
+    "X": 23.1,
+    "2": 52.7
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Coventry",
+   "visitante": "Chelsea",
+   "local_lae": "COVENTRY",
+   "visitante_lae": "CHELSEA",
+   "fecha": "27/12/2026",
+   "hora": "15:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 4.15,
+    "X": 4.12,
+    "2": 1.7,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 22.5,
+    "X": 22.6,
+    "2": 54.9
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Man.united",
+   "visitante": "Nottingham",
+   "local_lae": "MAN.UNITED",
+   "visitante_lae": "NOTTINGHAM",
+   "fecha": "27/12/2026",
+   "hora": "17:30",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.07,
+    "X": 3.6,
+    "2": 3.2,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 45.0,
+    "X": 25.9,
+    "2": 29.1
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Celtic",
+   "visitante": "Motherwell",
+   "local_lae": "CELTIC",
+   "visitante_lae": "MOTHERWELL",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.25,
+    "X": 6.05,
+    "2": 9.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 74.3,
+    "X": 15.4,
+    "2": 10.3
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Dundee",
+   "visitante": "St. Mirren",
+   "local_lae": "DUNDEE",
+   "visitante_lae": "ST. MIRREN",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.27,
+    "X": 3.64,
+    "2": 2.73,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 40.7,
+    "X": 25.4,
+    "2": 33.9
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Falkirk",
+   "visitante": "Dundee United",
+   "local_lae": "FALKIRK",
+   "visitante_lae": "DUNDEE UNITED",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.7,
+    "X": 3.62,
+    "2": 2.3,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 34.2,
+    "X": 25.5,
+    "2": 40.2
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 13,
+   "local": "St.johnstone",
+   "visitante": "Aberdeen",
+   "local_lae": "ST.JOHNSTONE",
+   "visitante_lae": "ABERDEEN",
+   "fecha": "26/12/2026",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.3,
+    "X": 3.62,
+    "2": 2.7,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 40.2,
+    "X": 25.5,
+    "2": 34.2
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Kilmarnock",
+   "visitante": "Rangers",
+   "local_lae": "KILMARNOCK",
+   "visitante_lae": "RANGERS",
+   "fecha": "26/12/2026",
+   "hora": "18:45",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 8.85,
+    "X": 5.9,
+    "2": 1.25,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 10.4,
+    "X": 15.7,
+    "2": 73.9
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Crystal Palace",
+   "visitante": "Arsenal",
+   "local_lae": "CRYSTAL PALACE",
+   "visitante_lae": "ARSENAL",
+   "fecha": "27/12/2026",
+   "hora": "20:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 6.5,
+    "X": 4.67,
+    "2": 1.4,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 14.2,
+    "X": 19.8,
+    "2": 66.0
+   },
+   "datos_de": "2026-12-16T08:42:11+01:00"
+  }
+ ],
+ "columna": null
+}
