@@ -2,7 +2,7 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-16T22:53:25+01:00",
+ "actualizada": "2026-12-16T23:23:32+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -154,8 +154,8 @@
    "visitante_lae": "OSASUNA",
    "fecha": "16/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "2-1",
    "lae": {
     "1": 17.0,
     "X": 18.0,
@@ -182,8 +182,8 @@
    "visitante_lae": "VALENCIA",
    "fecha": "16/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "1-2",
    "lae": {
     "1": 17.0,
     "X": 17.0,
@@ -210,8 +210,8 @@
    "visitante_lae": "DEPORTIVO",
    "fecha": "16/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "1-2",
    "lae": {
     "1": 24.0,
     "X": 23.0,
