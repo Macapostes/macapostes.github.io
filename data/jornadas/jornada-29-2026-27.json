@@ -2,7 +2,7 @@
  "jornada": 29,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-14T16:48:00+01:00",
+ "actualizada": "2026-12-16T18:30:14+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -178,8 +178,8 @@
   },
   {
    "n": 11,
-   "local": "Valencia (f)",
-   "visitante": "Barcelona (f)",
+   "local": "Valencia (fem.)",
+   "visitante": "Barcelona (fem.)",
    "local_lae": "VALENCIA (F)",
    "visitante_lae": "BARCELONA (F)",
    "fecha": "12/12/2026",
@@ -195,8 +195,8 @@
   },
   {
    "n": 12,
-   "local": "Alavés (f)",
-   "visitante": "R.madrid (f)",
+   "local": "Alavés (fem.)",
+   "visitante": "Real Madrid (fem.)",
    "local_lae": "ALAVÉS (F)",
    "visitante_lae": "R.MADRID (F)",
    "fecha": "12/12/2026",
@@ -212,8 +212,8 @@
   },
   {
    "n": 13,
-   "local": "R.sociedad (f)",
-   "visitante": "At.madrid (f)",
+   "local": "Real Sociedad (fem.)",
+   "visitante": "Atlético de Madrid (fem.)",
    "local_lae": "R.SOCIEDAD (F)",
    "visitante_lae": "AT.MADRID (F)",
    "fecha": "13/12/2026",
@@ -229,8 +229,8 @@
   },
   {
    "n": 14,
-   "local": "Espanyol (f)",
-   "visitante": "Sevilla (f)",
+   "local": "Espanyol (fem.)",
+   "visitante": "Sevilla (fem.)",
    "local_lae": "ESPANYOL (F)",
    "visitante_lae": "SEVILLA (F)",
    "fecha": "13/12/2026",

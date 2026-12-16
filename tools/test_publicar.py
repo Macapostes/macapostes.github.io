@@ -1,7 +1,8 @@
 import datetime as dt
 import unittest
 from copy import deepcopy
-from publicar import combinar, j, previa, resultado
+import guias
+from publicar import combinar, j, mismo_cruce, mismo_equipo, previa, resultado
 
 
 class Pruebas(unittest.TestCase):
@@ -53,3 +54,98 @@ class Pruebas(unittest.TestCase):
 
     def test_horario_de_verano(self):
         self.assertTrue(j._iso(dict(fecha="15/05/2027", hora="19:00")).endswith("+02:00"))
+
+    def test_la_jornada_empieza_con_otros_nombres_y_otra_fecha(self):
+        """J30: al empezar llegó «R. ZARAGOZA (M)» y «2026-12-15 21:00:00» y la web se quedó parada."""
+        for ps in (self.ps, self.home["partidos"]):
+            ps[0].update(local="R.ZARAGOZA", visitante="NAPOLI")
+            ps[1].update(local="AVILA", visitante="R.MADRID")
+        inicial = self.snapshot()
+        for ps in (self.ps, self.home["partidos"]):
+            for p in ps:
+                p.update(local=p["local"] + " (M)", visitante=p["visitante"] + " (M)", fecha="2026-12-15 21:00:00")
+            ps[0].update(local="R. ZARAGOZA (M)", visitante="NÁPOLES (M)")
+            ps[1].update(local="R. ÁVILA (M)", visitante="REAL MADRID (M)")
+        self.ps[0].update(resultado="1", marcador="2 - 1")
+        self.ahora += dt.timedelta(days=2)
+        final = self.snapshot(inicial)
+        for antes, luego in zip(inicial["partidos"], final["partidos"]):
+            for k in ("local", "visitante", "fecha", "hora", "lae", "mercado", "cuotas"):
+                self.assertEqual(antes.get(k), luego.get(k))
+        self.assertEqual((final["partidos"][0]["resultado"], final["partidos"][0]["marcador"]), ("1", "2-1"))
+
+    def test_sin_previa_tambien_lee_la_fecha_nueva(self):
+        for ps in (self.ps, self.home["partidos"]):
+            for p in ps:
+                p.update(local=p["local"] + " (M)", fecha="2026-12-15 21:00:00")
+        fila = self.snapshot()["partidos"][0]
+        self.assertEqual((fila["local"], fila["fecha"]), ("Local 1", "15/12/2026"))
+
+    def test_equipos(self):
+        for a, b in (("R.MADRID", "REAL MADRID (M)"), ("ATH.CLUB", "ATHLETIC CLUB (M)"), ("AT.MADRID", "AT. MADRID (M)"),
+                     ("R.MAJADAHONDA", "CF RAYO MAJADAHONDA (M)"), ("CARTAGENA", "FC CARTAGENA (M)"),
+                     ("MAN.UNITED", "MANCHESTER UNITED (M)"), ("B.DORTMUND", "BORUSSIA DORTMUND (M)")):
+            self.assertTrue(mismo_equipo(a, b), (a, b))
+        for a, b in (("R.MADRID", "AT. MADRID (M)"), ("MAN.CITY", "MANCHESTER UNITED (M)"), ("ALAVÉS (F)", "ALAVÉS (M)"),
+                     ("SEVILLA", "BETIS")):
+            self.assertFalse(mismo_equipo(a, b), (a, b))
+        ida = dict(local="GETAFE", visitante="SEVILLA", fecha="15/12/2026", hora="21:00")
+        self.assertFalse(mismo_cruce(ida, dict(ida, visitante="BETIS", fecha="16/12/2026")))
+
+    def test_nombres(self):
+        for a, b in (("R.SOCIEDAD (F)", "Real Sociedad (fem.)"), ("AT. MADRID (M)", "Atlético de Madrid"),
+                     ("CÁDIZ (M)", "Cádiz"), ("R. ZARAGOZA (M)", "Real Zaragoza")):
+            self.assertEqual(j.nombre(a), b)
+
+    def test_cruce_distinto_con_la_jornada_empezada(self):
+        inicial = self.snapshot()
+        for ps in (self.ps, self.home["partidos"]):
+            ps[0].update(local="Otro", visitante="Distinto")
+        self.assertEqual(self.snapshot(inicial)["partidos"][0]["local"], "Otro")
+        self.ahora += dt.timedelta(days=2)
+        with self.assertRaises(ValueError):
+            self.snapshot(inicial)
+
+    def test_pronostico(self):
+        for p in self.home["partidos"][:13]:
+            p.update(cuota_1=2, cuota_x=4, cuota_2=4, market_pct_source="cuotas")
+        inicial = self.snapshot()
+        pr = j.pronostico(inicial)
+        self.assertEqual([f["origen"] for f in pr["filas"][:14]], ["cuotas"] * 13 + ["publico"])
+        self.assertIn("Sin cuotas: el más jugado por el público", j._bloque_pronostico(inicial))
+        for i, r in enumerate("1X2"):
+            self.ps[i].update(resultado=r, marcador="1-1")
+        self.ps[14].update(resultado="1", marcador="1-0")
+        pr = j.pronostico(self.snapshot(inicial))
+        self.assertEqual((pr["aciertos"], pr["jugados"]), (1, 3))
+
+    def test_jornada_recuperada_no_presume_de_pronostico(self):
+        self.ahora += dt.timedelta(days=2)
+        for p in self.ps:
+            p.update(resultado="1", marcador="1-0")
+        snap = self.snapshot()
+        self.assertFalse(j.pronostico(snap)["publicado"])
+        self.assertIn("no publicamos un pronóstico", j._bloque_pronostico(snap))
+        self.assertNotIn("cuántos acertamos", j.pagina_jornada(snap, [snap]))
+
+    def test_sin_datos_lo_dice(self):
+        for ps in (self.ps, self.home["partidos"]):
+            for p in ps:
+                for k in ("pct_1", "pct_x", "pct_2", "cuota_1"):
+                    p.pop(k, None)
+        html = j._bloque_pronostico(self.snapshot())
+        self.assertIn("Todavía no hay cuotas ni porcentajes", html)
+        self.assertNotIn("<table", html)
+
+    def test_porcentajes_de_la_jornada_en_curso(self):
+        con = self.snapshot()
+        sin = deepcopy(con)
+        sin["jornada"] = 31
+        for p in sin["partidos"]:
+            p.pop("lae", None)
+            p["fecha"] = "19/12/2026"
+        self.assertEqual(guias.elegir([sin, con])[0]["jornada"], 30)
+        con["iniciada"] = True
+        elegida, pendiente = guias.elegir([sin, con])
+        self.assertEqual((elegida["jornada"], pendiente["jornada"]), (30, 31))
+        self.assertIn("Loterías todavía no ha publicado el reparto", guias.porcentajes([sin, con]))

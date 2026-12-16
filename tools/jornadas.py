@@ -71,14 +71,19 @@ NOMBRES = {
     "ATL.PASO": "Atlético Paso", "CD.CORIA": "Coria", "SESTAO RIVER": "Sestao River",
     "RAYO": "Rayo Vallecano", "ANDORRA FC": "Andorra", "R.OVIEDO": "Real Oviedo",
     "R.BETIS": "Real Betis", "R.VALLADOLID": "Real Valladolid", "R.RACING": "Racing",
-    "RACING": "Racing de Santander", "DEPORTIVO": "Deportivo", "ESPANYOL": "Espanyol",
+    "MAN.UNITED": "Manchester United", "MAN.CITY": "Manchester City", "B.DORTMUND": "Borussia Dortmund",
+    "ST.JOHNSTONE": "St. Johnstone", "SC.U.TORREENSE": "Torreense",
+    "R.ÁVILA": "Real Ávila", "RACING": "Racing de Santander", "DEPORTIVO": "Deportivo", "ESPANYOL": "Espanyol",
 }
 
 
 def nombre(raw: str) -> str:
-    s = str(raw or "").strip()
-    if s.upper() in NOMBRES:
-        return NOMBRES[s.upper()]
+    s = re.sub(r"\s*\(M\)$", "", str(raw or "").strip())
+    if re.search(r"\(F\)$", s):
+        return nombre(s[:-3]) + " (fem.)"
+    corto = re.sub(r"\.\s+", ".", s.upper())
+    if corto in NOMBRES:
+        return NOMBRES[corto]
     if any(c.islower() for c in s):
         return s
     return " ".join(w[:1].upper() + w[1:].lower() if len(w) > 2 else w for w in s.split())
@@ -315,10 +320,13 @@ e = html.escape
 
 
 def _fecha(s: str | None) -> dt.date | None:
-    try:
-        return dt.datetime.strptime(s or "", "%d/%m/%Y").date()
-    except ValueError:
-        return None
+    # El boleto pasa de «15/12/2026» a «2026-12-15 21:00:00» cuando empieza la jornada.
+    for texto, formato in ((s or "", "%d/%m/%Y"), ((s or "")[:10], "%Y-%m-%d")):
+        try:
+            return dt.datetime.strptime(texto, formato).date()
+        except ValueError:
+            pass
+    return None
 
 
 def _fecha_larga(d: dt.date) -> str:
@@ -497,6 +505,90 @@ def _resumen_columna(snap) -> str:
     return "\n".join(partes)
 
 
+def pronostico(snap: dict) -> dict:
+    """Signo más probable de cada partido con lo guardado antes del primer saque.
+
+    Sale de las cuotas. Si a un partido le faltan, usa el más jugado por el público y lo dice.
+    Una jornada recuperada ya jugada no tuvo pronóstico publicado: solo se puntúa al público.
+    """
+    ps = snap["partidos"]
+    publicado = _estado(snap) == "previa" or sum(bool(p.get("mercado")) for p in ps) >= 8
+    filas = []
+    for p in ps:
+        origen = "cuotas" if publicado and p.get("mercado") else "publico" if p.get("lae") else None
+        signo, pct = _fav(p["mercado" if origen == "cuotas" else "lae"]) if origen else (None, None)
+        res = p.get("resultado") if p.get("resultado") in ("1", "X", "2") and p["n"] != 15 else None
+        filas.append(dict(p=p, signo=signo, pct=pct, origen=origen, acierto=res == signo if res and signo else None))
+    jugados = [f for f in filas if f["acierto"] is not None]
+    return dict(publicado=publicado, filas=filas, jugados=len(jugados), aciertos=sum(f["acierto"] for f in jugados),
+                fecha=max((f["p"].get("datos_de") or "" for f in filas if f["origen"] == "cuotas"), default=""))
+
+
+AVISO = ('<p class="aviso">Mayores de 18 años. Juega con responsabilidad: '
+         '<a href="https://www.juegoseguro.es">juegoseguro.es</a></p>')
+
+
+def _bloque_pronostico(snap: dict) -> str:
+    j, estado, pr = snap["jornada"], _estado(snap), pronostico(snap)
+    filas = pr["filas"]
+    con = [f for f in filas if f["signo"] and f["p"]["n"] != 15]
+    if not con:
+        return (f'<h2>Pronóstico de la jornada {j}</h2><p>Todavía no hay cuotas ni porcentajes de estos '
+                'partidos. El pronóstico aparecerá aquí en cuanto se publiquen.</p>' + CTA + AVISO)
+    out = []
+    marca = f"{pr['aciertos']} de {pr['jugados']}"
+    if pr["publicado"]:
+        out.append(f"<h2>Pronóstico de la jornada {j}</h2>")
+        cuando = _hora_txt(pr["fecha"])
+        if estado == "previa":
+            out.append(f'<p class="sub">El signo más probable de cada partido según las cuotas del {e(cuando)} (hora de Madrid).</p>')
+        else:
+            out.append(f'<p class="sub">El signo más probable de cada partido según las cuotas guardadas el {e(cuando)}, antes del primer partido.</p>')
+            if pr["jugados"]:
+                out.append(f'<p class="marca"><strong>{"Acertó" if estado == "cerrada" else "De momento lleva"} {marca}.</strong></p>')
+    else:
+        out.append("<h2>¿Cuánto acertó el favorito del público?</h2>")
+        previo = "Para comparar" if snap.get("columna") else (
+            "De esta jornada no publicamos un pronóstico con cuotas antes de empezar. Como referencia")
+        out.append(f'<p class="sub">{previo}, esto es lo que habría salido marcando siempre el signo más jugado.</p>')
+        out.append(f'<p class="marca"><strong>Acertó {marca}.</strong></p>')
+    cab = "Cuotas" if pr["publicado"] else "Público"
+    hay_res = estado != "previa"
+    out.append(f'<table class="prono"><thead><tr><th>Partido</th><th>Signo</th><th>{cab}</th>'
+               + ("<th>Salió</th>" if hay_res else "") + "</tr></thead><tbody>")
+    for f in filas:
+        p, nota = f["p"], ""
+        if p["n"] == 15:
+            nota = "<small>Pleno al 15: se juega a goles</small>"
+        if pr["publicado"] and f["origen"] == "publico":
+            nota += "<small>Sin cuotas: el más jugado por el público</small>"
+        elif not f["origen"] and p["n"] != 15:
+            nota += "<small>Aún sin cuotas ni porcentajes</small>"
+        signo = f'<b class="sg on s{f["signo"].lower()}">{f["signo"]}</b>' if f["signo"] else "–"
+        celda = ""
+        if hay_res:
+            r = (p.get("marcador") if p["n"] == 15 else None) or p.get("resultado")
+            cls = {True: ' class="si"', False: ' class="no"', None: ""}[f["acierto"]]
+            icono = {True: " ✓", False: " ✗", None: ""}[f["acierto"]]
+            celda = f"<td{cls}>{e(r) + icono if r else '<small>pendiente</small>'}</td>"
+        out.append(f'<tr><td><a href="#partido-{p["n"]}">{p["n"]}. {e(_partido(p))}</a>{nota}</td><td>{signo}</td>'
+                   f'<td>{_num(f["pct"]) + "&nbsp;%" if f["signo"] else "–"}</td>{celda}</tr>')
+    out.append("</tbody></table>")
+    if estado == "previa":
+        de_cuotas = [f for f in con if f["origen"] == "cuotas"]
+        if len(de_cuotas) >= 4:
+            claros = sorted(de_cuotas, key=lambda f: -f["pct"])[:3]
+            abierto = min(de_cuotas, key=lambda f: f["pct"])
+            m = abierto["p"]["mercado"]
+            out.append("<p><strong>Los más claros:</strong> "
+                       + e(", ".join(f"{_quien(f['p'], f['signo'])} ({_num(f['pct'])} %)" for f in claros)) + ". "
+                       + f"<strong>El más abierto:</strong> {e(_partido(abierto['p']))} ({' / '.join(_num(m[k]) for k in '1X2')}).</p>")
+        out.append("<p>Es lo más probable partido a partido, no una columna segura. Entre las jornadas 14 y 29 de "
+                   "esta temporada, marcar siempre el signo más jugado dio entre 6 y 12 aciertos de 14, con 9 de mediana.</p>")
+    out.append(CTA + AVISO)
+    return "\n".join(out)
+
+
 CTA = f"""<div class="cta-row" data-store-ctas>
   <a class="cta store-android" href="{PLAY}"><span>Descargar en Google Play<small>Gratis · Android</small></span></a>
   <a class="cta store-ios" href="{APPSTORE}"><span>Descargar en App Store<small>Gratis · iPhone</small></span></a>
@@ -521,7 +613,7 @@ PIE = f"""<footer>
       QuiniAI es una herramienta de análisis y pronóstico deportivo. No tramita quinielas, no
       gestiona apuestas y no garantiza resultados ni premios. La Quiniela es un producto de la Sociedad
       Estatal Loterías y Apuestas del Estado; QuiniAI no está asociada ni patrocinada por ella.
-      Juega con responsabilidad. Prohibido a menores de 18 años.
+      Juega con responsabilidad: <a href="https://www.juegoseguro.es">juegoseguro.es</a>. Prohibido a menores de 18 años.
     </p>
   </div>
 </footer>
@@ -576,10 +668,8 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
     url = f"{SITE}/{SECCION}/{slug(j, t)}/"
     estado = _estado(snap)
     ps = snap["partidos"]
-    p15 = next((p for p in ps if p["n"] == 15), None)
     rango = _rango_txt(snap)
     col = snap.get("columna")
-    destacados = [_partido(p) for p in ps if p["n"] in (1, 15)]
     a, b = _rango(snap)
     corto = ""
     if a:
@@ -587,14 +677,21 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
             f"del {a.day} al {b.day} de {MESES[b.month - 1]}" if a.month == b.month
             else f"del {a.day} de {MESES[a.month - 1]} al {b.day} de {MESES[b.month - 1]}")
     if estado != "previa":
-        title = f"Quiniela jornada {j} ({t}): resultados, porcentajes y análisis | QuiniAI"
-        desc = f"Resultados de la quiniela de la jornada {j} ({corto}), con los porcentajes de la LAE"
-        desc += ", la columna de la IA de QuiniAI y cuántos aciertos sacó." if col else " y el análisis de los 15 partidos."
+        titular = "resultados y aciertos" if estado == "cerrada" else "resultados y pronóstico"
+        desc = f"Resultados de la quiniela de la jornada {j}, {corto}, "
+        if col or pronostico(snap)["publicado"]:
+            desc += ("y cuántos acertamos: signo a signo, con los fallos incluidos. +18." if estado == "cerrada"
+                     else "y cuántos signos llevamos acertados, con los fallos incluidos. +18.")
+        else:
+            desc += "los porcentajes del público y cuántos signos acertó el favorito. +18."
     else:
-        title = f"Quiniela jornada {j} ({t}): pronósticos, porcentajes y análisis | QuiniAI"
-        desc = f"Pronósticos de la quiniela de la jornada {j} ({corto}): {' y '.join(destacados)}, y los 15 partidos con porcentajes de la LAE, cuotas y análisis."
-    h1 = f"Quiniela jornada {j}: " + ("resultados y análisis" if estado != "previa" else "pronósticos y análisis")
-    pub, act = snap["publicada"], snap["actualizada"][:10]
+        titular = "pronóstico y porcentajes"
+        desc = f"Pronóstico 1X2 de los 15 partidos de la jornada {j}, {corto}, "
+        desc += ("con los porcentajes del público y lo que dicen las cuotas. +18." if any(p.get("lae") for p in ps)
+                 else "según las cuotas, y los porcentajes del público en cuanto salen. +18.")
+    title = f"Quiniela jornada {j}: {titular} | QuiniAI"
+    h1 = f"Quiniela jornada {j}: {titular}"
+    pub = snap["publicada"]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": h1, "description": desc, "inLanguage": "es-ES",
          "datePublished": pub, "dateModified": snap["actualizada"], "mainEntityOfPage": url,
@@ -609,24 +706,27 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
 <section class="hero"><div class="wrap">
   <nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › <a href="/{SECCION}/">Pronósticos</a> › Jornada {j}</nav>
   <h1>{e(h1)}</h1>
-  <p class="lede">Temporada {e(t.replace('-', '/'))} · {e(rango[0].upper() + rango[1:] if rango else '')}. Los 15 partidos con los porcentajes oficiales de la LAE, cuotas de mercado cuando las hay y {'la columna de la IA de QuiniAI' if col else 'la lectura de los datos'}.</p>
+  <p class="lede">Temporada {e(t.replace('-', '/'))} · {e(rango[0].upper() + rango[1:] if rango else '')}. {'Los resultados, los porcentajes del público y cuántos signos se acertaron' if estado == 'cerrada' else 'El signo más probable de cada partido, los porcentajes del público y las cuotas'}{', con la columna de la IA de QuiniAI' if col else ''}.</p>
   <p class="sello">Datos actualizados el {e(act_txt)} (hora de Madrid).</p>
 </div></section>
 """)
     nota = NOTAS / f"{slug(j, t)}.html"
-    out.append('<section><div class="wrap">')
+    arriba = f'<section><div class="wrap">{_bloque_pronostico(snap)}</div></section>'
+    ia_primero = col and not pronostico(snap)["publicado"]
+    if not ia_primero:
+        out.append(arriba)
+    vistazo = _resumen_auto(snap)
     if nota.exists():
-        out.append('<h2>La previa original de la jornada</h2>\n<div class="nota">' + nota.read_text() + "</div>")
-    out.append(_resumen_auto(snap))
-    out.append("</div></section>")
+        vistazo = '<h2>La previa original de la jornada</h2>\n<div class="nota">' + nota.read_text() + "</div>" + vistazo
 
     if col:
         out.append('<section class="alt"><div class="wrap"><h2>La columna de la IA</h2>')
         gen = _hora_txt(col.get("generada") or "")
         hilo = f' Es la que publicamos en <a href="{e(col["hilo"])}">el hilo de apertura de la jornada en X</a>.' if col.get("hilo") else ""
         out.append(f'<p class="sub">Generada por QuiniAI el {e(gen)} (hora de Madrid), antes del primer partido, con la quiniela avanzada de la app tal cual salió.{hilo}</p>')
-        out.append('<div class="nota">' + _resumen_columna(snap) + "</div>")
-        out.append(CTA + "</div></section>")
+        out.append('<div class="nota">' + _resumen_columna(snap) + "</div></div></section>")
+        if ia_primero:
+            out.append(arriba)
     elif estado == "previa":
         mercados = sum(bool(p.get("mercado")) for p in ps)
         out.append(f'<section class="alt"><div class="wrap"><h2>Cómo leer esta jornada</h2>'
@@ -634,20 +734,22 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
                    'hay cuotas verificadas. La fila Mercado indica el peso de cada signo al descontar '
                    'el margen de las cuotas. Las cifras pueden cambiar antes del inicio.</p>'
                    '<p><a href="/porcentajes-quiniela/">Ver un ejemplo de cálculo</a> · '
-                   '<a href="/quiniela-reducida/">Calcular una reducida</a></p>' + CTA + '</div></section>')
+                   '<a href="/quiniela-reducida/">Calcular una reducida</a></p></div></section>')
     else:
         signos = [p.get("resultado") for p in ps[:14]]
         balance = " · ".join(f"{nombre} {signos.count(x)}" for x, nombre in
                             (("1", "Victorias locales"), ("X", "Empates"), ("2", "Victorias visitantes")))
         out.append(f'<section class="alt"><div class="wrap"><h2>Balance de los 14 signos</h2>'
                    f'<p>{balance}</p><p>El Pleno al 15 se indica por goles. M equivale a tres o más.</p></div></section>')
+    if vistazo:
+        out.append(f'<section><div class="wrap">{vistazo}</div></section>')
 
     # partidos
     out.append('<section><div class="wrap"><h2>Los 15 partidos de la jornada</h2>')
     if estado == "previa":
         out.append('<p class="sub">Porcentaje de quinielas que marca cada signo según Loterías y Apuestas del Estado. Se mueve hasta el cierre del boleto.</p>')
     else:
-        out.append('<p class="sub">Porcentaje de quinielas que marcó cada signo según Loterías y Apuestas del Estado, y los resultados confirmados hasta la última actualización.</p>')
+        out.append('<p class="sub">Reparto de quinielas de Loterías y Apuestas del Estado en nuestra última consulta guardada, que puede variar del definitivo, y los resultados confirmados hasta la última actualización.</p>')
     out.append('<ol class="partidos">')
     by_col = {s["n"]: s for s in (col or {}).get("signos", [])}
     for p in ps:
@@ -747,8 +849,8 @@ def _hora_txt(iso: str) -> str:
 
 def pagina_indice(todas: list[dict]) -> str:
     url = f"{SITE}/{SECCION}/"
-    title = "Pronósticos de la quiniela por jornada: porcentajes y análisis | QuiniAI"
-    desc = "Pronósticos de La Quiniela jornada a jornada: los 15 partidos con los porcentajes oficiales de la LAE, cuotas cuando están disponibles y los resultados."
+    title = "Pronósticos de la quiniela por jornada | QuiniAI"
+    desc = "El pronóstico de cada jornada y, después, cuántos signos se acertaron. Todo queda apuntado, también lo que falló. +18."
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/",
               "name": f"Quiniela jornada {s['jornada']} ({s['temporada']})"} for i, s in enumerate(todas)]
     ld = {"@context": "https://schema.org", "@graph": [
@@ -761,7 +863,7 @@ def pagina_indice(todas: list[dict]) -> str:
 <section class="hero"><div class="wrap">
   <nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › Pronósticos</nav>
   <h1>Pronósticos de la quiniela, jornada a jornada</h1>
-  <p class="lede">Cada jornada de La Quiniela, con los 15 partidos, los porcentajes oficiales de la LAE, las cuotas de mercado disponibles y los resultados confirmados al cierre.</p>
+  <p class="lede">El pronóstico de cada jornada y, después, cuántos signos se acertaron. Todo queda apuntado, también lo que falló.</p>
 </div></section>
 <section><div class="wrap"><ul class="jornadas">""")
     for s in todas:
@@ -772,6 +874,10 @@ def pagina_indice(todas: list[dict]) -> str:
             extra = f" · La IA cubrió {col['aciertos_cubiertos']} de {col['jugados']}"
         elif col:
             extra = " · Con columna de la IA"
+        pr = pronostico(s)
+        if pr["jugados"]:
+            quien = "El pronóstico" if pr["publicado"] else "El favorito del público"
+            extra += f" · {quien} {'acertó' if _estado(s) == 'cerrada' else 'lleva'} {pr['aciertos']} de {pr['jugados']}"
         out.append(f'<li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/"><span class="tag t-{_estado(s)}">{est}</span>'
                    f'<strong>Quiniela jornada {s["jornada"]}</strong><span>{e(_rango_txt(s))} · Temporada {e(s["temporada"].replace("-", "/"))}{e(extra)}</span></a></li>')
     out.append(f"""</ul></div></section>
@@ -803,8 +909,8 @@ def cmd_html(args) -> None:
     _bloque_landing(snaps)
     hoy = max(s["actualizada"][:10] for s in snaps)
     urls = [(f"{SITE}/", hoy, "weekly", "1.0"), (f"{SITE}/{SECCION}/", hoy, "daily", "0.9")]
-    for pagina in ("porcentajes-quiniela", "quiniela-reducida"):
-        urls.append((f"{SITE}/{pagina}/", "2026-12-14", "monthly", "0.7"))
+    urls.append((f"{SITE}/porcentajes-quiniela/", hoy, "daily", "0.8"))
+    urls.append((f"{SITE}/quiniela-reducida/", "2026-12-16", "monthly", "0.7"))
     for s in snaps:
         urls.append((f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/", s["actualizada"][:10],
                      "weekly" if _estado(s) == "cerrada" else "daily", "0.8" if _estado(s) != "cerrada" else "0.6"))
@@ -826,7 +932,7 @@ def _bloque_landing(snaps) -> None:
         return
     li = "".join(
         f'\n      <li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/">Quiniela jornada {s["jornada"]}: '
-        f'{"pronósticos y análisis" if _estado(s) == "previa" else "resultados y análisis"}</a> <span>{e(_rango_txt(s))}</span></li>'
+        f'{"pronóstico y porcentajes" if _estado(s) == "previa" else "resultados y aciertos"}</a> <span>{e(_rango_txt(s))}</span></li>'
         for s in snaps[:max(3, sum(_estado(s) != "cerrada" for s in snaps))])
     nuevo = f'{ini}<ul class="jlist">{li}\n    </ul>\n    {fin}'
     a, b = txt.index(ini), txt.index(fin) + len(fin)

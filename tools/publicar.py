@@ -6,10 +6,15 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from xml.etree import ElementTree
 
+import guias
 import jornadas as j
+
+
+INTENTOS = 15  # GitHub Pages puede tardar varios minutos en servir lo último
 
 
 def carga(ruta):
@@ -18,6 +23,37 @@ def carga(ruta):
 
 def clave(p):
     return tuple(str(p.get(k) or "").strip().casefold() for k in ("local", "visitante"))
+
+
+GENERICAS = {"cf", "fc", "sc", "cd", "ud", "sd", "ad", "rc", "rcd", "club", "real", "de", "del"}
+ATLETICO = {"at", "atl", "atco", "atletico"}
+
+
+def _palabras(equipo):
+    s = unicodedata.normalize("NFKD", str(equipo or "")).encode("ascii", "ignore").decode().lower()
+    femenino = bool(re.search(r"\(f\)|\bw\.?$", s))
+    todas = re.findall(r"[a-z0-9]+", re.sub(r"\([mf]\)", " ", s))
+    propias = [x for x in todas if len(x) > 2 and x not in GENERICAS | ATLETICO]
+    return propias, femenino, bool(ATLETICO & set(todas))
+
+
+def mismo_equipo(a, b):
+    """«R.MADRID» y «REAL MADRID (M)» son el mismo. «AT.MADRID», no."""
+    (pa, *marcas_a), (pb, *marcas_b) = _palabras(a), _palabras(b)
+    if not pa or not pb or marcas_a != marcas_b:
+        return str(a).strip().casefold() == str(b).strip().casefold()
+    corto, largo = sorted((pa, pb), key=len)
+    return all(any(x.startswith(y) or y.startswith(x) for y in largo) for x in corto)
+
+
+def mismo_cruce(a, b):
+    """Al empezar la jornada, el boleto llega con otros nombres y otro formato de fecha.
+
+    Basta un equipo si coinciden día y hora, porque nadie juega dos partidos a la vez
+    (cubre traducciones como «NAPOLI» y «NÁPOLES (M)»). Si cambia el horario, los dos.
+    """
+    iguales = [mismo_equipo(a[k], b[k]) for k in ("local", "visitante")]
+    return all(iguales) or (any(iguales) and j._iso(a) == j._iso(b))
 
 
 def verificar(filas):
@@ -88,19 +124,20 @@ def combinar(n, partidos, home, anterior, momento):
     for p in sorted(partidos, key=lambda x: x["id"]):
         i = p["id"]
         hp = por_id[i]
-        if clave(hp) != clave(p) or hp["fecha"] != p["fecha"] or hp["hora"] != p["hora"]:
+        if not all(mismo_equipo(hp[k], p[k]) for k in ("local", "visitante")) or j._iso(hp) != j._iso(p):
             raise ValueError(f"Cruce o fecha en transición en posición {i}")
         ant = originales.get(i) or {}
-        if ant and (ant["local_lae"], ant["visitante_lae"]) != (p["local"], p["visitante"]):
-            if anterior.get("iniciada") or anterior.get("columna") or ant.get("resultado"):
+        if ant and not mismo_cruce(dict(ant, local=ant["local_lae"], visitante=ant["visitante_lae"]), p):
+            if iniciada or anterior.get("columna") or ant.get("resultado"):
                 raise ValueError("Cambio de cruce con histórico protegido")
             ant = {}
         res, marcador = resultado(p)
         if ant.get("resultado") and not res:
             res, marcador = ant["resultado"], ant.get("marcador")
-        fila = dict(n=i, local=j.nombre(p["local"]), visitante=j.nombre(p["visitante"]),
-                    local_lae=p["local"], visitante_lae=p["visitante"], fecha=p["fecha"], hora=p["hora"],
-                    resultado=res, marcador=marcador)
+        local, visitante = (ant.get(k + "_lae") or p[k] for k in ("local", "visitante"))
+        fila = dict(n=i, local=j.nombre(local), visitante=j.nombre(visitante),
+                    local_lae=local, visitante_lae=visitante, fecha=j._fecha(p["fecha"]).strftime("%d/%m/%Y"),
+                    hora=p["hora"], resultado=res, marcador=marcador)
         if iniciada and ant:
             for k in ("lae", "quinielistas", "cuotas", "mercado", "tabla", "datos_de"):
                 if k in ant:
@@ -163,19 +200,19 @@ def comprobar(remoto=False):
         if j._estado(snap) == "previa" and ruta not in portada:
             raise ValueError("Falta en portada " + ruta)
         html = leer(ruta[1:] + "index.html")
-        if (html.count('class="partido"') != 15 or 'rel="canonical" href="' + j.SITE + ruta + '"' not in html
+        if (html.count('class="partido"') != 15 or 'class="prono"' not in html or 'rel="canonical" href="' + j.SITE + ruta + '"' not in html
                 or snap["actualizada"] not in html or "noindex" in html):
             raise ValueError("Página incompleta o antigua " + ruta)
 
 
 def main():
     if "--verificar-web" in sys.argv:
-        for intento in range(6):
+        for intento in range(INTENTOS):
             try:
                 comprobar(True)
                 return
             except Exception:
-                if intento == 5:
+                if intento == INTENTOS - 1:
                     raise
                 time.sleep(20)
     ahora = dt.datetime.now(j.MADRID)
@@ -201,6 +238,7 @@ def main():
             errores.append(n)
             print(f"::error::J{n} conserva su versión anterior. {type(exc).__name__} {exc}")
     j.cmd_html(None)
+    guias.generar()
     comprobar()
     if errores:
         sys.exit(2)

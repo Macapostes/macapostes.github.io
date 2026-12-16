@@ -2,8 +2,8 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-15T16:48:13+01:00",
- "iniciada": false,
+ "actualizada": "2026-12-16T18:22:16+01:00",
+ "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
   {
@@ -14,8 +14,8 @@
    "visitante_lae": "VILLARREAL",
    "fecha": "15/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "1-1",
    "lae": {
     "1": 14.0,
     "X": 10.0,
@@ -42,8 +42,8 @@
    "visitante_lae": "BARCELONA",
    "fecha": "15/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "0-3",
    "lae": {
     "1": 13.0,
     "X": 10.0,
@@ -70,8 +70,8 @@
    "visitante_lae": "SEVILLA",
    "fecha": "15/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "1-1",
    "lae": {
     "1": 14.0,
     "X": 15.0,

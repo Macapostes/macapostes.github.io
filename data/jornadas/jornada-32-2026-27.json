@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-16T08:42:11+01:00",
+ "actualizada": "2026-12-16T18:30:45+01:00",
  "iniciada": false,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -147,7 +147,7 @@
   {
    "n": 7,
    "local": "Newcastle",
-   "visitante": "Man.city",
+   "visitante": "Manchester City",
    "local_lae": "NEWCASTLE",
    "visitante_lae": "MAN.CITY",
    "fecha": "26/12/2026",
@@ -192,7 +192,7 @@
   },
   {
    "n": 9,
-   "local": "Man.united",
+   "local": "Manchester United",
    "visitante": "Nottingham",
    "local_lae": "MAN.UNITED",
    "visitante_lae": "NOTTINGHAM",
@@ -284,7 +284,7 @@
   },
   {
    "n": 13,
-   "local": "St.johnstone",
+   "local": "St. Johnstone",
    "visitante": "Aberdeen",
    "local_lae": "ST.JOHNSTONE",
    "visitante_lae": "ABERDEEN",

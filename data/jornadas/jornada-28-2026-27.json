@@ -2,7 +2,7 @@
  "jornada": 28,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-14T16:48:00+01:00",
+ "actualizada": "2026-12-16T18:30:45+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -25,7 +25,7 @@
   },
   {
    "n": 2,
-   "local": "Man.united",
+   "local": "Manchester United",
    "visitante": "RB Leipzig",
    "local_lae": "MAN.UNITED",
    "visitante_lae": "RB LEIPZIG",
@@ -110,7 +110,7 @@
   },
   {
    "n": 7,
-   "local": "B.dortmund",
+   "local": "Borussia Dortmund",
    "visitante": "Inter",
    "local_lae": "B.DORTMUND",
    "visitante_lae": "INTER",
@@ -213,7 +213,7 @@
   {
    "n": 13,
    "local": "Real Sociedad",
-   "visitante": "Sc.u.torreense",
+   "visitante": "Torreense",
    "local_lae": "R.SOCIEDAD",
    "visitante_lae": "SC.U.TORREENSE",
    "fecha": "10/12/2026",
@@ -247,7 +247,7 @@
   {
    "n": 15,
    "local": "Barcelona",
-   "visitante": "Man.city",
+   "visitante": "Manchester City",
    "local_lae": "BARCELONA",
    "visitante_lae": "MAN.CITY",
    "fecha": "08/12/2026",

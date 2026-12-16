@@ -76,3 +76,16 @@ footer a{color:#c3cbe8;text-decoration:none;margin-right:16px;display:inline-blo
 .legal{margin:18px 0 0;font-size:.8rem;color:#6f7aa0;line-height:1.55;max-width:70ch}
 @media (max-width:560px){body{font-size:16px}.et{min-width:100%}.res{margin-left:0}.toplink{font-size:.84rem}}
 .et2{display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.prono{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.96rem}
+.prono th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:600;padding:0 8px 6px 0;border-bottom:1px solid var(--line)}
+.prono td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.prono th+th,.prono td+td{white-space:nowrap;text-align:center;width:72px}
+.prono td a{color:var(--ink);text-decoration:none}
+.prono td a:hover{color:var(--blue)}
+.prono small{display:block;color:var(--muted);font-size:.78rem}
+.prono .sg{margin:0 auto}
+.prono .si{color:var(--green);font-weight:700}.prono .no{color:var(--red);font-weight:700}
+.prono.tres td+td{font-weight:400}.prono.tres b{color:var(--navy)}
+.marca{font-size:1.05rem;margin:0 0 14px}
+.aviso{color:var(--muted);font-size:.84rem;margin:16px 0 0}
+@media (max-width:560px){.prono th+th,.prono td+td{width:56px}.prono td,.prono th{padding-right:4px}}
