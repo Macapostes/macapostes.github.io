@@ -2,7 +2,7 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-16T21:02:27+01:00",
+ "actualizada": "2026-12-16T22:53:25+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -126,8 +126,8 @@
    "visitante_lae": "AT.MADRID",
    "fecha": "16/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "0-5",
    "lae": {
     "1": 13.0,
     "X": 9.0,
