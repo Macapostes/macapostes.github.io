@@ -2,7 +2,7 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-16T18:22:16+01:00",
+ "actualizada": "2026-12-16T21:02:27+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -98,8 +98,8 @@
    "visitante_lae": "ALBACETE",
    "fecha": "16/12/2026",
    "hora": "19:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "3-1",
    "lae": {
     "1": 65.0,
     "X": 19.0,
