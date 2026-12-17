@@ -2,7 +2,7 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-16T23:23:32+01:00",
+ "actualizada": "2026-12-17T21:55:57+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -238,8 +238,8 @@
    "visitante_lae": "SPORTING",
    "fecha": "17/12/2026",
    "hora": "19:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "2-4",
    "lae": {
     "1": 39.0,
     "X": 28.0,
