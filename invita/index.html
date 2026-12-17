@@ -48,6 +48,14 @@ li{counter-increment:n;position:relative;padding-left:46px;min-height:32px;color
 li::before{content:counter(n);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:800}
 .legal{margin-top:32px;font-size:.82rem;color:#99a4cb;line-height:1.5}
 .legal a{color:var(--texto)}
+.cond{margin-top:32px;font-size:.82rem;color:#99a4cb;line-height:1.5}
+.cond+.legal{margin-top:12px}
+.cond summary{cursor:pointer;list-style:none;padding:6px 0}
+.cond summary::-webkit-details-marker{display:none}
+.cond u{color:var(--texto)}
+.cond ul{margin:8px 0 12px;padding-left:18px;display:grid;gap:8px}
+.cond li{padding:0;min-height:0;color:inherit;counter-increment:none}
+.cond li::before{content:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 [hidden]{display:none!important}
 .is-ios .android,.is-android .ios{display:none}
@@ -90,9 +98,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offse
     <li>Guarda tu primera quiniela<span id="premio"></span>.</li>
   </ol>
 
+  <details class="cond" id="letra" hidden>
+    <summary>Solo para cuentas nuevas y un premio por móvil. <u>Condiciones</u></summary>
+    <!-- Las mismas que el apartado 4 ter de los términos (paginas_legales.py). -->
+    <ul>
+      <li>Los créditos se dan cuando creas tu cuenta con el código y guardas tu primera quiniela. Compartir el enlace o instalar la app no da créditos.</li>
+      <li>Tienes que ser nuevo: una cuenta de menos de 7 días, en un teléfono donde no se haya usado otra cuenta de QuiniAI. Solo se puede venir invitado una vez. Para comprobarlo guardamos un resumen cifrado de un identificador del móvil, no el identificador en sí.</li>
+      <li>Los créditos no tienen valor monetario y no se pueden canjear por dinero. La promoción no depende de que nadie juegue dinero ni de que instale, valore o reseñe la app.</li>
+      <li>Podemos cambiar los premios o terminar la promoción en cualquier momento. A quien ya se hubiera registrado con un código se le respeta lo prometido.</li>
+      <li>Si detectamos cuentas falsas o trampas, podemos retirar los créditos conseguidos así.</li>
+    </ul>
+    Google y Apple no patrocinan esta promoción ni participan en ella.
+  </details>
   <p class="legal">
-    <span id="letra" hidden>Solo para cuentas nuevas y un premio por móvil.
-    <a href="https://quiniela-backend-production-cb1a.up.railway.app/terminos#invitaciones">Condiciones</a>.<br></span>
     QuiniAI ayuda a decidir tus signos. No tramita quinielas ni garantiza premios. Juega con
     responsabilidad: <a href="https://www.juegoseguro.es">juegoseguro.es</a>. Solo para mayores de 18 años.
   </p>
