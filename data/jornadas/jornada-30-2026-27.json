@@ -2,7 +2,7 @@
  "jornada": 30,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-17T22:55:51+01:00",
+ "actualizada": "2026-12-17T23:23:22+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -255,8 +255,8 @@
    "visitante_lae": "ATH.CLUB",
    "fecha": "17/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "0-6",
    "lae": {
     "1": 20.0,
     "X": 19.0,
@@ -289,8 +289,8 @@
    "visitante_lae": "BRIGHTON",
    "fecha": "17/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "1-1",
    "lae": {
     "1": 29.0,
     "X": 30.0,
@@ -317,8 +317,8 @@
    "visitante_lae": "MJALLBY",
    "fecha": "17/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "4-0",
    "lae": {
     "1": 77.0,
     "X": 14.0,
@@ -345,8 +345,8 @@
    "visitante_lae": "BRANN",
    "fecha": "17/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "2-0",
    "lae": {
     "1": 52.0,
     "X": 27.0,
@@ -373,8 +373,8 @@
    "visitante_lae": "GETAFE",
    "fecha": "17/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1-2",
+   "marcador": "1-2",
    "cuotas": {
     "1": 1.41,
     "X": 4.71,
