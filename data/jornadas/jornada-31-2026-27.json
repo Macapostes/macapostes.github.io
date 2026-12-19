@@ -2,7 +2,7 @@
  "jornada": 31,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-19T20:39:59+01:00",
+ "actualizada": "2026-12-19T23:09:33+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -98,8 +98,8 @@
    "visitante_lae": "R.SOCIEDAD",
    "fecha": "19/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "3-0",
    "lae": {
     "1": 90.0,
     "X": 6.0,
