@@ -2,7 +2,7 @@
  "jornada": 31,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-20T18:17:02+01:00",
+ "actualizada": "2026-12-20T18:47:21+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -378,8 +378,8 @@
    "visitante_lae": "R.OVIEDO",
    "fecha": "20/12/2026",
    "hora": "16:15",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "0-0",
    "lae": {
     "1": 42.0,
     "X": 34.0,
