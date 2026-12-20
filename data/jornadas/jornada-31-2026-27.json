@@ -2,7 +2,7 @@
  "jornada": 31,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-19T23:09:33+01:00",
+ "actualizada": "2026-12-20T16:04:59+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -126,8 +126,8 @@
    "visitante_lae": "MÁLAGA",
    "fecha": "20/12/2026",
    "hora": "14:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "3-2",
    "lae": {
     "1": 76.0,
     "X": 14.0,
