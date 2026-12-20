@@ -2,7 +2,7 @@
  "jornada": 31,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-20T20:47:22+01:00",
+ "actualizada": "2026-12-20T22:57:29+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -210,8 +210,8 @@
    "visitante_lae": "R.MADRID",
    "fecha": "20/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "0-3",
    "lae": {
     "1": 6.0,
     "X": 7.0,
@@ -266,8 +266,8 @@
    "visitante_lae": "GRANADA",
    "fecha": "20/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "1-0",
    "lae": {
     "1": 74.0,
     "X": 17.0,
@@ -377,7 +377,7 @@
    "local_lae": "TENERIFE",
    "visitante_lae": "R.OVIEDO",
    "fecha": "20/12/2026",
-   "hora": "17:15",
+   "hora": "16:15",
    "resultado": "X",
    "marcador": "0-0",
    "lae": {
