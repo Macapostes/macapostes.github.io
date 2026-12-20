@@ -29,6 +29,31 @@ class Pruebas(unittest.TestCase):
         self.ps[0].pop("resultado")
         self.assertEqual(self.snapshot(final)["partidos"][0]["resultado"], "1")
 
+    def test_fecha_erronea_pasajera_no_congela_la_jornada(self):
+        """J32: el 19/12/2026 llegó un rato con la fecha de la J31 y se quedó «empezada» sin jugarse."""
+        ps, home = deepcopy(self.ps), deepcopy(self.home)
+        for lista in (ps, home["partidos"]):
+            for p in lista:
+                p["fecha"] = "13/12/2026"
+        congelada = combinar(30, ps, home, {}, self.ahora)
+        self.assertTrue(congelada["iniciada"])
+        for p in (self.ps[0], self.home["partidos"][0]):
+            p.update(pct_1=60, pct_x=20, pct_2=20)
+        arreglada = self.snapshot(congelada)
+        self.assertFalse(arreglada["iniciada"])
+        self.assertEqual(j._estado(arreglada), "previa")
+        self.assertEqual(arreglada["partidos"][0]["lae"]["1"], 60)
+        self.assertEqual(arreglada["partidos"][0]["fecha"], "15/12/2026")
+
+    def test_empezada_con_resultados_sigue_empezada(self):
+        inicial = self.snapshot()
+        self.ahora += dt.timedelta(days=1, hours=23)
+        self.ps[0].update(resultado="1", marcador="1-0")
+        jugada = self.snapshot(inicial)
+        self.assertTrue(jugada["iniciada"])
+        self.ahora = dt.datetime(2026, 12, 14, tzinfo=j.MADRID)
+        self.assertTrue(self.snapshot(jugada)["iniciada"])
+
     def test_historico_sin_cuotas_posteriores(self):
         self.ahora += dt.timedelta(days=2)
         self.assertNotIn("mercado", self.snapshot()["partidos"][0])

@@ -13,6 +13,15 @@
     target.searchParams.set("referrer", ref.toString());
     link.href = target.href;
   }
+  // App Store: enlace de campaña de Apple (pt = proveedor, ct = de dónde viene). Se ve en
+  // App Store Connect → Análisis → Campañas, con un mínimo de 5 instalaciones por campaña.
+  for (const link of document.querySelectorAll('a[href^="https://apps.apple.com/"]')) {
+    const target = new URL(link.href);
+    if (!target.pathname.endsWith("/id6824570063")) continue;
+    target.pathname = "/app/apple-store/id6824570063";
+    target.search = new URLSearchParams({pt: "129639153", ct: (source + "_" + campaign).slice(0, 100), mt: "8"}).toString();
+    link.href = target.href;
+  }
   for (const link of document.querySelectorAll('a[href^="/"]')) {
     if (source === "web") break;
     const target = new URL(link.href);

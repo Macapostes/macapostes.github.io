@@ -118,8 +118,12 @@ def combinar(n, partidos, home, anterior, momento):
     fechas = [dt.datetime.fromisoformat(j._iso(p)) for p in partidos]
     if min(fechas).year not in (int(home["temporada"]), int(home["temporada"]) + 1):
         raise ValueError("Temporada distinta")
+    # La marca de «empezada» solo se arrastra si ya hay algún resultado guardado. El 19/12/2026
+    # el servidor dio un rato la fecha de la J31 a los partidos de la J32: la J32 quedó «empezada»
+    # para siempre, con el pronóstico congelado y sin los porcentajes de Loterías.
     iniciada = (min(fechas) <= momento or any(p.get("resultado") or p.get("en_juego") for p in partidos)
-                or anterior.get("iniciada", False))
+                or (anterior.get("iniciada", False)
+                    and any(a.get("resultado") for a in anterior.get("partidos", []))))
     filas = []
     for p in sorted(partidos, key=lambda x: x["id"]):
         i = p["id"]
