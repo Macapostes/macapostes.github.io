@@ -2,7 +2,7 @@
  "jornada": 31,
  "temporada": "2026-27",
  "publicada": "2026-12-14",
- "actualizada": "2026-12-20T22:57:29+01:00",
+ "actualizada": "2026-12-21T23:07:36+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -406,8 +406,8 @@
    "visitante_lae": "BETIS",
    "fecha": "21/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2-1",
+   "marcador": "2-1",
    "cuotas": {
     "1": 1.9,
     "X": 3.76,
