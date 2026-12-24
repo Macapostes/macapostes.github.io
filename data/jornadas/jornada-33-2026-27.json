@@ -2,7 +2,7 @@
  "jornada": 33,
  "temporada": "2026-27",
  "publicada": "2026-12-24",
- "actualizada": "2026-12-24T14:49:45+01:00",
+ "actualizada": "2026-12-24T17:42:31+01:00",
  "iniciada": false,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -224,17 +224,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 1.92,
-    "X": 3.63,
-    "2": 3.96,
+    "1": 1.71,
+    "X": 3.55,
+    "2": 4.4,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 49.7,
-    "X": 26.3,
-    "2": 24.1
+    "1": 53.5,
+    "X": 25.8,
+    "2": 20.8
    },
-   "datos_de": "2026-12-24T14:49:45+01:00"
+   "datos_de": "2026-12-24T17:42:31+01:00"
   },
   {
    "n": 11,
@@ -247,17 +247,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 1.93,
-    "X": 3.65,
-    "2": 3.89,
+    "1": 1.8,
+    "X": 3.53,
+    "2": 4.2,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 49.4,
-    "X": 26.1,
-    "2": 24.5
+    "1": 51.6,
+    "X": 26.3,
+    "2": 22.1
    },
-   "datos_de": "2026-12-24T14:49:45+01:00"
+   "datos_de": "2026-12-24T17:42:31+01:00"
   },
   {
    "n": 12,
@@ -270,17 +270,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 2.61,
-    "X": 3.29,
-    "2": 2.79,
+    "1": 2.38,
+    "X": 3.34,
+    "2": 2.8,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 36.6,
-    "X": 29.1,
-    "2": 34.3
+    "1": 39.0,
+    "X": 27.8,
+    "2": 33.2
    },
-   "datos_de": "2026-12-24T14:49:45+01:00"
+   "datos_de": "2026-12-24T17:42:31+01:00"
   },
   {
    "n": 13,
