@@ -1,0 +1,356 @@
+{
+ "jornada": 33,
+ "temporada": "2026-27",
+ "publicada": "2026-12-24",
+ "actualizada": "2026-12-24T12:24:30+01:00",
+ "iniciada": false,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Rayo Vallecano",
+   "visitante": "Atlético de Madrid",
+   "local_lae": "RAYO",
+   "visitante_lae": "AT.MADRID",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 4.2,
+    "X": 3.84,
+    "2": 1.73,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 22.1,
+    "X": 24.2,
+    "2": 53.7
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Levante",
+   "visitante": "Valencia",
+   "local_lae": "LEVANTE",
+   "visitante_lae": "VALENCIA",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.5,
+    "X": 3.37,
+    "2": 2.62,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 37.1,
+    "X": 27.5,
+    "2": 35.4
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Real Sociedad",
+   "visitante": "Osasuna",
+   "local_lae": "R.SOCIEDAD",
+   "visitante_lae": "OSASUNA",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.67,
+    "X": 3.98,
+    "2": 4.4,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 55.6,
+    "X": 23.3,
+    "2": 21.1
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Villarreal",
+   "visitante": "Sevilla",
+   "local_lae": "VILLARREAL",
+   "visitante_lae": "SEVILLA",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.0,
+    "X": 3.95,
+    "2": 3.75,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 49.0,
+    "X": 24.8,
+    "2": 26.1
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Real Madrid",
+   "visitante": "Getafe",
+   "local_lae": "R.MADRID",
+   "visitante_lae": "GETAFE",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.12,
+    "X": 13.0,
+    "2": 27.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 88.7,
+    "X": 7.6,
+    "2": 3.7
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Málaga",
+   "visitante": "Elche",
+   "local_lae": "MÁLAGA",
+   "visitante_lae": "ELCHE",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.6,
+    "X": 3.6,
+    "2": 2.6,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 36.7,
+    "X": 26.5,
+    "2": 36.7
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Racing de Santander",
+   "visitante": "Athletic Club",
+   "local_lae": "RACING S.",
+   "visitante_lae": "ATH.CLUB",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 4.1,
+    "X": 4.4,
+    "2": 1.83,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 24.0,
+    "X": 22.3,
+    "2": 53.7
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Celta",
+   "visitante": "Deportivo",
+   "local_lae": "CELTA",
+   "visitante_lae": "DEPORTIVO",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.95,
+    "X": 3.65,
+    "2": 4.3,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 50.3,
+    "X": 26.9,
+    "2": 22.8
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Betis",
+   "visitante": "Alavés",
+   "local_lae": "BETIS",
+   "visitante_lae": "ALAVÉS",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.72,
+    "X": 4.3,
+    "2": 4.9,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 57.1,
+    "X": 22.8,
+    "2": 20.0
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Girona",
+   "visitante": "Sabadell",
+   "local_lae": "GIRONA",
+   "visitante_lae": "SABADELL",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.85,
+    "X": 3.3,
+    "2": 4.0,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 49.4,
+    "X": 27.7,
+    "2": 22.9
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Valladolid",
+   "visitante": "Burgos",
+   "local_lae": "VALLADOLID",
+   "visitante_lae": "BURGOS",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 1.85,
+    "X": 3.3,
+    "2": 3.9,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 49.1,
+    "X": 27.5,
+    "2": 23.3
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Granada",
+   "visitante": "Almería",
+   "local_lae": "GRANADA",
+   "visitante_lae": "ALMERÍA",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.5,
+    "X": 3.2,
+    "2": 2.62,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 36.6,
+    "X": 28.6,
+    "2": 34.9
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Las Palmas",
+   "visitante": "Tenerife",
+   "local_lae": "LAS PALMAS",
+   "visitante_lae": "TENERIFE",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 2.05,
+    "X": 3.1,
+    "2": 3.4,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 44.2,
+    "X": 29.2,
+    "2": 26.6
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Real Oviedo",
+   "visitante": "Castellón",
+   "local_lae": "R.OVIEDO",
+   "visitante_lae": "CASTELLÓN",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 3.75,
+    "X": 3.3,
+    "2": 1.91,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 24.4,
+    "X": 27.7,
+    "2": 47.9
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Espanyol",
+   "visitante": "Barcelona",
+   "local_lae": "ESPANYOL",
+   "visitante_lae": "BARCELONA",
+   "fecha": "02/01/2027",
+   "hora": "16:00",
+   "resultado": null,
+   "marcador": null,
+   "cuotas": {
+    "1": 9.5,
+    "X": 6.5,
+    "2": 1.24,
+    "casa": "Mercado"
+   },
+   "mercado": {
+    "1": 9.9,
+    "X": 14.4,
+    "2": 75.7
+   },
+   "datos_de": "2026-12-24T12:24:30+01:00"
+  }
+ ],
+ "columna": null
+}
