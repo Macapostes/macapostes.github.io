@@ -33,7 +33,7 @@ jobs:
           python3 -B tools/publicar.py || error=$?
           if [ "$error" != 0 ] && [ "$error" != 2 ]; then exit "$error"; fi
           echo "error=$error" >> "$GITHUB_OUTPUT"
-          git add data/jornadas pronosticos-quiniela porcentajes-quiniela quiniela-reducida quiniela-condicionada estadisticas-quiniela index.html sitemap.xml
+          git add data/jornadas pronosticos-quiniela porcentajes-quiniela quiniela-reducida quiniela-condicionada estadisticas-quiniela index.html sitemap.xml sitemap.txt
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

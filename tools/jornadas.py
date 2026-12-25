@@ -962,11 +962,13 @@ def cmd_html(args) -> None:
     for s in snaps:
         urls.append((f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/", s["actualizada"][:10]))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, lm in urls + [(PRIVACIDAD, None)]:
+    urls.append((PRIVACIDAD, None))
+    for loc, lm in urls:
         fecha = f"<lastmod>{lm}</lastmod>" if lm else ""
         xml.append(f"  <url><loc>{e(loc)}</loc>{fecha}</url>")
     xml.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n")
+    (ROOT / "sitemap.txt").write_text("".join(loc + "\n" for loc, _ in urls), encoding="utf-8")
     print(f"ok {len(snaps)} jornadas")
 
 

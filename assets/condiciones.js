@@ -47,7 +47,8 @@ if (typeof document !== "undefined") {
     }
   }
   formulario.addEventListener("input", actualizar);
-  formulario.addEventListener("reset", () => queueMicrotask(actualizar));
+  // El navegador restablece los valores después de despachar el evento reset.
+  formulario.addEventListener("reset", () => setTimeout(actualizar, 0));
   formulario.addEventListener("submit", e => e.preventDefault());
   actualizar();
   formulario.hidden = false;

@@ -193,7 +193,9 @@ def comprobar(remoto=False):
     indice = leer(j.SECCION + "/index.html")
     portada = leer("index.html")
     mapa = leer("sitemap.xml")
-    ElementTree.fromstring(mapa)
+    urls = [n.text for n in ElementTree.fromstring(mapa).findall(".//{*}loc")]
+    if not urls or len(set(urls)) != len(urls) or urls != leer("sitemap.txt").splitlines():
+        raise ValueError("Los mapas XML y de texto no coinciden o hay URL repetidas")
     for guia in j.GUIAS:
         ruta = f"/{guia}/"
         if ruta not in portada or ruta not in mapa or ruta not in indice:
