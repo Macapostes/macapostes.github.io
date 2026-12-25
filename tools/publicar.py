@@ -194,6 +194,14 @@ def comprobar(remoto=False):
     portada = leer("index.html")
     mapa = leer("sitemap.xml")
     ElementTree.fromstring(mapa)
+    for guia in j.GUIAS:
+        ruta = f"/{guia}/"
+        if ruta not in portada or ruta not in mapa or ruta not in indice:
+            raise ValueError("Guía sin enlazar " + ruta)
+        html = leer(guia + "/index.html")
+        if (f'rel="canonical" href="{j.SITE}{ruta}"' not in html or "noindex" in html
+                or html.count("<h1>") != 1):
+            raise ValueError("Guía incompleta " + ruta)
     for archivo in j.DATA.glob("jornada-*.json"):
         snap = json.loads(archivo.read_text())
         ruta = f"/{j.SECCION}/{archivo.stem}/"
@@ -204,7 +212,8 @@ def comprobar(remoto=False):
         if j._estado(snap) == "previa" and ruta not in portada:
             raise ValueError("Falta en portada " + ruta)
         html = leer(ruta[1:] + "index.html")
-        if (html.count('class="partido"') != 15 or 'class="prono"' not in html or 'rel="canonical" href="' + j.SITE + ruta + '"' not in html
+        if (html.count('class="partido"') != 15 or ('class="prono"' not in html and "Todavía no hay cuotas ni porcentajes" not in html)
+                or 'rel="canonical" href="' + j.SITE + ruta + '"' not in html
                 or snap["actualizada"] not in html or "noindex" in html):
             raise ValueError("Página incompleta o antigua " + ruta)
 

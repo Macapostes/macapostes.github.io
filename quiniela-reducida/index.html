@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <meta name="theme-color" content="#0d1440">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="QuiniAI">
 <meta property="og:title" content="Quiniela reducida: calculadora de apuestas | QuiniAI">
 <meta property="og:description" content="Calcula cuántas apuestas y cuántos euros cuesta cada reducción oficial de La Quiniela según tus dobles y triples. +18.">
@@ -21,11 +21,32 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "WebPage",
- "name": "Quiniela reducida: calculadora de apuestas",
- "description": "Calcula cuántas apuestas y cuántos euros cuesta cada reducción oficial de La Quiniela según tus dobles y triples. +18.",
- "inLanguage": "es-ES",
- "url": "https://macapostes.github.io/quiniela-reducida/"
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "Quiniela reducida: calculadora de apuestas",
+   "description": "Calcula cuántas apuestas y cuántos euros cuesta cada reducción oficial de La Quiniela según tus dobles y triples. +18.",
+   "inLanguage": "es-ES",
+   "url": "https://macapostes.github.io/quiniela-reducida/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "QuiniAI",
+     "item": "https://macapostes.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculadora de quinielas reducidas",
+     "item": "https://macapostes.github.io/quiniela-reducida/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 </head>
@@ -36,7 +57,8 @@
     <a class="toplink" href="/pronosticos-quiniela/">Pronósticos por jornada</a>
   </div>
 </header>
-<main><section class="hero"><div class="wrap"><h1>Calculadora de quinielas reducidas</h1>
+<main><section class="hero"><div class="wrap">
+<nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › Calculadora de quinielas reducidas</nav><h1>Calculadora de quinielas reducidas</h1>
 <p class="lede">Compara cuántas apuestas contiene cada reducción y qué parte de las combinaciones posibles queda incluida.</p></div></section>
 <section><div class="wrap"><label for="tipo"><b>Elige una reducción</b></label>
 <select id="tipo" style="display:block;width:100%;margin:16px 0;padding:14px;font:inherit;border:1px solid #aeb8cf;border-radius:12px">
@@ -46,10 +68,22 @@
 <div class="nota" aria-live="polite"><h2 id="coste">16 apuestas · 12,00 €</h2>
 <p id="alcance">De las 128 combinaciones posibles se incluyen 16. Quedan fuera 112.</p></div>
 <small>Cálculo orientativo con 0,75 € por apuesta. Sin complementos.</small>
+<h2>Cuánto cuesta cada quiniela reducida</h2>
+<p>Las seis reducciones base, sin dobles ni triples adicionales. La columna «Directa» cuenta todas las combinaciones posibles antes de aplicar la reducción.</p>
+<table class="prono"><thead><tr><th>Reducción</th><th>Directa</th><th>Reducida</th><th>Coste</th></tr></thead>
+<tbody>
+<tr><td>R1 · 4 triples</td><td>81</td><td>9</td><td>6,75 €</td></tr>
+<tr><td>R2 · 7 dobles</td><td>128</td><td>16</td><td>12 €</td></tr>
+<tr><td>R3 · 3 dobles y 3 triples</td><td>216</td><td>24</td><td>18 €</td></tr>
+<tr><td>R4 · 6 dobles y 2 triples</td><td>576</td><td>64</td><td>48 €</td></tr>
+<tr><td>R5 · 8 triples</td><td>6.561</td><td>81</td><td>60,75 €</td></tr>
+<tr><td>R6 · 11 dobles</td><td>2.048</td><td>132</td><td>99 €</td></tr>
+</tbody></table>
+<p class="sub">Fuente de las combinaciones base · <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Quiniela/Como%20jugar/GUIA_DEL_QUINIELISTA.pdf">Guía del quinielista de Loterías</a>.</p>
 <h2>¿Por qué siete dobles dan 128 combinaciones?</h2><p>Cada doble ofrece dos signos. Con siete dobles, multiplicar dos por sí mismo siete veces da 128. En una R2 solo se incluyen 16 de esas combinaciones.</p>
 <p>Por ejemplo, acertar en cada uno de los dobles un signo de los que has marcado no asegura que los catorce signos coincidan en una de las 16 apuestas. La fracción de combinaciones incluidas tampoco equivale a la probabilidad de acertar.</p>
 <h2>¿Qué diferencia hay con una condicionada?</h2>
-<p>La reducida aplica una matriz definida. La condicionada filtra según reglas que eliges, como el número de empates admitidos. Si pides al menos un empate, quedan fuera todas las columnas del grupo sin ninguna X.</p>
+<p>La reducida aplica una matriz definida. La <a href="/quiniela-condicionada/">quiniela condicionada</a> filtra según reglas que eliges, como el número de empates admitidos. Si pides al menos un empate, quedan fuera todas las columnas del grupo sin ninguna X.</p>
 <p><a href="/porcentajes-quiniela/">Comparar el reparto del público y el mercado</a></p>
 <script>
 const tipo=document.getElementById("tipo")
@@ -74,6 +108,8 @@ La descarga es gratuita y los análisis de IA usan créditos.</p><div class="cta
         <a href="/">Inicio</a>
         <a href="/porcentajes-quiniela/">Porcentajes</a>
         <a href="/quiniela-reducida/">Reducidas</a>
+        <a href="/quiniela-condicionada/">Condicionadas</a>
+        <a href="/estadisticas-quiniela/">Estadísticas 1X2</a>
         <a href="/pronosticos-quiniela/">Pronósticos por jornada</a>
         <a href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">Google&nbsp;Play</a>
         <a href="https://apps.apple.com/app/id6824570063">App&nbsp;Store</a>

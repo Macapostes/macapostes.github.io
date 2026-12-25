@@ -1,5 +1,11 @@
 import datetime as dt
 import unittest
+import json
+import re
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+import publicar
 from copy import deepcopy
 import guias
 from publicar import combinar, j, mismo_cruce, mismo_equipo, previa, resultado
@@ -174,3 +180,48 @@ class Pruebas(unittest.TestCase):
         elegida, pendiente = guias.elegir([sin, con])
         self.assertEqual((elegida["jornada"], pendiente["jornada"]), (30, 31))
         self.assertIn("Loterías todavía no ha publicado el reparto", guias.porcentajes([sin, con]))
+
+    def test_historico_solo_cerradas_y_sin_pleno(self):
+        anterior = self.snapshot()
+        for i, p in enumerate(self.ps):
+            p.update(resultado="1X2"[i % 3], marcador="1-0")
+        final = self.snapshot(anterior)
+        texto = guias.estadisticas([anterior, final])
+        self.assertIn("14 partidos de 1 jornada completa", texto)
+        self.assertIn("<td>5</td><td>5</td><td>4</td><td>9</td>", texto)
+        self.assertNotIn("<table", guias.estadisticas([anterior]))
+
+    def test_horario_sigue_fechas_no_orden_boleto(self):
+        s = self.snapshot()
+        s["partidos"][5]["hora"] = "9:30"
+        s["partidos"][7]["hora"] = "23:00"
+        sig = deepcopy(s)
+        sig["jornada"] = 31
+        for p in sig["partidos"]:
+            p["fecha"] = "19/12/2026"
+        texto = j._agenda(s, [sig, s])
+        self.assertIn('href="#partido-6"', texto)
+        self.assertIn('href="#partido-8"', texto)
+        self.assertIn("Pronóstico de la jornada 31", texto)
+        self.assertNotIn("Pronóstico de la jornada 30", j._agenda(sig, [s, sig]))
+
+    def test_sitio_completo(self):
+        with tempfile.TemporaryDirectory() as carpeta, patch.object(j, "ROOT", Path(carpeta)):
+            (j.ROOT / "index.html").write_text((Path(__file__).resolve().parents[1] / "index.html").read_text())
+            j.cmd_html(None)
+            guias.generar()
+            publicar.comprobar()
+            titulos = set()
+            for path in j.ROOT.rglob("index.html"):
+                html = path.read_text()
+                titulo = re.search(r"<title>(.*?)</title>", html).group(1)
+                self.assertNotIn(titulo, titulos)
+                titulos.add(titulo)
+                bloques = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                self.assertTrue(bloques)
+                for bloque in bloques:
+                    self.assertIn("@context", json.loads(bloque))
+                for ancla in re.findall(r'href="#(partido-\d+)"', html):
+                    self.assertIn(f'id="{ancla}"', html)
+                for ruta in re.findall(r'href="(/[^"#?]*/)"', html):
+                    self.assertTrue((j.ROOT / ruta[1:] / "index.html").is_file(), ruta)

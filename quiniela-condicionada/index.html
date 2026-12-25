@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiniela condicionada con calculadora y ejemplos | QuiniAI</title>
+<meta name="description" content="Calcula cuántas columnas quedan al filtrar dobles y triples por variantes, equis y doses. Ejemplos con cuatro triples y coste orientativo. +18.">
+<link rel="canonical" href="https://macapostes.github.io/quiniela-condicionada/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<meta name="theme-color" content="#0d1440">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuiniAI">
+<meta property="og:title" content="Quiniela condicionada con calculadora y ejemplos | QuiniAI">
+<meta property="og:description" content="Calcula cuántas columnas quedan al filtrar dobles y triples por variantes, equis y doses. Ejemplos con cuatro triples y coste orientativo. +18.">
+<meta property="og:url" content="https://macapostes.github.io/quiniela-condicionada/">
+<meta property="og:image" content="https://macapostes.github.io/assets/icon.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/jornada.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "Quiniela condicionada con calculadora y ejemplos",
+   "description": "Calcula cuántas columnas quedan al filtrar dobles y triples por variantes, equis y doses. Ejemplos con cuatro triples y coste orientativo. +18.",
+   "inLanguage": "es-ES",
+   "url": "https://macapostes.github.io/quiniela-condicionada/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "QuiniAI",
+     "item": "https://macapostes.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cómo hacer una quiniela condicionada",
+     "item": "https://macapostes.github.io/quiniela-condicionada/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/assets/icon.png" alt="" width="34" height="34"><span>QuiniAI</span></a>
+    <a class="toplink" href="/pronosticos-quiniela/">Pronósticos por jornada</a>
+  </div>
+</header>
+<main><section class="hero"><div class="wrap">
+<nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › Cómo hacer una quiniela condicionada</nav><h1>Cómo hacer una quiniela condicionada</h1>
+<p class="lede">Elige un grupo de partidos y comprueba qué cambia al limitar los empates o las victorias visitantes.</p></div></section>
+<section><div class="wrap"><h2>¿Qué es una quiniela condicionada?</h2>
+<p>Es una combinación de dobles y triples en la que eliges qué columnas conservar.
+Por ejemplo, con cuatro triples hay 81 columnas posibles. Si pides exactamente una X y un 2, quedan 12.
+Los otros dos partidos tienen que ser victorias locales.</p>
+<h2>Calculadora de variantes, equis y doses</h2>
+<p>Prueba con un grupo de dos a catorce partidos. Escribe los signos de cada doble o triple separados por espacios.
+Los demás partidos se consideran fijos. Puedes dejar cualquier filtro vacío.</p>
+<form id="condiciones" hidden>
+<label for="grupo">Dobles y triples del grupo</label>
+<input id="grupo" value="1X2 1X2 1X2 1X2" spellcheck="false" maxlength="80">
+<div class="filtros">
+<label>Variantes<input id="variantes" placeholder="Todas" inputmode="numeric" maxlength="2"></label>
+<label>Equis<input id="equis" value="1" placeholder="Todas" inputmode="numeric" maxlength="2"></label>
+<label>Doses<input id="doses" value="1" placeholder="Todos" inputmode="numeric" maxlength="2"></label>
+</div>
+<button type="reset">Restablecer ejemplo</button>
+<p role="status" id="recuento"></p>
+</form>
+<script defer src="/assets/condiciones.js"></script>
+<h2>Cómo se cuentan las 12 columnas del ejemplo</h2>
+<p>La X puede ocupar cualquiera de los cuatro partidos. Para cada posición quedan tres sitios para el 2.
+En total hay 4 × 3 = 12 columnas. A 0,75 € por columna, el importe orientativo es 9 € frente a los 60,75 € de las 81 iniciales.</p>
+<p>Por ejemplo, <b>1 X 2 1</b> cumple las dos condiciones. <b>1 X X 1</b> también tiene dos variantes,
+pero se descarta porque tiene dos empates y ninguna victoria visitante.</p>
+<h2>¿Por qué a veces salen cero columnas?</h2>
+<p>Cada X y cada 2 cuentan como una variante. Pedir tres variantes, una X y un 2 es incompatible.
+También importan los signos de partida. Con dos dobles 1X, ninguna combinación contiene un 2.</p>
+<h2>¿En qué se diferencia de una reducida?</h2>
+<p>Una <a href="/quiniela-reducida/">quiniela reducida</a> selecciona columnas con una matriz fija.
+La condicionada conserva las que cumplen tus filtros. Si el resultado queda fuera del filtro, también queda fuera de las columnas.</p>
+<p>Este simulador usa cantidades exactas en un único grupo, sin complementos ni Pleno al 15.
+El importe es orientativo. Puedes consultar la <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Quiniela/Ayuda%20Condicionadas.pdf">ayuda de Loterías sobre condicionadas</a>
+y las <a href="/estadisticas-quiniela/">variantes de jornadas anteriores</a>.</p></div></section>
+<section class="final"><div class="wrap"><h2>Prueba con la próxima jornada</h2>
+<p><a href="/pronosticos-quiniela/">Consulta los 15 partidos</a> o prepara tu columna en la app.
+La descarga es gratuita y los análisis de IA usan créditos.</p><div class="cta-row" data-store-ctas>
+  <a class="cta store-android" href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai"><span>Descargar en Google Play<small>Gratis · Android</small></span></a>
+  <a class="cta store-ios" href="https://apps.apple.com/app/id6824570063"><span>Descargar en App Store<small>Gratis · iPhone</small></span></a>
+</div></div></section></main><footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="/">Inicio</a>
+        <a href="/porcentajes-quiniela/">Porcentajes</a>
+        <a href="/quiniela-reducida/">Reducidas</a>
+        <a href="/quiniela-condicionada/">Condicionadas</a>
+        <a href="/estadisticas-quiniela/">Estadísticas 1X2</a>
+        <a href="/pronosticos-quiniela/">Pronósticos por jornada</a>
+        <a href="https://play.google.com/store/apps/details?id=com.macapostes.quiniai">Google&nbsp;Play</a>
+        <a href="https://apps.apple.com/app/id6824570063">App&nbsp;Store</a>
+        <a href="https://macapostes.github.io/quiniai-privacy/">Privacidad</a>
+        <a href="mailto:appquiniai@gmail.com">Contacto</a>
+      </div>
+      <div>© 2026 QuiniAI</div>
+    </div>
+    <p class="legal">
+      QuiniAI es una herramienta de análisis y pronóstico deportivo. No tramita quinielas, no
+      gestiona apuestas y no garantiza resultados ni premios. La Quiniela es un producto de la Sociedad
+      Estatal Loterías y Apuestas del Estado; QuiniAI no está asociada ni patrocinada por ella.
+      Juega con responsabilidad: <a href="https://www.juegoseguro.es">juegoseguro.es</a>. Prohibido a menores de 18 años.
+    </p>
+  </div>
+</footer>
+<script defer src="/assets/campana.js"></script>
+<script>
+(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var an=/Android/i.test(ua);if(!ios&&!an)return;var k=ios?"is-ios":"is-android";document.querySelectorAll("[data-store-ctas]").forEach(function(el){el.classList.add(k);});})();
+</script></body></html>

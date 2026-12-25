@@ -1,0 +1,261 @@
+{
+ "jornada": 21,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:20:56+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Valladolid",
+   "visitante": "Castellón",
+   "local_lae": "VALLADOLID",
+   "visitante_lae": "CASTELLÓN",
+   "fecha": "14/11/2026",
+   "hora": "14:00",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 27.0,
+    "X": 25.0,
+    "2": 48.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 2,
+   "local": "R.sociedad B",
+   "visitante": "Sporting",
+   "local_lae": "R.SOCIEDAD B",
+   "visitante_lae": "SPORTING",
+   "fecha": "14/11/2026",
+   "hora": "16:15",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 28.0,
+    "X": 26.0,
+    "2": 46.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Almería",
+   "visitante": "Andorra",
+   "local_lae": "ALMERÍA",
+   "visitante_lae": "ANDORRA FC",
+   "fecha": "14/11/2026",
+   "hora": "18:30",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 85.0,
+    "X": 8.0,
+    "2": 7.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Mallorca",
+   "visitante": "Córdoba",
+   "local_lae": "MALLORCA",
+   "visitante_lae": "CÓRDOBA",
+   "fecha": "14/11/2026",
+   "hora": "18:30",
+   "resultado": "X",
+   "marcador": "3-3",
+   "lae": {
+    "1": 74.0,
+    "X": 16.0,
+    "2": 10.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Real Oviedo",
+   "visitante": "Girona",
+   "local_lae": "R.OVIEDO",
+   "visitante_lae": "GIRONA",
+   "fecha": "14/11/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "1-2",
+   "lae": {
+    "1": 44.0,
+    "X": 31.0,
+    "2": 25.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Tenerife",
+   "visitante": "Ceuta",
+   "local_lae": "TENERIFE",
+   "visitante_lae": "CEUTA",
+   "fecha": "15/11/2026",
+   "hora": "14:00",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 78.0,
+    "X": 14.0,
+    "2": 8.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Granada",
+   "visitante": "Las Palmas",
+   "local_lae": "GRANADA",
+   "visitante_lae": "LAS PALMAS",
+   "fecha": "15/11/2026",
+   "hora": "16:15",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 57.0,
+    "X": 26.0,
+    "2": 17.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Eibar",
+   "visitante": "Cádiz",
+   "local_lae": "EIBAR",
+   "visitante_lae": "CÁDIZ",
+   "fecha": "15/11/2026",
+   "hora": "18:30",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 77.0,
+    "X": 14.0,
+    "2": 9.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Eldense",
+   "visitante": "Sabadell",
+   "local_lae": "ELDENSE",
+   "visitante_lae": "SABADELL",
+   "fecha": "15/11/2026",
+   "hora": "18:30",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 40.0,
+    "X": 36.0,
+    "2": 24.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Bélgica",
+   "visitante": "Italia",
+   "local_lae": "BÉLGICA",
+   "visitante_lae": "ITALIA",
+   "fecha": "15/11/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "4-1",
+   "lae": {
+    "1": 40.0,
+    "X": 27.0,
+    "2": 33.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Alavés (fem.)",
+   "visitante": "Eibar (fem.)",
+   "local_lae": "ALAVÉS (F)",
+   "visitante_lae": "EIBAR (F)",
+   "fecha": "14/11/2026",
+   "hora": "18:00",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 37.0,
+    "X": 34.0,
+    "2": 29.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Real Sociedad (fem.)",
+   "visitante": "Athletic Club (fem.)",
+   "local_lae": "R.SOCIEDAD (F)",
+   "visitante_lae": "ATH.CLUB (F)",
+   "fecha": "15/11/2026",
+   "hora": "12:00",
+   "resultado": "2",
+   "marcador": "1-4",
+   "lae": {
+    "1": 42.0,
+    "X": 33.0,
+    "2": 25.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Sevilla (fem.)",
+   "visitante": "Atlético de Madrid (fem.)",
+   "local_lae": "SEVILLA (F)",
+   "visitante_lae": "AT.MADRID (F)",
+   "fecha": "15/11/2026",
+   "hora": "16:00",
+   "resultado": "2",
+   "marcador": "1-2",
+   "lae": {
+    "1": 10.0,
+    "X": 14.0,
+    "2": 76.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Valencia (fem.)",
+   "visitante": "Granada (fem.)",
+   "local_lae": "VALENCIA (F)",
+   "visitante_lae": "GRANADA (F)",
+   "fecha": "15/11/2026",
+   "hora": "18:15",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 37.0,
+    "X": 26.0,
+    "2": 37.0
+   },
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  },
+  {
+   "n": 15,
+   "local": "España",
+   "visitante": "Inglaterra",
+   "local_lae": "ESPAÑA",
+   "visitante_lae": "INGLATERRA",
+   "fecha": "15/11/2026",
+   "hora": "20:45",
+   "resultado": "2-M",
+   "marcador": "2-3",
+   "datos_de": "2026-12-25T10:20:56+01:00"
+  }
+ ],
+ "columna": null
+}

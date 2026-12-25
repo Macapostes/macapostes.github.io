@@ -1,0 +1,261 @@
+{
+ "jornada": 2,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:19:44+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Athletic Club",
+   "visitante": "Sevilla",
+   "local_lae": "ATH.CLUB",
+   "visitante_lae": "SEVILLA",
+   "fecha": "22/08/2026",
+   "hora": "17:00",
+   "resultado": "2",
+   "marcador": "1-3",
+   "lae": {
+    "1": 70.0,
+    "X": 20.0,
+    "2": 10.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Valencia",
+   "visitante": "Celta",
+   "local_lae": "VALENCIA",
+   "visitante_lae": "CELTA",
+   "fecha": "22/08/2026",
+   "hora": "19:30",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 43.0,
+    "X": 32.0,
+    "2": 25.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Espanyol",
+   "visitante": "Real Madrid",
+   "local_lae": "ESPANYOL",
+   "visitante_lae": "R.MADRID",
+   "fecha": "22/08/2026",
+   "hora": "21:30",
+   "resultado": "2",
+   "marcador": "1-2",
+   "lae": {
+    "1": 6.0,
+    "X": 9.0,
+    "2": 85.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Getafe",
+   "visitante": "Racing de Santander",
+   "local_lae": "GETAFE",
+   "visitante_lae": "RACING S.",
+   "fecha": "23/08/2026",
+   "hora": "19:30",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 53.0,
+    "X": 30.0,
+    "2": 17.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Elche",
+   "visitante": "Barcelona",
+   "local_lae": "ELCHE",
+   "visitante_lae": "BARCELONA",
+   "fecha": "23/08/2026",
+   "hora": "21:30",
+   "resultado": "2",
+   "marcador": "0-5",
+   "lae": {
+    "1": 5.0,
+    "X": 7.0,
+    "2": 88.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Osasuna",
+   "visitante": "Levante",
+   "local_lae": "OSASUNA",
+   "visitante_lae": "LEVANTE",
+   "fecha": "24/08/2026",
+   "hora": "19:30",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 72.0,
+    "X": 19.0,
+    "2": 9.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Málaga",
+   "visitante": "Deportivo",
+   "local_lae": "MÁLAGA",
+   "visitante_lae": "DEPORTIVO",
+   "fecha": "24/08/2026",
+   "hora": "21:30",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 41.0,
+    "X": 36.0,
+    "2": 23.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Real Oviedo",
+   "visitante": "Leganés",
+   "local_lae": "R.OVIEDO",
+   "visitante_lae": "LEGANÉS",
+   "fecha": "22/08/2026",
+   "hora": "17:00",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 57.0,
+    "X": 28.0,
+    "2": 15.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Ceuta",
+   "visitante": "Las Palmas",
+   "local_lae": "CEUTA",
+   "visitante_lae": "LAS PALMAS",
+   "fecha": "22/08/2026",
+   "hora": "19:00",
+   "resultado": "2",
+   "marcador": "0-2",
+   "lae": {
+    "1": 19.0,
+    "X": 24.0,
+    "2": 57.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Eldense",
+   "visitante": "Cádiz",
+   "local_lae": "ELDENSE",
+   "visitante_lae": "CÁDIZ",
+   "fecha": "22/08/2026",
+   "hora": "21:30",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 28.0,
+    "X": 31.0,
+    "2": 41.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Eibar",
+   "visitante": "Valladolid",
+   "local_lae": "EIBAR",
+   "visitante_lae": "VALLADOLID",
+   "fecha": "23/08/2026",
+   "hora": "17:00",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 51.0,
+    "X": 31.0,
+    "2": 18.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Castellón",
+   "visitante": "Sabadell",
+   "local_lae": "CASTELLÓN",
+   "visitante_lae": "SABADELL",
+   "fecha": "23/08/2026",
+   "hora": "19:00",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 76.0,
+    "X": 16.0,
+    "2": 8.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Sporting",
+   "visitante": "Burgos",
+   "local_lae": "SPORTING",
+   "visitante_lae": "BURGOS",
+   "fecha": "23/08/2026",
+   "hora": "19:00",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 47.0,
+    "X": 31.0,
+    "2": 22.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Tenerife",
+   "visitante": "Almería",
+   "local_lae": "TENERIFE",
+   "visitante_lae": "ALMERÍA",
+   "fecha": "23/08/2026",
+   "hora": "21:30",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 30.0,
+    "X": 29.0,
+    "2": 41.0
+   },
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Atlético de Madrid",
+   "visitante": "Villarreal",
+   "local_lae": "AT.MADRID",
+   "visitante_lae": "VILLARREAL",
+   "fecha": "23/08/2026",
+   "hora": "17:00",
+   "resultado": "2-2",
+   "marcador": "2-2",
+   "datos_de": "2026-12-25T10:19:44+01:00"
+  }
+ ],
+ "columna": null
+}

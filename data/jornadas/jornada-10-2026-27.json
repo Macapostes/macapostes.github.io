@@ -1,0 +1,261 @@
+{
+ "jornada": 10,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:20:17+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Luxemburgo",
+   "visitante": "Islandia",
+   "local_lae": "LUXEMBURGO",
+   "visitante_lae": "ISLANDIA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 36.0,
+    "X": 27.0,
+    "2": 37.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Eslovaquia",
+   "visitante": "Kazajistán",
+   "local_lae": "ESLOVAQUIA",
+   "visitante_lae": "KAZAJISTÁN",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 82.0,
+    "X": 11.0,
+    "2": 7.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Rep.checa",
+   "visitante": "Inglaterra",
+   "local_lae": "REP.CHECA",
+   "visitante_lae": "INGLATERRA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "0-2",
+   "lae": {
+    "1": 8.0,
+    "X": 11.0,
+    "2": 81.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Eslovenia",
+   "visitante": "Macedonia N.",
+   "local_lae": "ESLOVENIA",
+   "visitante_lae": "MACEDONIA N.",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 69.0,
+    "X": 21.0,
+    "2": 10.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Bulgaria",
+   "visitante": "Estonia",
+   "local_lae": "BULGARIA",
+   "visitante_lae": "ESTONIA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 59.0,
+    "X": 26.0,
+    "2": 15.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 6,
+   "local": "San Marino",
+   "visitante": "Albania",
+   "local_lae": "SAN MARINO",
+   "visitante_lae": "ALBANIA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 10.0,
+    "X": 11.0,
+    "2": 79.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Escocia",
+   "visitante": "Suiza",
+   "local_lae": "ESCOCIA",
+   "visitante_lae": "SUIZA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 23.0,
+    "X": 29.0,
+    "2": 48.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Azerbaiyan",
+   "visitante": "Liechtenstein",
+   "local_lae": "AZERBAIYAN",
+   "visitante_lae": "LIECHTENSTEIN",
+   "fecha": "01/10/2026",
+   "hora": "18:00",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 77.0,
+    "X": 14.0,
+    "2": 9.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Grecia",
+   "visitante": "Países Bajos",
+   "local_lae": "GRECIA",
+   "visitante_lae": "PAÍSES BAJOS",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 21.0,
+    "X": 24.0,
+    "2": 55.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Alemania",
+   "visitante": "Serbia",
+   "local_lae": "ALEMANIA",
+   "visitante_lae": "SERBIA",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 86.0,
+    "X": 8.0,
+    "2": 6.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Rep.irlanda",
+   "visitante": "Austria",
+   "local_lae": "REP.IRLANDA",
+   "visitante_lae": "AUSTRIA",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 26.0,
+    "X": 30.0,
+    "2": 44.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Gales",
+   "visitante": "Noruega",
+   "local_lae": "GALES",
+   "visitante_lae": "NORUEGA",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 14.0,
+    "X": 19.0,
+    "2": 67.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Malta",
+   "visitante": "Gibraltar",
+   "local_lae": "MALTA",
+   "visitante_lae": "GIBRALTAR",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 78.0,
+    "X": 14.0,
+    "2": 8.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Dinamarca",
+   "visitante": "Portugal",
+   "local_lae": "DINAMARCA",
+   "visitante_lae": "PORTUGAL",
+   "fecha": "01/10/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "2-4",
+   "lae": {
+    "1": 22.0,
+    "X": 26.0,
+    "2": 52.0
+   },
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  },
+  {
+   "n": 15,
+   "local": "España",
+   "visitante": "Croacia",
+   "local_lae": "ESPAÑA",
+   "visitante_lae": "CROACIA",
+   "fecha": "29/09/2026",
+   "hora": "20:45",
+   "resultado": "M-1",
+   "marcador": "4-1",
+   "datos_de": "2026-12-25T10:20:17+01:00"
+  }
+ ],
+ "columna": null
+}

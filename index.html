@@ -301,23 +301,23 @@ footer a:hover{text-decoration:underline}
     <p class="sub">Los datos de cada partido, tus quinielas guardadas y el análisis de la IA.</p>
     <div class="shots">
       <figure class="shot">
-        <img src="assets/shot1.jpg" width="480" height="1067" alt="Comparación de cuotas para un partido de la jornada">
+        <img loading="lazy" src="assets/shot1.jpg" width="480" height="1067" alt="Comparación de cuotas para un partido de la jornada">
         <figcaption>Cuotas de las casas, partido a partido</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/shot4.jpg" width="480" height="1067" alt="Porcentaje apostado de la LAE y últimos diez enfrentamientos directos de un partido">
+        <img loading="lazy" src="assets/shot4.jpg" width="480" height="1067" alt="Porcentaje apostado de la LAE y últimos diez enfrentamientos directos de un partido">
         <figcaption>Qué juega el público, partido a partido</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/shot3.jpg" width="480" height="1067" alt="Selector de reducciones oficiales de La Quiniela, de R1 a R6, con boletos y precio">
+        <img loading="lazy" src="assets/shot3.jpg" width="480" height="1067" alt="Selector de reducciones oficiales de La Quiniela, de R1 a R6, con boletos y precio">
         <figcaption>Reducciones oficiales, con boletos y coste</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/shot5.jpg" width="480" height="1067" alt="Creación manual de la quiniela con los porcentajes de la LAE y las cuotas a la vista">
+        <img loading="lazy" src="assets/shot5.jpg" width="480" height="1067" alt="Creación manual de la quiniela con los porcentajes de la LAE y las cuotas a la vista">
         <figcaption>Créala a mano con los datos delante</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/shot2.jpg" width="480" height="1067" alt="Lista de quinielas guardadas y compartidas con amigos">
+        <img loading="lazy" src="assets/shot2.jpg" width="480" height="1067" alt="Lista de quinielas guardadas y compartidas con amigos">
         <figcaption>Tus quinielas guardadas y compartidas</figcaption>
       </figure>
     </div>
@@ -392,7 +392,7 @@ footer a:hover{text-decoration:underline}
 <section class="alt" id="jornadas">
   <div class="wrap">
     <h2>Pronósticos de la quiniela, jornada a jornada</h2>
-    <p class="sub">Los 15 partidos de cada jornada con los porcentajes oficiales de la LAE, las cuotas, la columna de la IA y cuántos aciertos sacó.</p>
+    <p class="sub">Consulta los 15 partidos, los porcentajes del público y las cuotas disponibles. Cuando se juegue la jornada podrás comparar el pronóstico con cada resultado.</p>
     <!-- JORNADAS:INICIO --><ul class="jlist">
       <li><a href="/pronosticos-quiniela/jornada-32-2026-27/">Quiniela jornada 32: pronóstico y porcentajes</a> <span>del sábado 26 al domingo 27 de diciembre de 2026</span></li>
       <li><a href="/pronosticos-quiniela/jornada-33-2026-27/">Quiniela jornada 33: pronóstico y porcentajes</a> <span>del sábado 2 al lunes 4 de enero de 2027</span></li>
@@ -401,7 +401,9 @@ footer a:hover{text-decoration:underline}
     <!-- JORNADAS:FIN -->
     <p><a href="/pronosticos-quiniela/">Ver todas las jornadas →</a></p>
     <p><a href="/porcentajes-quiniela/">Cómo leer los porcentajes de la quiniela</a> ·
-    <a href="/quiniela-reducida/">Calculadora de reducidas</a></p>
+    <a href="/quiniela-reducida/">Calculadora de reducidas</a> ·
+    <a href="/quiniela-condicionada/">Calculadora de condicionadas</a> ·
+    <a href="/estadisticas-quiniela/">Estadísticas de signos y variantes</a></p>
   </div>
 </section>
 
@@ -455,6 +457,7 @@ footer a:hover{text-decoration:underline}
 {
   "@context":"https://schema.org",
   "@graph":[
+    {"@type":"WebSite","name":"QuiniAI","url":"https://macapostes.github.io/","inLanguage":"es-ES"},
     {
       "@type":"SoftwareApplication",
       "name":"QuiniAI",

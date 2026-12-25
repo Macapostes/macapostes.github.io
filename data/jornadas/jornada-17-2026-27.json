@@ -1,0 +1,261 @@
+{
+ "jornada": 17,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:20:42+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Rsd.alcala",
+   "visitante": "Las Palmas",
+   "local_lae": "RSD.ALCALA",
+   "visitante_lae": "LAS PALMAS",
+   "fecha": "27/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "1-3",
+   "lae": {
+    "1": 13.0,
+    "X": 13.0,
+    "2": 74.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Alcoyano",
+   "visitante": "Mallorca",
+   "local_lae": "ALCOYANO",
+   "visitante_lae": "MALLORCA",
+   "fecha": "28/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 14.0,
+    "X": 12.0,
+    "2": 74.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Arosa SC",
+   "visitante": "Pontevedra",
+   "local_lae": "AROSA SC",
+   "visitante_lae": "PONTEVEDRA",
+   "fecha": "27/10/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 25.0,
+    "X": 26.0,
+    "2": 49.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 4,
+   "local": "At.calatayud",
+   "visitante": "Osasuna",
+   "local_lae": "AT.CALATAYUD",
+   "visitante_lae": "OSASUNA",
+   "fecha": "29/10/2026",
+   "hora": "19:00",
+   "resultado": "2",
+   "marcador": "0-6",
+   "lae": {
+    "1": 10.0,
+    "X": 8.0,
+    "2": 82.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Badajoz",
+   "visitante": "Tenerife",
+   "local_lae": "BADAJOZ",
+   "visitante_lae": "TENERIFE",
+   "fecha": "28/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 25.0,
+    "X": 22.0,
+    "2": 53.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 6,
+   "local": "CD Cieza",
+   "visitante": "Granada",
+   "local_lae": "CD CIEZA",
+   "visitante_lae": "GRANADA",
+   "fecha": "28/10/2026",
+   "hora": "20:30",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 13.0,
+    "X": 11.0,
+    "2": 76.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Conquense",
+   "visitante": "Castellón",
+   "local_lae": "CONQUENSE",
+   "visitante_lae": "CASTELLÓN",
+   "fecha": "29/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 12.0,
+    "X": 11.0,
+    "2": 77.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 8,
+   "local": "CD Covadonga",
+   "visitante": "Valladolid",
+   "local_lae": "CD COVADONGA",
+   "visitante_lae": "VALLADOLID",
+   "fecha": "28/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 13.0,
+    "X": 12.0,
+    "2": 75.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 9,
+   "local": "CD Minera",
+   "visitante": "Cartagena",
+   "local_lae": "CD MINERA",
+   "visitante_lae": "CARTAGENA",
+   "fecha": "28/10/2026",
+   "hora": "20:30",
+   "resultado": "2",
+   "marcador": "0-1",
+   "lae": {
+    "1": 31.0,
+    "X": 24.0,
+    "2": 45.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Don Benito",
+   "visitante": "Extremadura",
+   "local_lae": "DON BENITO",
+   "visitante_lae": "EXTREMADURA",
+   "fecha": "27/10/2026",
+   "hora": "20:30",
+   "resultado": "2",
+   "marcador": "2-4",
+   "lae": {
+    "1": 29.0,
+    "X": 26.0,
+    "2": 45.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 11,
+   "local": "CD Laredo",
+   "visitante": "Burgos",
+   "local_lae": "CD LAREDO",
+   "visitante_lae": "BURGOS",
+   "fecha": "29/10/2026",
+   "hora": "20:00",
+   "resultado": "2",
+   "marcador": "2-4",
+   "lae": {
+    "1": 12.0,
+    "X": 13.0,
+    "2": 75.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Numancia",
+   "visitante": "Real Oviedo",
+   "local_lae": "NUMANCIA",
+   "visitante_lae": "R.OVIEDO",
+   "fecha": "28/10/2026",
+   "hora": "20:00",
+   "resultado": "X",
+   "marcador": "3-3",
+   "lae": {
+    "1": 23.0,
+    "X": 19.0,
+    "2": 58.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 13,
+   "local": "CD Tudelano",
+   "visitante": "Real Zaragoza",
+   "local_lae": "CD TUDELANO",
+   "visitante_lae": "R.ZARAGOZA",
+   "fecha": "27/10/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "0-4",
+   "lae": {
+    "1": 16.0,
+    "X": 16.0,
+    "2": 68.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Xerez",
+   "visitante": "Cádiz",
+   "local_lae": "XEREZ",
+   "visitante_lae": "CÁDIZ",
+   "fecha": "28/10/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "1-3",
+   "lae": {
+    "1": 22.0,
+    "X": 21.0,
+    "2": 57.0
+   },
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Rec.huelva",
+   "visitante": "Rayo Vallecano",
+   "local_lae": "REC.HUELVA",
+   "visitante_lae": "RAYO",
+   "fecha": "27/10/2026",
+   "hora": "21:00",
+   "resultado": "2-M",
+   "marcador": "2-3",
+   "datos_de": "2026-12-25T10:20:42+01:00"
+  }
+ ],
+ "columna": null
+}

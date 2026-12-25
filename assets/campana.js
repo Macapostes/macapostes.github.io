@@ -1,11 +1,12 @@
-// Solo atribución de campaña en el enlace a Play. No se guardan identificadores.
+// Atribución de campaña en los enlaces a las tiendas. Sin identificadores personales.
 (() => {
   const params = new URLSearchParams(location.search);
   const channel = params.get("utm_source");
   const source = ["x", "telegram", "colaboracion"].includes(channel) ? channel : "web";
   const page = location.pathname.match(/jornada-(\d+)-(\d{4})-/);
   const campaign = page ? "j" + page[1] + "_" + page[2] :
-    ({"/": "portada", "/quiniela-reducida/": "reducidas", "/porcentajes-quiniela/": "porcentajes"})[location.pathname] || "archivo";
+    ({"/": "portada", "/quiniela-reducida/": "reducidas", "/porcentajes-quiniela/": "porcentajes",
+      "/quiniela-condicionada/": "condicionadas", "/estadisticas-quiniela/": "estadisticas"})[location.pathname] || "archivo";
   const ref = new URLSearchParams({utm_source: source, utm_campaign: campaign});
   for (const link of document.querySelectorAll('a[href^="https://play.google.com/store/apps/details"]')) {
     const target = new URL(link.href);

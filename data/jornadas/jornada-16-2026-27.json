@@ -1,0 +1,261 @@
+{
+ "jornada": 16,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:20:39+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Rayo Vallecano",
+   "visitante": "Elche",
+   "local_lae": "RAYO",
+   "visitante_lae": "ELCHE",
+   "fecha": "24/10/2026",
+   "hora": "14:00",
+   "resultado": "2",
+   "marcador": "0-3",
+   "lae": {
+    "1": 60.0,
+    "X": 26.0,
+    "2": 14.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Valencia",
+   "visitante": "Villarreal",
+   "local_lae": "VALENCIA",
+   "visitante_lae": "VILLARREAL",
+   "fecha": "24/10/2026",
+   "hora": "18:30",
+   "resultado": "2",
+   "marcador": "1-2",
+   "lae": {
+    "1": 24.0,
+    "X": 30.0,
+    "2": 46.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Atlético de Madrid",
+   "visitante": "Deportivo",
+   "local_lae": "AT.MADRID",
+   "visitante_lae": "DEPORTIVO",
+   "fecha": "24/10/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 90.0,
+    "X": 7.0,
+    "2": 3.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Athletic Club",
+   "visitante": "Getafe",
+   "local_lae": "ATH.CLUB",
+   "visitante_lae": "GETAFE",
+   "fecha": "25/10/2026",
+   "hora": "14:00",
+   "resultado": "1",
+   "marcador": "4-0",
+   "lae": {
+    "1": 74.0,
+    "X": 19.0,
+    "2": 7.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Celta",
+   "visitante": "Betis",
+   "local_lae": "CELTA",
+   "visitante_lae": "BETIS",
+   "fecha": "25/10/2026",
+   "hora": "16:15",
+   "resultado": "X",
+   "marcador": "0-0",
+   "lae": {
+    "1": 21.0,
+    "X": 30.0,
+    "2": 49.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Real Sociedad",
+   "visitante": "Levante",
+   "local_lae": "R.SOCIEDAD",
+   "visitante_lae": "LEVANTE",
+   "fecha": "25/10/2026",
+   "hora": "18:30",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 80.0,
+    "X": 13.0,
+    "2": 7.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Sevilla",
+   "visitante": "Osasuna",
+   "local_lae": "SEVILLA",
+   "visitante_lae": "OSASUNA",
+   "fecha": "26/10/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 64.0,
+    "X": 24.0,
+    "2": 12.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 8,
+   "local": "Leganés",
+   "visitante": "Mallorca",
+   "local_lae": "LEGANÉS",
+   "visitante_lae": "MALLORCA",
+   "fecha": "24/10/2026",
+   "hora": "16:15",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 21.0,
+    "X": 30.0,
+    "2": 49.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Almería",
+   "visitante": "Real Oviedo",
+   "local_lae": "ALMERÍA",
+   "visitante_lae": "R.OVIEDO",
+   "fecha": "24/10/2026",
+   "hora": "21:00",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 72.0,
+    "X": 18.0,
+    "2": 10.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Sabadell",
+   "visitante": "Tenerife",
+   "local_lae": "SABADELL",
+   "visitante_lae": "TENERIFE",
+   "fecha": "25/10/2026",
+   "hora": "14:00",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 53.0,
+    "X": 30.0,
+    "2": 17.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Logroño (fem.)",
+   "visitante": "Badalona W. (fem.)",
+   "local_lae": "LOGROÑO (F)",
+   "visitante_lae": "BADALONA W.(F)",
+   "fecha": "24/10/2026",
+   "hora": "18:15",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 34.0,
+    "X": 31.0,
+    "2": 35.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Deportivo (fem.)",
+   "visitante": "Alavés (fem.)",
+   "local_lae": "DEPORTIVO (F)",
+   "visitante_lae": "ALAVÉS (F)",
+   "fecha": "25/10/2026",
+   "hora": "12:45",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 62.0,
+    "X": 24.0,
+    "2": 14.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Eibar (fem.)",
+   "visitante": "Madrid Cff (fem.)",
+   "local_lae": "EIBAR (F)",
+   "visitante_lae": "MADRID CFF (F)",
+   "fecha": "25/10/2026",
+   "hora": "17:00",
+   "resultado": "X",
+   "marcador": "2-2",
+   "lae": {
+    "1": 27.0,
+    "X": 27.0,
+    "2": 46.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Real Madrid (fem.)",
+   "visitante": "Tenerife (fem.)",
+   "local_lae": "R.MADRID (F)",
+   "visitante_lae": "TENERIFE (F)",
+   "fecha": "24/10/2026",
+   "hora": "16:00",
+   "resultado": "1",
+   "marcador": "3-2",
+   "lae": {
+    "1": 88.0,
+    "X": 8.0,
+    "2": 4.0
+   },
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Barcelona",
+   "visitante": "Real Madrid",
+   "local_lae": "BARCELONA",
+   "visitante_lae": "R.MADRID",
+   "fecha": "25/10/2026",
+   "hora": "21:00",
+   "resultado": "1-2",
+   "marcador": "1-2",
+   "datos_de": "2026-12-25T10:20:39+01:00"
+  }
+ ],
+ "columna": null
+}

@@ -1,0 +1,261 @@
+{
+ "jornada": 22,
+ "temporada": "2026-27",
+ "publicada": "2026-12-25",
+ "actualizada": "2026-12-25T10:20:59+01:00",
+ "iniciada": true,
+ "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
+ "partidos": [
+  {
+   "n": 1,
+   "local": "Bosnia Herzegovina",
+   "visitante": "Rumanía",
+   "local_lae": "BOSNIA HERZEGOVINA",
+   "visitante_lae": "RUMANÍA",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "2-1",
+   "lae": {
+    "1": 54.0,
+    "X": 24.0,
+    "2": 22.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 2,
+   "local": "Ucrania",
+   "visitante": "Georgia",
+   "local_lae": "UCRANIA",
+   "visitante_lae": "GEORGIA",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 59.0,
+    "X": 25.0,
+    "2": 16.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 3,
+   "local": "Gales",
+   "visitante": "Portugal",
+   "local_lae": "GALES",
+   "visitante_lae": "PORTUGAL",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "2",
+   "marcador": "2-3",
+   "lae": {
+    "1": 13.0,
+    "X": 15.0,
+    "2": 72.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 4,
+   "local": "Hungría",
+   "visitante": "Irlanda N.",
+   "local_lae": "HUNGRÍA",
+   "visitante_lae": "IRLANDA N.",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 53.0,
+    "X": 28.0,
+    "2": 19.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 5,
+   "local": "Polonia",
+   "visitante": "Suecia",
+   "local_lae": "POLONIA",
+   "visitante_lae": "SUECIA",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "X",
+   "marcador": "1-1",
+   "lae": {
+    "1": 34.0,
+    "X": 26.0,
+    "2": 40.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 6,
+   "local": "Rep.irlanda",
+   "visitante": "Kosovo",
+   "local_lae": "REP.IRLANDA",
+   "visitante_lae": "KOSOVO",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "1",
+   "marcador": "3-0",
+   "lae": {
+    "1": 59.0,
+    "X": 25.0,
+    "2": 16.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 7,
+   "local": "Real Madrid (fem.)",
+   "visitante": "Inter (fem.)",
+   "local_lae": "R.MADRID (F)",
+   "visitante_lae": "INTER (F)",
+   "fecha": "18/11/2026",
+   "hora": "18:45",
+   "resultado": "1",
+   "marcador": "3-1",
+   "lae": {
+    "1": 79.0,
+    "X": 12.0,
+    "2": 9.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 8,
+   "local": "BK Hacken (fem.)",
+   "visitante": "Manchester City (fem.)",
+   "local_lae": "BK HACKEN (F)",
+   "visitante_lae": "MAN.CITY (F)",
+   "fecha": "18/11/2026",
+   "hora": "18:45",
+   "resultado": "2",
+   "marcador": "0-2",
+   "lae": {
+    "1": 9.0,
+    "X": 12.0,
+    "2": 79.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 9,
+   "local": "Chelsea (fem.)",
+   "visitante": "Psg (fem.)",
+   "local_lae": "CHELSEA (F)",
+   "visitante_lae": "PSG (F)",
+   "fecha": "18/11/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "1-0",
+   "lae": {
+    "1": 61.0,
+    "X": 21.0,
+    "2": 18.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 10,
+   "local": "Juventus (fem.)",
+   "visitante": "Leuven (fem.)",
+   "local_lae": "JUVENTUS (F)",
+   "visitante_lae": "LEUVEN (F)",
+   "fecha": "18/11/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "2-0",
+   "lae": {
+    "1": 83.0,
+    "X": 11.0,
+    "2": 6.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 11,
+   "local": "Austria Wien (fem.)",
+   "visitante": "B.munich (fem.)",
+   "local_lae": "AUSTRIA WIEN (F)",
+   "visitante_lae": "B.MUNICH (F)",
+   "fecha": "19/11/2026",
+   "hora": "18:45",
+   "resultado": "2",
+   "marcador": "0-4",
+   "lae": {
+    "1": 8.0,
+    "X": 9.0,
+    "2": 83.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 12,
+   "local": "Arsenal (fem.)",
+   "visitante": "Ol. Lyonnes (fem.)",
+   "local_lae": "ARSENAL (F)",
+   "visitante_lae": "OL. LYONNES (F)",
+   "fecha": "19/11/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "0-2",
+   "lae": {
+    "1": 38.0,
+    "X": 24.0,
+    "2": 38.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 13,
+   "local": "Barcelona (fem.)",
+   "visitante": "Servette (fem.)",
+   "local_lae": "BARCELONA (F)",
+   "visitante_lae": "SERVETTE (F)",
+   "fecha": "19/11/2026",
+   "hora": "21:00",
+   "resultado": "1",
+   "marcador": "6-0",
+   "lae": {
+    "1": 89.0,
+    "X": 6.0,
+    "2": 5.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 14,
+   "local": "Benfica (fem.)",
+   "visitante": "Roma (fem.)",
+   "local_lae": "BENFICA (F)",
+   "visitante_lae": "ROMA (F)",
+   "fecha": "19/11/2026",
+   "hora": "21:00",
+   "resultado": "2",
+   "marcador": "2-3",
+   "lae": {
+    "1": 47.0,
+    "X": 28.0,
+    "2": 25.0
+   },
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  },
+  {
+   "n": 15,
+   "local": "Dinamarca",
+   "visitante": "Noruega",
+   "local_lae": "DINAMARCA",
+   "visitante_lae": "NORUEGA",
+   "fecha": "17/11/2026",
+   "hora": "20:45",
+   "resultado": "2-M",
+   "marcador": "2-3",
+   "datos_de": "2026-12-25T10:20:59+01:00"
+  }
+ ],
+ "columna": null
+}

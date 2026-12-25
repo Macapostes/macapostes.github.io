@@ -7,9 +7,11 @@ import jornadas as j
 def guia(slug, title, h1, desc, intro, contenido):
     url = f"{j.SITE}/{slug}/"
     html = j._head(title + " | QuiniAI", desc, url, {
-        "@context": "https://schema.org", "@type": "WebPage", "name": title,
-        "description": desc, "inLanguage": "es-ES", "url": url})
-    html += f"""<main><section class="hero"><div class="wrap"><h1>{h1}</h1>
+        "@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": title, "description": desc, "inLanguage": "es-ES", "url": url},
+            j._miga([("QuiniAI", j.SITE + "/"), (h1, url)])]}, og_type="website")
+    html += f"""<main><section class="hero"><div class="wrap">
+<nav class="miga" aria-label="Migas"><a href="/">Inicio</a> › {h1}</nav><h1>{h1}</h1>
 <p class="lede">{intro}</p></div></section>
 <section><div class="wrap">{contenido}</div></section>
 <section class="final"><div class="wrap"><h2>Prueba con la próxima jornada</h2>
@@ -97,9 +99,91 @@ Al dividir el inverso de la cuota del empate entre esa suma, obtenemos el 19,6 %
 <p><a href="/quiniela-reducida/">Entender el alcance de una reducida</a></p>"""
 
 
+def estadisticas(snaps):
+    completas = [s for s in snaps if j._estado(s) == "cerrada"
+                 and len(s["partidos"]) == 15
+                 and all(p.get("resultado") in ("1", "X", "2") for p in s["partidos"][:14])]
+    if not completas:
+        return "<p>Aún no hay jornadas completas en el archivo.</p>"
+    filas = []
+    totales = dict.fromkeys("1X2", 0)
+    for s in sorted(completas, key=lambda x: (x["temporada"], x["jornada"]), reverse=True):
+        signos = [p["resultado"] for p in s["partidos"][:14]]
+        for k in totales:
+            totales[k] += signos.count(k)
+        celdas = "".join(f"<td>{signos.count(k)}</td>" for k in totales)
+        filas.append(f'<tr><td><a href="{_ruta(s)}">J{int(s["jornada"])} '
+                     f'<small>{j.e(s["temporada"].replace("-", "/"))}</small></a></td>{celdas}'
+                     f'<td>{14 - signos.count("1")}</td></tr>')
+    n = sum(totales.values())
+    def dato(k):
+        return f"{totales[k]} ({j._num(round(100 * totales[k] / n, 1))} %)"
+    return f"""<h2>¿Cuántos empates han salido en La Quiniela?</h2>
+<p>El archivo recoge {n} partidos de {len(completas)} {"jornada completa" if len(completas) == 1 else "jornadas completas"}.
+Hubo <strong>{dato("X")} empates</strong>. Los equipos locales ganaron {dato("1")} partidos y los visitantes, {dato("2")}.</p>
+<h2>Resultados por jornada</h2>
+<p>Abre una jornada para comprobar sus signos y los marcadores disponibles. Las variantes son la suma de empates (X) y victorias visitantes (2).</p>
+<table class="prono"><thead><tr><th>Jornada</th><th>1</th><th>X</th><th>2</th><th>Variantes</th></tr></thead>
+<tbody>{"".join(filas)}</tbody></table>
+<h2>Cómo interpretar la tabla</h2>
+<p>Si una jornada tiene cuatro equis y tres doses, suma siete variantes. Los otros siete partidos terminaron con victoria local.
+La <a href="/quiniela-condicionada/">calculadora de condicionadas</a> permite ver qué columnas encajan con un número concreto de variantes.</p>
+<p>Contamos los primeros 14 signos de cada jornada cerrada de nuestro archivo, a partir de los resultados de Loterías y Apuestas del Estado.
+Excluimos el Pleno al 15, que se expresa en goles, y las jornadas pendientes o incompletas. La tabla se actualiza al cierre de cada jornada.</p>
+<p>Esta muestra solo describe los partidos de la tabla. Para la próxima jornada puedes consultar
+<a href="/porcentajes-quiniela/">qué signos marca el público y qué indican las cuotas</a>.</p>"""
+
+
+CONDICIONADA = """<h2>¿Qué es una quiniela condicionada?</h2>
+<p>Es una combinación de dobles y triples en la que eliges qué columnas conservar.
+Por ejemplo, con cuatro triples hay 81 columnas posibles. Si pides exactamente una X y un 2, quedan 12.
+Los otros dos partidos tienen que ser victorias locales.</p>
+<h2>Calculadora de variantes, equis y doses</h2>
+<p>Prueba con un grupo de dos a catorce partidos. Escribe los signos de cada doble o triple separados por espacios.
+Los demás partidos se consideran fijos. Puedes dejar cualquier filtro vacío.</p>
+<form id="condiciones" hidden>
+<label for="grupo">Dobles y triples del grupo</label>
+<input id="grupo" value="1X2 1X2 1X2 1X2" spellcheck="false" maxlength="80">
+<div class="filtros">
+<label>Variantes<input id="variantes" placeholder="Todas" inputmode="numeric" maxlength="2"></label>
+<label>Equis<input id="equis" value="1" placeholder="Todas" inputmode="numeric" maxlength="2"></label>
+<label>Doses<input id="doses" value="1" placeholder="Todos" inputmode="numeric" maxlength="2"></label>
+</div>
+<button type="reset">Restablecer ejemplo</button>
+<p role="status" id="recuento"></p>
+</form>
+<script defer src="/assets/condiciones.js"></script>
+<h2>Cómo se cuentan las 12 columnas del ejemplo</h2>
+<p>La X puede ocupar cualquiera de los cuatro partidos. Para cada posición quedan tres sitios para el 2.
+En total hay 4 × 3 = 12 columnas. A 0,75 € por columna, el importe orientativo es 9 € frente a los 60,75 € de las 81 iniciales.</p>
+<p>Por ejemplo, <b>1 X 2 1</b> cumple las dos condiciones. <b>1 X X 1</b> también tiene dos variantes,
+pero se descarta porque tiene dos empates y ninguna victoria visitante.</p>
+<h2>¿Por qué a veces salen cero columnas?</h2>
+<p>Cada X y cada 2 cuentan como una variante. Pedir tres variantes, una X y un 2 es incompatible.
+También importan los signos de partida. Con dos dobles 1X, ninguna combinación contiene un 2.</p>
+<h2>¿En qué se diferencia de una reducida?</h2>
+<p>Una <a href="/quiniela-reducida/">quiniela reducida</a> selecciona columnas con una matriz fija.
+La condicionada conserva las que cumplen tus filtros. Si el resultado queda fuera del filtro, también queda fuera de las columnas.</p>
+<p>Este simulador usa cantidades exactas en un único grupo, sin complementos ni Pleno al 15.
+El importe es orientativo. Puedes consultar la <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Quiniela/Ayuda%20Condicionadas.pdf">ayuda de Loterías sobre condicionadas</a>
+y las <a href="/estadisticas-quiniela/">variantes de jornadas anteriores</a>.</p>"""
+
+
 def generar():
     snaps = [json.loads(p.read_text()) for p in j.DATA.glob("jornada-*.json")]
-    guia("porcentajes-quiniela", "Porcentajes de la quiniela de esta jornada", "Porcentajes de la quiniela de esta jornada",
+    guia("estadisticas-quiniela", "Estadísticas 1X2 de La Quiniela por jornada",
+         "Estadísticas de La Quiniela por jornada",
+         "Consulta el histórico de resultados de La Quiniela. Compara victorias locales, empates, victorias visitantes y variantes de cada jornada cerrada. +18.",
+         "Cuántas veces salió cada signo y cuántas variantes hubo en cada jornada del archivo.", estadisticas(snaps))
+    guia("quiniela-condicionada", "Quiniela condicionada con calculadora y ejemplos",
+         "Cómo hacer una quiniela condicionada",
+         "Calcula cuántas columnas quedan al filtrar dobles y triples por variantes, equis y doses. Ejemplos con cuatro triples y coste orientativo. +18.",
+         "Elige un grupo de partidos y comprueba qué cambia al limitar los empates o las victorias visitantes.", CONDICIONADA)
+    activa, pendiente = elegir(snaps)
+    titulo = "Porcentajes de la quiniela de esta jornada"
+    if activa and not pendiente:
+        titulo = f"Porcentajes de La Quiniela de la jornada {activa['jornada']} · LAE y cuotas"
+    guia("porcentajes-quiniela", titulo, titulo,
          "Qué marca el público en cada partido de esta jornada de La Quiniela y en cuáles no coincide con las cuotas. +18.",
          "Qué marca el público en cada partido y en cuáles no coincide con las cuotas.",
          porcentajes(snaps) + EXPLICACION)
@@ -114,10 +198,22 @@ def generar():
 <div class="nota" aria-live="polite"><h2 id="coste">16 apuestas · 12,00 €</h2>
 <p id="alcance">De las 128 combinaciones posibles se incluyen 16. Quedan fuera 112.</p></div>
 <small>Cálculo orientativo con 0,75 € por apuesta. Sin complementos.</small>
+<h2>Cuánto cuesta cada quiniela reducida</h2>
+<p>Las seis reducciones base, sin dobles ni triples adicionales. La columna «Directa» cuenta todas las combinaciones posibles antes de aplicar la reducción.</p>
+<table class="prono"><thead><tr><th>Reducción</th><th>Directa</th><th>Reducida</th><th>Coste</th></tr></thead>
+<tbody>
+<tr><td>R1 · 4 triples</td><td>81</td><td>9</td><td>6,75 €</td></tr>
+<tr><td>R2 · 7 dobles</td><td>128</td><td>16</td><td>12 €</td></tr>
+<tr><td>R3 · 3 dobles y 3 triples</td><td>216</td><td>24</td><td>18 €</td></tr>
+<tr><td>R4 · 6 dobles y 2 triples</td><td>576</td><td>64</td><td>48 €</td></tr>
+<tr><td>R5 · 8 triples</td><td>6.561</td><td>81</td><td>60,75 €</td></tr>
+<tr><td>R6 · 11 dobles</td><td>2.048</td><td>132</td><td>99 €</td></tr>
+</tbody></table>
+<p class="sub">Fuente de las combinaciones base · <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Quiniela/Como%20jugar/GUIA_DEL_QUINIELISTA.pdf">Guía del quinielista de Loterías</a>.</p>
 <h2>¿Por qué siete dobles dan 128 combinaciones?</h2><p>Cada doble ofrece dos signos. Con siete dobles, multiplicar dos por sí mismo siete veces da 128. En una R2 solo se incluyen 16 de esas combinaciones.</p>
 <p>Por ejemplo, acertar en cada uno de los dobles un signo de los que has marcado no asegura que los catorce signos coincidan en una de las 16 apuestas. La fracción de combinaciones incluidas tampoco equivale a la probabilidad de acertar.</p>
 <h2>¿Qué diferencia hay con una condicionada?</h2>
-<p>La reducida aplica una matriz definida. La condicionada filtra según reglas que eliges, como el número de empates admitidos. Si pides al menos un empate, quedan fuera todas las columnas del grupo sin ninguna X.</p>
+<p>La reducida aplica una matriz definida. La <a href="/quiniela-condicionada/">quiniela condicionada</a> filtra según reglas que eliges, como el número de empates admitidos. Si pides al menos un empate, quedan fuera todas las columnas del grupo sin ninguna X.</p>
 <p><a href="/porcentajes-quiniela/">Comparar el reparto del público y el mercado</a></p>
 <script>
 const tipo=document.getElementById("tipo")

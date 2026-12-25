@@ -55,6 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "jornadas"
 NOTAS = ROOT / "data" / "notas"
 SECCION = "pronosticos-quiniela"
+GUIAS = ("porcentajes-quiniela", "quiniela-reducida", "quiniela-condicionada", "estadisticas-quiniela")
 SITE = "https://macapostes.github.io"
 BACKEND = "https://quiniela-backend-production-cb1a.up.railway.app"
 PLAY = "https://play.google.com/store/apps/details?id=com.macapostes.quiniai"
@@ -532,6 +533,13 @@ def _bloque_pronostico(snap: dict) -> str:
     j, estado, pr = snap["jornada"], _estado(snap), pronostico(snap)
     filas = pr["filas"]
     con = [f for f in filas if f["signo"] and f["p"]["n"] != 15]
+    if not con and estado != "previa":
+        rows = "".join(f'<tr><td><a href="#partido-{p["n"]}">{p["n"]}. {e(_partido(p))}</a></td>'
+                       f'<td>{e(p.get("marcador") or "–")}</td><td>{e(p.get("resultado") or "–")}</td></tr>'
+                       for p in snap["partidos"])
+        return (f'<h2>Resultados de la jornada {j}</h2><p>No hay reparto del público disponible para comparar.</p>'
+                '<table class="prono"><thead><tr><th>Partido</th><th>Marcador</th><th>Signo</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table>' + CTA + AVISO)
     if not con:
         return (f'<h2>Pronóstico de la jornada {j}</h2><p>Todavía no hay cuotas ni porcentajes de estos '
                 'partidos. El pronóstico aparecerá aquí en cuanto se publiquen.</p>' + CTA + AVISO)
@@ -540,7 +548,9 @@ def _bloque_pronostico(snap: dict) -> str:
     if pr["publicado"]:
         out.append(f"<h2>Pronóstico de la jornada {j}</h2>")
         cuando = _hora_txt(pr["fecha"])
-        if estado == "previa":
+        if not cuando:
+            out.append('<p class="sub">Sin fecha de cuotas disponible. Las filas marcadas como público muestran el signo más elegido.</p>')
+        elif estado == "previa":
             out.append(f'<p class="sub">El signo más probable de cada partido según las cuotas del {e(cuando)} (hora de Madrid).</p>')
         else:
             out.append(f'<p class="sub">El signo más probable de cada partido según las cuotas guardadas el {e(cuando)}, antes del primer partido.</p>')
@@ -583,8 +593,10 @@ def _bloque_pronostico(snap: dict) -> str:
             out.append("<p><strong>Los más claros:</strong> "
                        + e(", ".join(f"{_quien(f['p'], f['signo'])} ({_num(f['pct'])} %)" for f in claros)) + ". "
                        + f"<strong>El más abierto:</strong> {e(_partido(abierto['p']))} ({' / '.join(_num(m[k]) for k in '1X2')}).</p>")
-        out.append("<p>Es lo más probable partido a partido, no una columna segura. Entre las jornadas 14 y 29 de "
-                   "esta temporada, marcar siempre el signo más jugado dio entre 6 y 12 aciertos de 14, con 9 de mediana.</p>")
+        out.append('<p>El signo favorito puede fallar. Consulta <a href="/estadisticas-quiniela/">cuántos empates '
+                   'y victorias visitantes hubo en las últimas jornadas</a>.</p>')
+    out.append('<p><strong>¿Quieres seguir tus aciertos?</strong> En QuiniAI puedes preparar tu propia columna, '
+               'guardarla en «Mis quinielas» y ver cómo cambia con cada marcador. También puedes compartirla con amigos.</p>')
     out.append(CTA + AVISO)
     return "\n".join(out)
 
@@ -601,6 +613,8 @@ PIE = f"""<footer>
         <a href="/">Inicio</a>
         <a href="/porcentajes-quiniela/">Porcentajes</a>
         <a href="/quiniela-reducida/">Reducidas</a>
+        <a href="/quiniela-condicionada/">Condicionadas</a>
+        <a href="/estadisticas-quiniela/">Estadísticas 1X2</a>
         <a href="/{SECCION}/">Pronósticos por jornada</a>
         <a href="{PLAY}">Google&nbsp;Play</a>
         <a href="{APPSTORE}">App&nbsp;Store</a>
@@ -624,6 +638,7 @@ PIE = f"""<footer>
 
 
 def _head(title, desc, url, ld, og_type="article") -> str:
+    datos = json.dumps(ld, ensure_ascii=False, indent=1).replace("<", "\\u003c")
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -645,7 +660,7 @@ def _head(title, desc, url, ld, og_type="article") -> str:
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/assets/jornada.css">
 <script type="application/ld+json">
-{json.dumps(ld, ensure_ascii=False, indent=1)}
+{datos}
 </script>
 </head>
 <body>
@@ -661,6 +676,28 @@ def _head(title, desc, url, ld, og_type="article") -> str:
 def _miga(items) -> dict:
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def _agenda(snap, todas):
+    """Horarios y acceso a la siguiente jornada incluso desde resultados antiguos."""
+    ps = sorted((p for p in snap["partidos"] if p.get("hora") and _fecha(p.get("fecha"))),
+                key=lambda p: (_fecha(p["fecha"]), p["hora"].zfill(5)))
+    lineas = []
+    if _estado(snap) == "previa" and len(ps) == 15:
+        primero, ultimo = ps[0], ps[-1]
+        def encuentro(p):
+            return (f'<a href="#partido-{p["n"]}">{e(_partido(p))}</a> '
+                    f'el {_fecha_larga(_fecha(p["fecha"]))} a las {e(p["hora"])}')
+        lineas.append(f'<strong>Horario peninsular.</strong> El primer partido es {encuentro(primero)}. '
+                      f'El último previsto es {encuentro(ultimo)}.')
+    proximas = [s for s in todas if _estado(s) == "previa" and _rango(s)[0]
+                and (s["temporada"], s["jornada"]) != (snap["temporada"], snap["jornada"])
+                and (_estado(snap) != "previa" or _rango(s)[0] > (_rango(snap)[0] or dt.date.min))]
+    if proximas:
+        sig = min(proximas, key=lambda s: _rango(s)[0])
+        ruta = f'/{SECCION}/{slug(sig["jornada"], sig["temporada"])}/'
+        lineas.append(f'<a href="{ruta}">Pronóstico de la jornada {sig["jornada"]}</a> · {e(_rango_txt(sig))}')
+    return "".join(f'<p class="sub">{linea}</p>' for linea in lineas)
 
 
 def pagina_jornada(snap: dict, todas: list[dict]) -> str:
@@ -689,7 +726,10 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
         desc = f"Pronóstico 1X2 de los 15 partidos de la jornada {j}, {corto}, "
         desc += ("con los porcentajes del público y lo que dicen las cuotas. +18." if any(p.get("lae") for p in ps)
                  else "según las cuotas, y los porcentajes del público en cuanto salen. +18.")
-    title = f"Quiniela jornada {j}: {titular} | QuiniAI"
+    title = f"Quiniela jornada {j}: {titular} {t.replace('-', '/')} | QuiniAI"
+    if estado == "previa" and not any(p.get("lae") for p in ps):
+        desc = (f"Partidos y horarios de la jornada {j}, {corto}. Consulta las cuotas disponibles "
+                "y los porcentajes del público cuando se publiquen. +18.")
     h1 = f"Quiniela jornada {j}: {titular}"
     pub = snap["publicada"]
     ld = {"@context": "https://schema.org", "@graph": [
@@ -711,7 +751,7 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
 </div></section>
 """)
     nota = NOTAS / f"{slug(j, t)}.html"
-    arriba = f'<section><div class="wrap">{_bloque_pronostico(snap)}</div></section>'
+    arriba = f'<section><div class="wrap">{_agenda(snap, todas)}{_bloque_pronostico(snap)}</div></section>'
     ia_primero = col and not pronostico(snap)["publicado"]
     if not ia_primero:
         out.append(arriba)
@@ -734,20 +774,25 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
                    'hay cuotas verificadas. La fila Mercado indica el peso de cada signo al descontar '
                    'el margen de las cuotas. Las cifras pueden cambiar antes del inicio.</p>'
                    '<p><a href="/porcentajes-quiniela/">Ver un ejemplo de cálculo</a> · '
-                   '<a href="/quiniela-reducida/">Calcular una reducida</a></p></div></section>')
+                   '<a href="/quiniela-reducida/">Calcular una reducida</a> · '
+                   '<a href="/quiniela-condicionada/">Probar una condicionada</a></p></div></section>')
     else:
         signos = [p.get("resultado") for p in ps[:14]]
         balance = " · ".join(f"{nombre} {signos.count(x)}" for x, nombre in
                             (("1", "Victorias locales"), ("X", "Empates"), ("2", "Victorias visitantes")))
         out.append(f'<section class="alt"><div class="wrap"><h2>Balance de los 14 signos</h2>'
-                   f'<p>{balance}</p><p>El Pleno al 15 se indica por goles. M equivale a tres o más.</p></div></section>')
+                   f'<p>{balance}</p><p>El Pleno al 15 se indica por goles. M equivale a tres o más.</p>'
+                   '<p><a href="/estadisticas-quiniela/">Comparar los signos con otras jornadas</a></p></div></section>')
     if vistazo:
         out.append(f'<section><div class="wrap">{vistazo}</div></section>')
 
     # partidos
     out.append('<section><div class="wrap"><h2>Los 15 partidos de la jornada</h2>')
     if estado == "previa":
-        out.append('<p class="sub">Porcentaje de quinielas que marca cada signo según Loterías y Apuestas del Estado. Se mueve hasta el cierre del boleto.</p>')
+        if any(p.get("lae") for p in ps):
+            out.append('<p class="sub">Porcentaje de quinielas que marca cada signo según Loterías y Apuestas del Estado. Se mueve hasta el cierre del boleto.</p>')
+        else:
+            out.append('<p class="sub">Los porcentajes del público están pendientes de publicación. Las cifras de mercado proceden de las cuotas disponibles.</p>')
     else:
         out.append('<p class="sub">Reparto de quinielas de Loterías y Apuestas del Estado en nuestra última consulta guardada, que puede variar del definitivo, y los resultados confirmados hasta la última actualización.</p>')
     out.append('<ol class="partidos">')
@@ -757,7 +802,7 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
         cuando = f"{_fecha_larga(f)}, {p.get('hora')}" if f else ""
         res = ""
         if p.get("resultado"):
-            res = f'<span class="res">{e(p.get("marcador") or "")} <b>{e(p["resultado"])}</b></span>'
+            res = f'<span class="res">{e(p.get("marcador") or "Solo signo")} <b>{e(p["resultado"])}</b></span>'
         elif p["n"] == 15 and p.get("marcador"):
             res = f'<span class="res">{e(p["marcador"])}</span>'
         out.append(f'<li class="partido" id="partido-{p["n"]}">')
@@ -797,7 +842,10 @@ def pagina_jornada(snap: dict, todas: list[dict]) -> str:
     out.append("</ol></div></section>")
 
     # otras jornadas
-    otras = [s for s in todas if (s["jornada"], s["temporada"]) != (j, t)][:6]
+    candidatas = [s for s in todas if (s["jornada"], s["temporada"]) != (j, t)]
+    cercanas = sorted((s for s in candidatas if s["temporada"] == t),
+                      key=lambda s: abs(s["jornada"] - j))[:2]
+    otras = (cercanas + [s for s in candidatas if s not in cercanas])[:6]
     if otras:
         out.append('<section class="alt"><div class="wrap"><h2>Otras jornadas</h2><ul class="lista">')
         for s in otras:
@@ -880,7 +928,7 @@ def pagina_indice(todas: list[dict]) -> str:
             extra += f" · {quien} {'acertó' if _estado(s) == 'cerrada' else 'lleva'} {pr['aciertos']} de {pr['jugados']}"
         out.append(f'<li><a href="/{SECCION}/{slug(s["jornada"], s["temporada"])}/"><span class="tag t-{_estado(s)}">{est}</span>'
                    f'<strong>Quiniela jornada {s["jornada"]}</strong><span>{e(_rango_txt(s))} · Temporada {e(s["temporada"].replace("-", "/"))}{e(extra)}</span></a></li>')
-    out.append(f"""</ul></div></section>
+    out.append(f"""</ul><p><a href="/estadisticas-quiniela/">Estadísticas por jornada y distribución de signos 1, X y 2</a></p></div></section>
 <section class="final"><div class="wrap">
   <h2>Tu quiniela, con la IA</h2>
   <p>Descarga QuiniAI y prepara cada jornada con datos.</p>
@@ -907,17 +955,16 @@ def cmd_html(args) -> None:
         (d / "index.html").write_text(pagina_jornada(s, snaps))
     (base / "index.html").write_text(pagina_indice(snaps))
     _bloque_landing(snaps)
-    hoy = max(s["actualizada"][:10] for s in snaps)
-    urls = [(f"{SITE}/", hoy, "weekly", "1.0"), (f"{SITE}/{SECCION}/", hoy, "daily", "0.9")]
-    urls.append((f"{SITE}/porcentajes-quiniela/", hoy, "daily", "0.8"))
-    urls.append((f"{SITE}/quiniela-reducida/", "2026-12-16", "monthly", "0.7"))
+    # Las cuotas cambian a menudo sin que cambien las guías o la portada.
+    # Omitimos lastmod cuando no conocemos la fecha de edición.
+    urls = [(f"{SITE}/", None), (f"{SITE}/{SECCION}/", None)]
+    urls.extend((f"{SITE}/{ruta}/", None) for ruta in GUIAS)
     for s in snaps:
-        urls.append((f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/", s["actualizada"][:10],
-                     "weekly" if _estado(s) == "cerrada" else "daily", "0.8" if _estado(s) != "cerrada" else "0.6"))
+        urls.append((f"{SITE}/{SECCION}/{slug(s['jornada'], s['temporada'])}/", s["actualizada"][:10]))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, lm, cf, pr in urls:
-        xml.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>\n  </url>")
-    xml.append(f"  <url>\n    <loc>{PRIVACIDAD}</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>")
+    for loc, lm in urls + [(PRIVACIDAD, None)]:
+        fecha = f"<lastmod>{lm}</lastmod>" if lm else ""
+        xml.append(f"  <url><loc>{e(loc)}</loc>{fecha}</url>")
     xml.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n")
     print(f"ok {len(snaps)} jornadas")
