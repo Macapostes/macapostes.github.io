@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-26T13:54:42+01:00",
+ "actualizada": "2026-12-26T15:24:41+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -14,8 +14,8 @@
    "visitante_lae": "LEEDS",
    "fecha": "26/12/2026",
    "hora": "13:30",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1",
+   "marcador": "2-0",
    "lae": {
     "1": 62.0,
     "X": 23.0,
