@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-26T18:05:12+01:00",
+ "actualizada": "2026-12-26T20:35:05+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -154,8 +154,8 @@
    "visitante_lae": "LIVERPOOL",
    "fecha": "26/12/2026",
    "hora": "18:30",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "X",
+   "marcador": "1-1",
    "lae": {
     "1": 13.0,
     "X": 16.0,
