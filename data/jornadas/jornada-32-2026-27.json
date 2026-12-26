@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-26T20:35:05+01:00",
+ "actualizada": "2026-12-26T20:59:40+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -378,8 +378,8 @@
    "visitante_lae": "RANGERS",
    "fecha": "26/12/2026",
    "hora": "18:45",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "1-4",
    "lae": {
     "1": 11.0,
     "X": 11.0,
