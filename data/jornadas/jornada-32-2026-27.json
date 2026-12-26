@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-26T20:59:40+01:00",
+ "actualizada": "2026-12-26T23:29:55+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -182,8 +182,8 @@
    "visitante_lae": "MAN.CITY",
    "fecha": "26/12/2026",
    "hora": "21:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "1-2",
    "lae": {
     "1": 18.0,
     "X": 22.0,
