@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-27T20:47:30+01:00",
+ "actualizada": "2026-12-27T22:17:33+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -406,8 +406,8 @@
    "visitante_lae": "ARSENAL",
    "fecha": "27/12/2026",
    "hora": "20:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "1-1",
+   "marcador": "1-1",
    "cuotas": {
     "1": 7.0,
     "X": 5.0,
