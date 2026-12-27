@@ -2,7 +2,7 @@
  "jornada": 32,
  "temporada": "2026-27",
  "publicada": "2026-12-16",
- "actualizada": "2026-12-26T23:29:55+01:00",
+ "actualizada": "2026-12-27T16:59:43+01:00",
  "iniciada": true,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -210,8 +210,8 @@
    "visitante_lae": "CHELSEA",
    "fecha": "27/12/2026",
    "hora": "15:00",
-   "resultado": null,
-   "marcador": null,
+   "resultado": "2",
+   "marcador": "1-3",
    "lae": {
     "1": 12.0,
     "X": 14.0,
