@@ -2,7 +2,7 @@
  "jornada": 33,
  "temporada": "2026-27",
  "publicada": "2026-12-24",
- "actualizada": "2026-12-24T17:42:31+01:00",
+ "actualizada": "2026-12-27T05:59:43+01:00",
  "iniciada": false,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -17,17 +17,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 4.2,
-    "X": 3.84,
-    "2": 1.73,
+    "1": 4.3,
+    "X": 3.9,
+    "2": 1.7,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 22.1,
-    "X": 24.2,
-    "2": 53.7
+    "1": 21.6,
+    "X": 23.8,
+    "2": 54.6
    },
-   "datos_de": "2026-12-24T12:24:30+01:00"
+   "datos_de": "2026-12-27T05:59:43+01:00"
   },
   {
    "n": 2,
@@ -40,17 +40,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 2.5,
-    "X": 3.37,
-    "2": 2.62,
+    "1": 2.45,
+    "X": 3.3,
+    "2": 2.63,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 37.1,
-    "X": 27.5,
-    "2": 35.4
+    "1": 37.4,
+    "X": 27.8,
+    "2": 34.8
    },
-   "datos_de": "2026-12-24T12:24:30+01:00"
+   "datos_de": "2026-12-27T05:59:43+01:00"
   },
   {
    "n": 3,
@@ -63,17 +63,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 1.67,
-    "X": 3.98,
-    "2": 4.4,
+    "1": 1.62,
+    "X": 4.0,
+    "2": 4.6,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 55.6,
-    "X": 23.3,
-    "2": 21.1
+    "1": 56.9,
+    "X": 23.0,
+    "2": 20.0
    },
-   "datos_de": "2026-12-24T12:24:30+01:00"
+   "datos_de": "2026-12-27T05:59:43+01:00"
   },
   {
    "n": 4,
@@ -339,17 +339,17 @@
    "resultado": null,
    "marcador": null,
    "cuotas": {
-    "1": 9.5,
-    "X": 6.5,
-    "2": 1.24,
+    "1": 10.5,
+    "X": 6.9,
+    "2": 1.17,
     "casa": "Mercado"
    },
    "mercado": {
-    "1": 9.9,
-    "X": 14.4,
-    "2": 75.7
+    "1": 8.7,
+    "X": 13.2,
+    "2": 78.1
    },
-   "datos_de": "2026-12-24T12:24:30+01:00"
+   "datos_de": "2026-12-27T05:59:43+01:00"
   }
  ],
  "columna": null
