@@ -2,7 +2,7 @@
  "jornada": 33,
  "temporada": "2026-27",
  "publicada": "2026-12-24",
- "actualizada": "2026-12-28T06:17:32+01:00",
+ "actualizada": "2026-12-28T07:17:36+01:00",
  "iniciada": false,
  "fuente": "Calendario y resultados de la jornada, reparto LAE y mercado cuando esté disponible.",
  "partidos": [
@@ -358,17 +358,17 @@
     "2": 14.0
    },
    "cuotas": {
-    "1": 2.09,
-    "X": 3.34,
-    "2": 3.34,
+    "1": 2.05,
+    "X": 3.2,
+    "2": 3.35,
     "casa": "Mercado"
    },
    "mercado": {
     "1": 44.4,
-    "X": 27.8,
-    "2": 27.8
+    "X": 28.4,
+    "2": 27.2
    },
-   "datos_de": "2026-12-28T01:47:34+01:00"
+   "datos_de": "2026-12-28T07:17:36+01:00"
   },
   {
    "n": 14,
